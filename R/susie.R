@@ -189,7 +189,10 @@ init_susie_model <-
 fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #
   # TO DO:
-  # - Create vignette, First phase in development of the "ebverse".
+  # - Add message when fit_susie_model() is called with L = 1,
+  #   noting that the LD matrix is not used in that case.
+  #   See Remark 7 for ideas how to write this message.
+  # - Create vignette on first phase in development of the "ebverse".
   # - Update the pkgdown site.
   # - Email Gao Wang about being an "external advisor".
   # - Fill out "Details", including: (i) a section defining the
