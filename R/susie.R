@@ -189,10 +189,17 @@ init_susie_model <-
 fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #
   # TO DO:
+  # - The summary method should output a data frame for each CS
+  #   that includes (1) indices, (2) variable names, (3) PIPs,
+  #   and (4) other posterior statistics.
+  # - Add message when maximum number of iterations is reached.
+  # - See susieR >= 2.0 for ways to improve verbose = TRUE output
+  # - See susieR >= 2.0 for ways to improve summary method.
   # - Add message when fit_susie_model() is called with L = 1,
   #   noting that the LD matrix is not used in that case.
   #   See Remark 7 for ideas how to write this message.
-  # - Create vignette on first phase in development of the "ebverse".
+  # - Create workflowr page on first phase in development of the 
+  #   "ebverse".
   # - Update the pkgdown site.
   # - Email Gao Wang about being an "external advisor".
   # - Fill out "Details", including: (i) a section defining the
