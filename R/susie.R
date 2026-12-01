@@ -189,6 +189,8 @@ init_susie_model <-
 fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #
   # TO DO:
+  # - Look into the possibility of simulating data using the LD matrix
+  #   instead of X.
   # - The summary method should output a data frame for each CS
   #   that includes (1) indices, (2) variable names, (3) PIPs,
   #   and (4) other posterior statistics.
