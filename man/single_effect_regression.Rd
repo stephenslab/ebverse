@@ -256,7 +256,7 @@ This is a lightweight interface with relatively few features
   and few checks; it is mainly used to implement the susie
   methods.
 
-In \code{prepare_set_data}, only provide (bhat, shat) or
+In \code{prepare_ser_data}, only provide (bhat, shat) or
   (X, y); an error will occur if the wrong combination of data
   are provided.
 }

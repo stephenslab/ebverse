@@ -189,6 +189,7 @@ init_susie_model <-
 fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #
   # TO DO:
+  # - Fix bug resulting in different results when var(y) is not 1.
   # - Look into the possibility of simulating data using the LD matrix
   #   instead of X.
   # - The summary method should output a data frame for each CS
