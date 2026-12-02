@@ -114,6 +114,7 @@ prepare_mlm_full_data <- function (X, y, standardize = FALSE) {
     # xs <- attr(X,"scaled:scale")
   } else {
     X <- scale(X,center = TRUE,scale = FALSE)
+    y <- drop(scale(y,center = TRUE,scale = FALSE))
     xs <- rep(1,J)
   }
   names(xs) <- colnames(X)
