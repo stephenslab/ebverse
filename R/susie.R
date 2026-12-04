@@ -194,7 +194,6 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   # - The summary method should output a data frame for each CS
   #   that includes (1) indices, (2) variable names, (3) PIPs,
   #   and (4) other posterior statistics.
-  # - Add message when maximum number of iterations is reached.
   # - See susieR >= 2.0 for ways to improve verbose = TRUE output.
   # - See susieR >= 2.0 for ways to improve summary method.
   # - Add message when fit_susie_model() is called with L = 1,
@@ -281,6 +280,7 @@ fit_susie_model_core <- function (dat, fit, control) {
   L <- length(fit$ser) 
 
   # Iterate the SER updates.
+  reason_for_stopping <- "maxiter"
   for (iter in 1:control$maxiter) {
 
     # Save some quantities to monitor progress.
@@ -342,24 +342,33 @@ fit_susie_model_core <- function (dat, fit, control) {
         warning("updates decreased the ELBO",domain = NA)
       if (!is.na(control$paramtol) &&
           max(abs(current_state$pip - pip)) < control$paramtol) {
-        if (control$verbose != "none")
-          message("parameter estimation tolerance is met; ",
-                  "model fitting is stopped",
-                  domain = NA)
+        reason_for_stopping <- "paramtol"
         break
       }
       if (!is.na(current_state$elbo) && 
           !is.na(fit$elbo) &&
           !is.na(control$elbotol) &&
           fit$elbo - current_state$elbo < control$elbotol) {
-        if (control$verbose != "none") 
-          message("ELBO tolerance is met; model fitting is stopped",
-                  domain = NA)
+        reason_for_stopping <- "elbotol"
         break
       }
     }
   }
 
+  if (control$verbose != "none") {
+    if (reason_for_stopping == "paramtol")
+      message("parameter estimation tolerance is met; model fitting ",
+              "is stopped",domain = NA)
+    else if (reason_for_stopping == "elbotol")
+      message("ELBO tolerance is met; model fitting is stopped",
+              domain = NA)
+    else if (reason_for_stopping == "maxiter")
+      message("stopping model fitting because maximum number of ",
+              "iterations was reached",domain = NA)
+    else
+      stop("unknown stopping condition")
+  }
+      
   # Prepare the output.
   fit$ss <- data.frame(bhat = dat$ss$bhat,
                        shat = dat$ss$shat,
