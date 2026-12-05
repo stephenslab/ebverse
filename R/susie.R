@@ -189,6 +189,7 @@ init_susie_model <-
 fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #
   # TO DO:
+  # - Write a "primer" on SuSiE in ebverse.
   # - Look into the possibility of simulating data using the LD matrix
   #   instead of X.
   # - The summary method should output a data frame for each CS
@@ -196,13 +197,8 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #   and (4) other posterior statistics.
   # - See susieR >= 2.0 for ways to improve verbose = TRUE output.
   # - See susieR >= 2.0 for ways to improve summary method.
-  # - Add message when fit_susie_model() is called with L = 1,
-  #   noting that the LD matrix is not used in that case.
-  #   See Remark 7 for ideas how to write this message.
-  # - Create workflowr page on first phase in development of the 
-  #   "ebverse".
   # - Update the pkgdown site.
-  # - Email Gao Wang about being an "external advisor".
+  # - Ask Gao Wang about being an "external advisor".
   # - Fill out "Details", including: (i) a section defining the
   #   SuSiE model, (ii) a section on "Design of the SuSiE 
   #   model fitting and analysis interface", and (iii) a section
@@ -250,8 +246,13 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   if (any(attr(dat$ss,"residual_variance") != 1)) 
     stop("dat$ss does not give the correct summary statistics",domain = NA)
   if (any(variable.names(fit) != variable.names(dat)))
-    stop("variables in data do not match variables declared in model")
-
+      stop("variables in data do not match variables declared in model")
+  L <- length(fit$ser)
+  if (L == 1)
+    message("Note: when L = 1, the SuSiE posterior does not depend on ",
+            "the sample correlations between the variables, and ",
+            "therefore they have no impact on the results")
+    
   # Fit the SuSiE model and compute the posterior statistics.
   fit <- fit_susie_model_core(dat,fit,fit$control)
 
@@ -363,7 +364,7 @@ fit_susie_model_core <- function (dat, fit, control) {
       message("ELBO tolerance is met; model fitting is stopped",
               domain = NA)
     else if (reason_for_stopping == "maxiter")
-      message("stopping model fitting because maximum number of ",
+      message("model fitting is stopped because maximum number of ",
               "iterations was reached",domain = NA)
     else
       stop("unknown stopping condition")
