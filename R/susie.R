@@ -192,9 +192,6 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   # - Write a "primer" on SuSiE in ebverse.
   # - Look into the possibility of simulating data using the LD matrix
   #   instead of X.
-  # - The summary method should output a data frame for each CS
-  #   that includes (1) indices, (2) variable names, (3) PIPs,
-  #   and (4) other posterior statistics.
   # - See susieR >= 2.0 for ways to improve verbose = TRUE output.
   # - See susieR >= 2.0 for ways to improve summary method.
   # - Update the pkgdown site.
@@ -427,6 +424,11 @@ variable.names.susie <- function (object, ...)
 summary.susie <- function (object, coverage = 0.95, ...) {
   pip <- susie_get_pips(object$ser)
   b   <- compute_post_mean_susie(object$ser)
+  v   <- compute_post_var_susie(object$ser)
+  post <- data.frame(pip  = pip,
+                     mean = b,
+                     var  = v,
+                     row.names = variable.names(object))
   out <- list(nvar              = nrow(object$ss),
               L                 = length(object$ser),
               elbo              = object$elbo,
@@ -437,9 +439,9 @@ summary.susie <- function (object, coverage = 0.95, ...) {
                                          nrow(object$progress),
                                          as.numeric(NA)),
               fitted_values     = object$fitted_values,
-              posterior         = data.frame(pip = pip,mean = b,
-                                    row.names = variable.names(object)),
-              credible_sets     = susie_get_credible_sets(object,coverage))
+              posterior         = post,
+              credible_sets     = susie_get_credible_sets(object,post,
+                                                          coverage))
   class(out) <- c("summary_susie","list")
   return(out)
 }
@@ -576,7 +578,8 @@ susie_get_pips <- function (ser_list) {
 
 # Compute the posterior mean of "b" in a SuSiE model using the
 # posterior means of the coefficients in the individual single effect
-# regressions. Input "ser" is a list of single effect regressions.
+# regressions. Input "ser_list" is a list of single effect
+# regressions.
 compute_post_mean_susie <- function (ser_list) {
   L <- length(ser_list)
   varnames <- variable.names(ser_list[[1]])
@@ -586,6 +589,24 @@ compute_post_mean_susie <- function (ser_list) {
     b <- b + ser_list[[k]]$posterior$mean
   names(b) <- varnames
   return(b)
+}
+
+# Compute the posterior variance of "b" in a SuSiE model. Input
+# "ser_list" is a list of single effect regressions.
+compute_post_var_susie <- function (ser_list) {
+  L <- length(ser_list)
+  varnames <- variable.names(ser_list[[1]])
+  J <- length(varnames)
+  b <- rep(0,J)
+  b2 <- rep(0,J)
+  for (k in 1:L) {
+    post <- ser_list[[k]]$posterior
+    b    <- b + post$mean
+    b2   <- b2 + post$var + post$mean^2
+  }
+  out <- b2 - b^2
+  names(out) <- varnames
+  return(out)
 }
 
 # This implements the core update of the IBSS algorithm for susie,
@@ -664,16 +685,19 @@ susie_update_residual_variance <- function (dat, erss) {
   return((yy + erss)/n)
 }
 
-# Returns L credible set, one for each single effect.
-susie_get_credible_sets <- function (fit, coverage) {
-  var_names <- variable.names(fit)
-  L <- length(fit$ser)
-  out <- vector("list",L)
+# Returns L credible sets, one for each single effect.
+susie_get_credible_sets <- function (fit, posterior, coverage) {
+  varnames   <- variable.names(fit)
+  L          <- length(fit$ser)
+  out        <- vector("list",L)
   names(out) <- names(fit$ser)
   for (k in 1:L) {
     cs <- get_cs(fit$ser[[k]]$posterior$pip,coverage)
-    names(cs) <- var_names[cs]
-    out[[k]] <- cs
+    out[[k]] <- cbind(data.frame(index = cs,
+                                 name  = varnames[cs],
+                                 stringsAsFactors = FALSE),
+                      posterior[cs,])
+    rownames(out[[k]]) <- NULL
   }  
   attr(out,"target_coverage") <- coverage
   return(out)
