@@ -5,6 +5,7 @@
 \alias{init_ser_model}
 \alias{prepare_ser_data}
 \alias{fit_ser_model}
+\alias{print.ser}
 \title{Fitting Single Effect Regression Models}
 \usage{
 init_ser_model(
@@ -18,6 +19,8 @@ init_ser_model(
 prepare_ser_data(bhat, shat, X, y, residual_variance)
 
 fit_ser_model(fit, dat, return_data = missing(dat), ...)
+
+\method{print}{ser}(x, ...)
 }
 \arguments{
 \item{variable.names}{The names of the variables in the
@@ -64,6 +67,8 @@ of an SER model fit, typically the output from running an
 included in the output.}
 
 \item{\dots}{Additional arguments controlling the model fitting.}
+
+\item{x}{An object of class \sQuote{ser}.}
 }
 \value{
 \code{init_ser_model} and \code{fit_ser_model} return
@@ -160,7 +165,7 @@ A single effect regression (SER) model is a Bayesian
 
   \bold{Design of single effect regression classes.} A
   \dQuote{single effect regression} (SER) class has at a minimum
-  the following three elements:
+  the following four elements:
   \enumerate{
 
   \item A function that initializes the SER model (e.g.,
@@ -175,6 +180,9 @@ A single effect regression (SER) model is a Bayesian
   \item A \sQuote{variable.names} method that returns the
     variable names.
 
+  \item A \sQuote{summary} method that extracts the estimated
+    model parameters and other quantities that may be useful.
+ 
   }
 
   The \code{control} argument is a list in which the named components

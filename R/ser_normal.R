@@ -90,6 +90,7 @@ ser_normal_control_default <- function()
 #' 
 fit_ser_model.ser_normal <- function (fit, dat, 
                                       return_data = missing(dat), ...) {
+  #
   # TO DO: 
   # - Implement an Rcpp version of this and see if it speeds up 
   #   fit_susie_model() for the small n, large J case.
@@ -97,6 +98,7 @@ fit_ser_model.ser_normal <- function (fit, dat,
   # - Fill out the docs, and in particular define the SER model.
   # - Give a small example illustrating its use.
   # - Run R CMD check.
+  #
   force(return_data)
   if (missing(dat)) {
     if (is.null(fit$dat))
@@ -238,7 +240,7 @@ fit_ser_model_normal_core <- function (dat, prior, lbf, control) {
   post_var  <- pip*b2 - post_mean^2
 
   # Compute the K-L divergence between the posterior and prior.
-  KL <- compute_kl_ser_normal(dat$bhat,dat$shat,post_mean,post_var,lbf)
+  KL <- compute_kl_ser(dat$bhat,dat$shat,post_mean,post_var,lbf)
 
   # Update the progress data frame to reflect the new posterior
   # calculations.
@@ -285,17 +287,6 @@ summary.ser_normal <- function (object, ...) {
               prior_variance = object$prior$prior_variance)
   class(out) <- c("summary_ser_normal","list")
   return(out)
-}
-
-#' @rdname ser_normal
-#'
-#' @param x An object of class \sQuote{ser}.
-#' 
-#' @export
-#' 
-print.ser_normal <- function (x, ...) {
-  print(summary(x))
-  return(invisible(x))
 }
 
 #' @rdname ser_normal

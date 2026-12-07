@@ -105,7 +105,7 @@
 #'
 #'   \bold{Design of single effect regression classes.} A
 #'   \dQuote{single effect regression} (SER) class has at a minimum
-#'   the following three elements:
+#'   the following four elements:
 #'   \enumerate{
 #' 
 #'   \item A function that initializes the SER model (e.g.,
@@ -120,6 +120,9 @@
 #'   \item A \sQuote{variable.names} method that returns the
 #'     variable names.
 #'
+#'   \item A \sQuote{summary} method that extracts the estimated
+#'     model parameters and other quantities that may be useful.
+#'  
 #'   }
 #'
 #'   The \code{control} argument is a list in which the named components
@@ -254,6 +257,17 @@ prepare_ser_data <- function (bhat, shat, X, y, residual_variance) {
 #'
 fit_ser_model <- function (fit, dat, return_data = missing(dat), ...) {
    UseMethod("fit_ser_model")
+}
+
+#' @rdname single_effect_regression
+#'
+#' @param x An object of class \sQuote{ser}.
+#' 
+#' @export
+#' 
+print.ser <- function (x, ...) {
+  print(summary(x))
+  return(invisible(x))
 }
 
 # Compute the least-squares estimate and its variance given the data

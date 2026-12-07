@@ -7,7 +7,6 @@
 \alias{fit_ser_model.ser_normal}
 \alias{variable.names.ser_normal}
 \alias{summary.ser_normal}
-\alias{print.ser_normal}
 \alias{print.summary_ser_normal}
 \title{Add Title Here.}
 \usage{
@@ -25,8 +24,6 @@ ser_normal_control_default()
 \method{variable.names}{ser_normal}(object, ...)
 
 \method{summary}{ser_normal}(object, ...)
-
-\method{print}{ser_normal}(x, ...)
 
 \method{print}{summary_ser_normal}(x, ...)
 }

@@ -186,6 +186,7 @@ init_susie_model <-
 fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #
   # TO DO:
+  # - Make sure susie summary works before running fit_susie_model().
   # - Document the ser_normal class.
   # - Write a "primer" on SuSiE in ebverse (working title: "A
   #   (re)introduction to SuSiE through the ebverse").
