@@ -186,7 +186,9 @@ init_susie_model <-
 fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #
   # TO DO:
-  # - Write a "primer" on SuSiE in ebverse.
+  # - Document the ser_normal class.
+  # - Write a "primer" on SuSiE in ebverse (working title: "A
+  #   (re)introduction to SuSiE through the ebverse").
   # - Look into the possibility of simulating data using the LD matrix
   #   instead of X.
   # - Add lbf's to credible sets (?).
@@ -351,6 +353,7 @@ fit_susie_model_core <- function (dat, fit, control) {
     }
   }
 
+  # Print a message explaining the reason for stopping.
   if (control$verbose != "none") {
     if (reason_for_stopping == "paramtol")
       message("parameter estimation tolerance is met; model fitting ",

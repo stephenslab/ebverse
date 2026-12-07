@@ -3,15 +3,8 @@
 \name{single_effect_regression}
 \alias{single_effect_regression}
 \alias{init_ser_model}
-\alias{init_ser_model_normal}
 \alias{prepare_ser_data}
-\alias{ser_normal_control_default}
 \alias{fit_ser_model}
-\alias{fit_ser_model.ser_normal}
-\alias{variable.names.ser_normal}
-\alias{summary.ser_normal}
-\alias{print.ser_normal}
-\alias{print.summary_ser_normal}
 \title{Fitting Single Effect Regression Models}
 \usage{
 init_ser_model(
@@ -22,28 +15,9 @@ init_ser_model(
   control = list()
 )
 
-init_ser_model_normal(
-  variable.names,
-  prior = list(prob = 1/length(variable.names), prior_variance = 1),
-  init_method = c("null", "random"),
-  control = list()
-)
-
 prepare_ser_data(bhat, shat, X, y, residual_variance)
 
-ser_normal_control_default()
-
 fit_ser_model(fit, dat, return_data = missing(dat), ...)
-
-\method{fit_ser_model}{ser_normal}(fit, dat, return_data = missing(dat), ...)
-
-\method{variable.names}{ser_normal}(object, ...)
-
-\method{summary}{ser_normal}(object, ...)
-
-\method{print}{ser_normal}(x, ...)
-
-\method{print}{summary_ser_normal}(x, ...)
 }
 \arguments{
 \item{variable.names}{The names of the variables in the
@@ -67,8 +41,8 @@ fitting. See \sQuote{Details} for further information.}
 the coefficients.}
 
 \item{shat}{A numeric vector containing the variances of the
-least-squares estimates. (Note that these are variances, not
-standard deviations or standard errors.)}
+least-squares estimates. (\bold{Note:} these are \emph{variances},
+not standard deviations or standard errors.)}
 
 \item{X}{A matrix of with rows corresponding to observations
 (samples) and columns corresponding to candidate explanatory
@@ -86,32 +60,19 @@ of an SER model fit, typically the output from running an
 \sQuote{init_ser_model} function, or an output from a previous
 \code{fit_ser_model} call.}
 
-\item{dat}{An object of class \sQuote{ser_data}, such as the
-output from a call to \code{prepare_ser_data}.}
-
 \item{return_data}{If \code{return_data = TRUE}, the input data are
 included in the output.}
 
 \item{\dots}{Additional arguments controlling the model fitting.}
-
-\item{object}{An object of class \sQuote{ser}.}
-
-\item{x}{An object of class \sQuote{ser}.}
 }
 \value{
 \code{init_ser_model} and \code{fit_ser_model} return
   objects of class \sQuote{ser} storing key posterior statistics
   for all variables and the state of the SER model fit. It is a
-  list with the following elements (and possibly others):
+  list with, at a minimum, the following elements:
 
   \item{prior}{Data structure specifying the prior. This may
-    include hyperparameters that change during model fitting.}
-
-  \item{posterior}{A data frame with one row per variable and the
-    following columns: \sQuote{lbf}, the log-Bayes factor;
-    \sQuote{pip}, the posterior inclusion probability; \sQuote{mean},
-    the posterior mean of the regression coefficient; \sQuote{var},
-    the posterior variance of the regression coefficient.}
+    include parameters that change during model fitting.}
 
   \item{lbf}{Log-Bayes factor comparing the SER model to the
     \dQuote{null} model (b = 0).}
@@ -119,21 +80,25 @@ included in the output.}
   \item{KL}{Kullback-Leibler divergence between the SER posterior
     distribution and the SER prior.}
 
-  \item{progress}{A data frame containing detailed information about
-    the progress on the model fitting.}
+  \item{posterior}{A data frame with one row per variable and the
+    following columns: \sQuote{lbf}, the log-Bayes factor;
+    \sQuote{pip}, the posterior inclusion probability; \sQuote{mean},
+    the posterior mean of the regression coefficient; \sQuote{var},
+    the posterior variance of the regression coefficient.}
 
-  \item{local}{Logical specifying whether one or more parameters may
-    be estimated \dQuote{locally} (that is, they are estimated
-    separately in this SER).}
-
-  \item{global}{Logical specifying whether one or more parameters
-    may be estimated \dQuote{globally} (that is, they are estimated
-    simultaneously in multiple SERs). This is used when the SER
-    model is used as a building block for another model such as a
-    SuSiE model.}
+  \item{progress}{A data frame containing detailed information
+    about progress on the model fitting. See \sQuote{Details} for
+    more information.}
 
   \item{control}{A data structure, likely a list, containing the
-    settings that affect how the model fitting is conducted.}
+    settings that affect how the model fitting is conducted. When
+    \code{control$local = TRUE}, one or more parameters may be
+    estimated \dQuote{locally} (that is, they are estimated in this
+    SER only). When \code{control$global = TRUE}, one or more
+    parameters may be estimated \dQuote{globally} (that is, they
+    are estimated simultaneously within multiple SERs). The latter
+    is onlyrelevant when the SER model is used as a building block
+    for another model such as a SuSiE model.}
 
   \item{dat}{When \code{return_data = TRUE}, this contains the 
     data that were used to fit the model.}
@@ -152,8 +117,8 @@ Methods for fitting single effect regression (SER)
   maximizing the likelihood, but potentially other parameters
   could be estimated as well. The \sQuote{fit_ser_model} method
   is the main method for fitting SER models and returning key
-  posterior statistics. SER models are implemented as a modular
-  (\dQuote{object-oriented}) interface, allowing for different
+  posterior statistics. SER models are implemented in a modular
+  (object-oriented) interface, allowing for different
   types of SER families (see \sQuote{Details} for a general
   specification of SER classes).
 }
@@ -202,59 +167,49 @@ A single effect regression (SER) model is a Bayesian
     \code{init_ser_model_normal}). It returns an \sQuote{ser}
     model.
 
-  \item A \sQuote{fit_ser_model} method that takes (at least) two
+  \item A \sQuote{fit_ser_model} method that takes at least two
     inputs, an \sQuote{ser} model and an \sQuote{ser_data} data
     set. It returns an updated SER model (object of class
-    \sQuote{ser}).
+    \sQuote{ser}). See \sQuote{Value} for details.
 
   \item A \sQuote{variable.names} method that returns the
     variable names.
 
   }
 
-The \code{control} argument is a list in which named components
-will override the default model fitting settings, typically defined
-by a separate function. For example, for the \sQuote{ser_normal}
-family the default settings are defined in
-\code{ser_normal_control_default()}. The exact model-fitting
-options will be different for each SER family, and may include:
-\describe{
+  The \code{control} argument is a list in which the named components
+  will override the default model fitting settings. The default
+  settings are typically defined by a separate function. For example,
+  for the \sQuote{ser_normal} family the default settings are defined
+  in \code{ser_normal_control_default()}. The exact model-fitting
+  options will be different for each SER family, and may include:
+  \describe{
 
-\item{\code{estimate_prior_variance}}{When
-  \code{estimate_prior_variance = TRUE}, the prior variance
-  parameter is estimated.}
+  \item{\code{trace}}{When \code{trace = TRUE}, progress on the model
+    fitting is recorded and returned.}
 
-\item{\code{global_prior_variance}}{When
-  \code{global_prior_variance = TRUE}, the prior variance parameters
-  are shared with other SERs for which this setting is also
-  \code{TRUE}.}
+  \item{\code{verbose}}{When \code{verbose != "none"}, progress on the
+    model fitting is outputted to the console.}
 
-\item{\code{trace}}{When \code{trace = TRUE}, progress on the model
-  fitting is recorded and returned.}
+  \item{\code{version}}{The implementation of the model fitting algorithm
+    to use.}
 
-\item{\code{verbose}}{When \code{verbose = TRUE}, progress on the model
-  fitting is outputted to the console.}
+  \item{\code{paramtol}}{When this is not \code{NA}, stop the model
+    fitting if the change in the prior variance parameter between two
+    successive iterations is less than this value.}
 
-\item{\code{version}}{The implementation of the model fitting algorithm
-  to use. Should be \dQuote{R} or \dQuote{Rcpp}.}
+  \item{\code{lbftol}}{When this is not \code{NA}, stop the model
+    fitting if the change in the log-Bayes factor between two success
+    iterations is less than this value.}
 
-\item{\code{paramtol}}{When this is not \code{NA}, stop the model
-  fitting if the change in the prior variance parameter between two
-  successive iterations is less than this value.}
-
-\item{\code{lbftol}}{When this is not \code{NA}, stop the model
-  fitting if the change in the log-Bayes factor between two success
-  iterations is less than this value.}
-
-\item{\code{maxiter}}{Terminate the model fitting after reaching
-  this many iterations.}
-
-}
+  \item{\code{maxiter}}{Terminate the model fitting after reaching
+    this many iterations.}
+  }
 }
 \note{
-This is a lightweight interface with relatively few features
-  and few checks; it is mainly used to implement the susie
-  methods.
+This is a \sQuote{lightweight} interface with relatively few
+  features and few checks; it is mainly used internally for the
+  \link{susie} methods.
 
 In \code{prepare_ser_data}, only provide (bhat, shat) or
   (X, y); an error will occur if the wrong combination of data
@@ -265,5 +220,5 @@ In \code{prepare_ser_data}, only provide (bhat, shat) or
 
 }
 \seealso{
-\link{susie}
+\link{susie}, \link{ser_normal}
 }
