@@ -1,9 +1,21 @@
 #' @name ser_normal
 #'
-#' @title Add Title Here.
+#' @title SER Family with Adaptive, Zero-Centered Normal Priors
 #'
 #' @description Add description here.
 #'
+#' @param variable.names Describe the "variable.names" input argument
+#'   here. See \url{https://roxygen2.r-lib.org/articles/reuse.html}.
+#'
+#' @param prior Describe the "prior" input argument here.
+#'
+#' @param init_method Describe the "init_method" input argument
+#'   here.
+#'
+#' @param control Describe the "control" input argument here.
+#'
+#' @return Describe the return value here.
+#' 
 #' @details Add details here.
 #' 
 #'  \code{estimate_prior_variance} When
@@ -17,6 +29,9 @@
 #'
 #' @seealso \link{single_effect_regression}
 #' 
+#' @examples
+#' # TO DO: Add one or several examples.
+#' 
 #' @importFrom utils modifyList
 #' @importFrom stats rnorm
 #' 
@@ -28,6 +43,10 @@ init_ser_model_normal <-
                          prior_variance = 1),
             init_method = c("null","random"),
             control = list()) {
+  #
+  # TO DO: Implement "init_method" option for posterior means to be
+  # specified manually.
+  #
 
   # Basic checks and processing of the inputs.
   nvar <- length(variable.names)
@@ -83,6 +102,8 @@ ser_normal_control_default <- function()
 
 #' @rdname ser_normal
 #'
+#' @param fit Describe the "fit" input argument here.
+#' 
 #' @param dat An object of class \sQuote{ser_data}, such as the
 #'   output from a call to \code{prepare_ser_data}.
 #'
@@ -269,6 +290,8 @@ fit_ser_model_normal_core <- function (dat, prior, lbf, control) {
 #' @rdname ser_normal
 #'
 #' @param object An object of class \sQuote{ser}.
+#'
+#' @param \dots Describe the extra arguments here.
 #' 
 #' @importFrom stats variable.names
 #'

@@ -8,7 +8,7 @@
 \alias{variable.names.ser_normal}
 \alias{summary.ser_normal}
 \alias{print.summary_ser_normal}
-\title{Add Title Here.}
+\title{SER Family with Adaptive, Zero-Centered Normal Priors}
 \usage{
 init_ser_model_normal(
   variable.names,
@@ -28,12 +28,29 @@ ser_normal_control_default()
 \method{print}{summary_ser_normal}(x, ...)
 }
 \arguments{
+\item{variable.names}{Describe the "variable.names" input argument
+here. See \url{https://roxygen2.r-lib.org/articles/reuse.html}.}
+
+\item{prior}{Describe the "prior" input argument here.}
+
+\item{init_method}{Describe the "init_method" input argument
+here.}
+
+\item{control}{Describe the "control" input argument here.}
+
+\item{fit}{Describe the "fit" input argument here.}
+
 \item{dat}{An object of class \sQuote{ser_data}, such as the
 output from a call to \code{prepare_ser_data}.}
+
+\item{\dots}{Describe the extra arguments here.}
 
 \item{object}{An object of class \sQuote{ser}.}
 
 \item{x}{An object of class \sQuote{ser}.}
+}
+\value{
+Describe the return value here.
 }
 \description{
 Add description here.
@@ -49,6 +66,10 @@ Add details here.
     \code{global_prior_variance = TRUE}, the prior variance parameters
     are shared with other SERs for which this setting is also
     \code{TRUE}.
+}
+\examples{
+# TO DO: Add one or several examples.
+
 }
 \seealso{
 \link{single_effect_regression}

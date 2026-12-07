@@ -158,6 +158,18 @@
 #'   features and few checks; it is mainly used internally for the
 #'   \link{susie} methods.
 #'
+#' @references
+#'
+#' Wang G, Sarkar A, Carbonetto P, Stephens M (2020). \dQuote{A simple
+#' new approach to variable selection in regression, with application
+#' to genetic fine mapping.} \emph{Journal of the Royal Statistical
+#' Society, Series B}, \bold{82}, 1273-1300.
+#'
+#' Zou Y, Carbonetto P, Wang G, Stephens M (2022).
+#' \dQuote{Fine-mapping from summary data with the \sQuote{Sum of
+#' Single Effects} model.} \emph{PLoS Genetics}, \bold{18}(5),
+#' e1010299.
+#' 
 #' @seealso \link{susie}, \link{ser_normal}
 #'
 #' @examples
@@ -247,6 +259,9 @@ prepare_ser_data <- function (bhat, shat, X, y, residual_variance) {
 #'   of an SER model fit, typically the output from running an
 #'   \sQuote{init_ser_model} function, or an output from a previous
 #'   \code{fit_ser_model} call.
+#'
+#' @param dat An object of class \sQuote{ser_data}, such as the
+#'   output from a call to \code{prepare_ser_data}.
 #' 
 #' @param return_data If \code{return_data = TRUE}, the input data are
 #'   included in the output.
