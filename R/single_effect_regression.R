@@ -343,26 +343,22 @@ fit_ser_model <- function (fit, dat, return_data = missing(dat), ...) {
 #' 
 fit_ser_model.ser_normal <- function (fit, dat, 
                                       return_data = missing(dat), ...) {
-
   # TO DO: 
-  # - Implement function to conveniently simulate susie data sets
-  #   of different sizes.
-  # - Run benchmarking on different sizes of J and compare with 
-  #   susie(L = 1) and susie_rss(L = 1).
   # - Implement an Rcpp version of this and see if it speeds up 
   #   fit_susie_model() for the small n, large J case.
   # - Add some simple unit tests.
-  # - Benchmark the R and C++ implementations.
-  # - Fill out the docs, and in particular define the SER model,
-  #   and give a small example illustrating its use.
-  # - Run R CMD check...
+  # - Fill out the docs, and in particular define the SER model.
+  # - Give a small example illustrating its use.
+  # - Run R CMD check.
   force(return_data)
   if (missing(dat)) {
     if (is.null(fit$dat))
       stop("the data were not provided",domain = NA)
     dat <- fit$dat
   }  
-
+  if (!inherits(dat,"ser_data"))
+    stop("'dat' should be an object of class 'ser_data'",domain = NA)
+        
   # Fit the SER model and compute the posterior statistics.
   res <- fit_ser_model_normal_core(dat,fit$prior,fit$lbf,fit$control)
   fit$prior     <- res$prior
@@ -397,13 +393,14 @@ fit_ser_model_normal_core <- function (dat, prior, lbf, control) {
   if (control$estimate_prior_variance & control$local) {
     if (control$trace | control$verbose == "detailed") {
       progress <- as.data.frame(matrix(0,control$maxiter + 1,5))
-      names(progress) <- c("iter","lbf","prior.var","d.lbf","d.prior.var")
+      names(progress) <- c("iter","lbf","s0","delta.lbf","delta.s0")
       progress[,"iter"] <- seq(1,control$maxiter + 1)
       if (control$verbose == "detailed") {
-        cat("iter log-Bayes factor   sigma0 d(logBF) d(sigma0)\n")
-        cat("---- ---------------- -------- -------- ---------\n")
+        cat("iter         logBF         s0  d(logBF)     d(s0)\n")
       }
     }
+    
+    reason_for_stopping <- "maxiter"
     for (iter in 1:control$maxiter) {
 
       # Save some quantities that are used to monitor progress.
@@ -423,22 +420,22 @@ fit_ser_model_normal_core <- function (dat, prior, lbf, control) {
       
       # Update the progress data frame.
       if (is.data.frame(progress)) {
-        progress[iter,"lbf"]         <- lbf
-        progress[iter,"prior.var"]   <- prior$prior_variance
-        progress[iter,"d.lbf"]       <- lbf - current_state$lbf
-        progress[iter,"d.prior.var"] <- prior$prior_variance - 
+        progress[iter,"lbf"]       <- lbf
+        progress[iter,"s0"]        <- prior$prior_variance
+        progress[iter,"delta.lbf"] <- lbf - current_state$lbf
+        progress[iter,"delta.s0"]  <- prior$prior_variance - 
                                         current_state$prior_variance
       }
 
       # Update the user about the algorithm's process.
       if (control$verbose == "detailed")
-        cat(sprintf("%4d %+16.9e %08.1e %+8.1e %+8.2e\n",
+        cat(sprintf("%4d  %+12.6g  %9.4g  %+8.2g  %+8.2g\n",
                     progress[iter,"iter"],
                     progress[iter,"lbf"],
-                    progress[iter,"prior.var"],
-                    progress[iter,"d.lbf"],
-                    progress[iter,"d.prior.var"]))
-
+                    progress[iter,"s0"],
+                    progress[iter,"delta.lbf"],
+                    progress[iter,"delta.s0"]))
+       
       # Check for errors as well as the stopping criteria. Some checks
       # are only performed after the first iteration.
       if (prior$prior_variance <= 0)
@@ -452,23 +449,33 @@ fit_ser_model_normal_core <- function (dat, prior, lbf, control) {
         if (!is.na(control$paramtol) &&
             abs(current_state$prior_variance - 
                 prior$prior_variance) < control$paramtol) {
-          if (control$verbose != "none")
-            message("parameter tolerance is met; model fitting is stopped",
-                    domain = NA)
+          reason_for_stopping <- "paramtol"
           break
         }
         if (!is.na(current_state$lbf) && 
             !is.na(control$lbftol) &&
             lbf - current_state$lbf < control$lbftol) {
-          if (control$verbose != "none")  
-            message("Bayes factor tolerance is met; model fitting is ",
-                    "stopped",domain = NA)
+          reason_for_stopping <- "lbftol"
           break
         }
       }
     }
-  }
 
+    if (control$verbose != "none") {
+      if (reason_for_stopping == "paramtol")
+        message("parameter estimation tolerance is met; model fitting ",
+                "is stopped",domain = NA)
+      else if (reason_for_stopping == "lbftol")
+        message("Bayes factor tolerance is met; model fitting is stopped",
+                domain = NA)
+      else if (reason_for_stopping == "maxiter")
+        message("model fitting is stopped because maximum number of ",
+                "iterations was reached",domain = NA)
+      else
+        stop("unknown stopping condition")
+    }
+  }
+  
   # Compute the posterior statistics one last time.
   current_state <- list(lbf = lbf)
   post <- compute_posterior_ebnm_normal(dat$bhat,dat$shat,
@@ -489,10 +496,10 @@ fit_ser_model_normal_core <- function (dat, prior, lbf, control) {
   # calculations.
   if (control$trace) {
     iter <- iter + 1
-    progress[iter,"lbf"]         <- lbf
-    progress[iter,"prior.var"]   <- prior$prior_variance
-    progress[iter,"d.lbf"]       <- lbf - current_state$lbf
-    progress[iter,"d.prior.var"] <- 0
+    progress[iter,"lbf"]       <- lbf
+    progress[iter,"s0"]        <- prior$prior_variance
+    progress[iter,"delta.lbf"] <- lbf - current_state$lbf
+    progress[iter,"delta.s0"]  <- 0
     progress <- progress[1:iter,]
   } else
     progress <- as.numeric(NA)

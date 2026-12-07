@@ -73,9 +73,6 @@
 #'   \item{lbf}{Approximate log-Bayes factor comparing the SuSiE model
 #'     to the \dQuote{null} model (b = 0).}
 #' 
-#'   \item{ser_lbf}{Log-Bayes factors for each of the single effect
-#'     regressions.}
-#' 
 #'   \item{residual_variance}{The residual variance parameter.}
 #'
 #'   \item{numiter}{The number of iterations of the IBSS model
@@ -192,7 +189,8 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   # - Write a "primer" on SuSiE in ebverse.
   # - Look into the possibility of simulating data using the LD matrix
   #   instead of X.
-  # - See susieR >= 2.0 for ways to improve verbose = TRUE output.
+  # - Add lbf's to credible sets (?).
+  # - Add "included_variables" output to summary.
   # - See susieR >= 2.0 for ways to improve summary method.
   # - Update the pkgdown site.
   # - Ask Gao Wang about being an "external advisor".
@@ -200,11 +198,11 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #   SuSiE model, (ii) a section on "Design of the SuSiE 
   #   model fitting and analysis interface", and (iii) a section
   #   on the "control" input argument.
-  # - Create a function to perform model selection or model
-  #   comparison by calling susie with different settings of L, 
-  #   e.g., compare_susie_models().
   # - Document (in detail) the "progress" and "verbose" outputs
   #   both for fit_susie_model() and fit_ser_model().
+  # - Create a function to perform *model selection* or *model
+  #   comparison* by calling susie with different settings of L, 
+  #   e.g., compare_susie_models().
   # - Implement some benchmarking experiments to compare running time
   #   of susieR (old and new versions) and ebverse on a variety
   #   of data sets, both individual-level and summary.
@@ -224,6 +222,7 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #   (Use a coalescent simulator?)
   # - Implement some functions for simulating data from susie models.
   # - Research efficient storage of genotype data (e.g., "pgen").
+  # - Think about how to make unit tests "efficient" (i.e., less code).
   # - Implement a new mlm_data object for PLINK "pgen" data sets.
   #   (Idea: specialized packages should be "Suggests".)
   # - Implement "global" estimation of parameters in the SER models.
@@ -265,13 +264,13 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
 fit_susie_model_core <- function (dat, fit, control) {
   progress <- as.numeric(NA)
   if (control$trace | control$verbose == "detailed") {
-    progress <- as.data.frame(matrix(0,control$maxiter,6))
-    names(progress) <- c("iter","elbo","resid.var","d.elbo","d.b","d.pip")
+    progress <- as.data.frame(matrix(0,control$maxiter,7))
+    names(progress) <- c("iter","elbo","sigma","delta.elbo","delta.sigma",
+                         "delta.coef","delta.pip")
     progress[,"iter"] <- 1:control$maxiter
-    if (control$verbose == "detailed") {
-      cat("iter       ELBO   sigma  d(ELBO) delta(b)  d(pip) d(sigma)\n") 
-      cat("---- ---------- ------- -------- -------- ------- --------\n")
-    }
+    if (control$verbose == "detailed")
+      cat("iter          ELBO      sigma   d(ELBO)  d(sigma)  d(coef)  ",
+          "d(pip)\n") 
   }
 
   # Get the number of single effects.
@@ -309,26 +308,25 @@ fit_susie_model_core <- function (dat, fit, control) {
     if (is.data.frame(progress)) {
       pip <- susie_get_pips(fit$ser)
       progress[iter,"elbo"]        <- fit$elbo
-      progress[iter,"resid.var"]   <- fit$residual_variance
-      progress[iter,"d.elbo"]      <- fit$elbo - current_state$elbo
-      progress[iter,"d.elbo"]      <- fit$elbo - current_state$elbo
-      progress[iter,"d.b"]         <- max(abs(b - current_state$b))
-      progress[iter,"d.pip"]       <- max(abs(pip - current_state$pip))
-      progress[iter,"d.resid.var"] <- fit$residual_variance - 
+      progress[iter,"sigma"]       <- fit$residual_variance
+      progress[iter,"delta.elbo"]  <- fit$elbo - current_state$elbo
+      progress[iter,"delta.sigma"] <- fit$residual_variance - 
                                       current_state$residual_variance
+      progress[iter,"delta.coef"]  <- max(abs(b - current_state$b))
+      progress[iter,"delta.pip"]   <- max(abs(pip - current_state$pip))
     }
 
     # Update the user about the algorithm's process.
     if (control$verbose == "detailed")
-      cat(sprintf("%4d %+8.3e %07.4f %+8.1e %8.2e %7.1e %+7.1e\n",
+      cat(sprintf("%4d  %+12.6g  %9.4g  %+8.2g  %+8.2g  %7.2g  %7.2g\n",
                   progress[iter,"iter"],
                   progress[iter,"elbo"],
-                  progress[iter,"resid.var"],
-                  progress[iter,"d.elbo"],
-                  progress[iter,"d.b"],
-                  progress[iter,"d.pip"],
-                  progress[iter,"d.resid.var"]))
-
+                  progress[iter,"sigma"],
+                  progress[iter,"delta.elbo"],
+                  progress[iter,"delta.sigma"],
+                  progress[iter,"delta.coef"],
+                  progress[iter,"delta.pip"]))
+      
     # Check for errors as well as the stopping criteria. Some checks
     # are only performed after the first iteration.
     if (fit$residual_variance <= 0)
@@ -422,26 +420,27 @@ variable.names.susie <- function (object, ...)
 #' @export
 #' 
 summary.susie <- function (object, coverage = 0.95, ...) {
-  pip <- susie_get_pips(object$ser)
-  b   <- compute_post_mean_susie(object$ser)
-  v   <- compute_post_var_susie(object$ser)
+  pip  <- susie_get_pips(object$ser)
+  b    <- compute_post_mean_susie(object$ser)
+  v    <- compute_post_var_susie(object$ser)
   post <- data.frame(pip  = pip,
                      mean = b,
                      var  = v,
                      row.names = variable.names(object))
+  cs  <- susie_get_credible_sets(object,post,coverage)
   out <- list(nvar              = nrow(object$ss),
               L                 = length(object$ser),
               elbo              = object$elbo,
               lbf               = object$lbf,
-              ser_lbf           = sapply(object$ser,"[[","lbf"),
               residual_variance = object$residual_variance,
               numiter           = ifelse(is.data.frame(object$progress),
                                          nrow(object$progress),
                                          as.numeric(NA)),
               fitted_values     = object$fitted_values,
               posterior         = post,
-              credible_sets     = susie_get_credible_sets(object,post,
-                                                          coverage))
+              credible_sets     = cs,
+              cs_summary        = susie_make_cs_summary(cs),
+              cs_variables      = susie_get_cs_variables(cs))
   class(out) <- c("summary_susie","list")
   return(out)
 }
@@ -471,7 +470,7 @@ print.summary_susie <- function (x, coverage = 0.95, ...) {
     cat(sprintf("(log) Bayes factor is %0.4f.\n",x$lbf))
   if (!is.na(x$elbo))
     cat(sprintf("ELBO is %0.4f.\n",x$elbo))
-  cs_sizes <- sapply(cs,length)
+  cs_sizes <- sapply(cs,nrow)
   if (L == 1) {
     cat(sprintf("The %0.0f%% CS contains %d %s.\n",
                 100*attr(cs,"target_coverage"),cs_sizes,
@@ -692,13 +691,48 @@ susie_get_credible_sets <- function (fit, posterior, coverage) {
   out        <- vector("list",L)
   names(out) <- names(fit$ser)
   for (k in 1:L) {
-    cs <- get_cs(fit$ser[[k]]$posterior$pip,coverage)
-    out[[k]] <- cbind(data.frame(index = cs,
-                                 name  = varnames[cs],
-                                 stringsAsFactors = FALSE),
-                      posterior[cs,])
+    pip <- fit$ser[[k]]$posterior$pip
+    cs  <- get_cs(pip,coverage)
+    out[[k]] <- data.frame(index = cs,
+                           name  = varnames[cs],
+                           pip   = pip[cs],
+                           mean  = posterior[cs,"mean"],
+                           var   = posterior[cs,"var"],
+                           stringsAsFactors = FALSE)
     rownames(out[[k]]) <- NULL
   }  
   attr(out,"target_coverage") <- coverage
+  return(out)
+}
+
+# TO DO: Explain here what this does, and how to use it.
+susie_make_cs_summary <- function (cs) {
+  L <- length(cs)
+  out <- data.frame(row.names = names(cs),
+                    index     = 1:L,
+                    size      = sapply(cs,nrow),
+                    sentinel  = sapply(cs,function (x) {
+                                  j <- which.max(x$pip)
+                                  return(x[j,"name"])
+                                }),
+                    stringsAsFactors = FALSE)
+  attr(out,"target_coverage") <- attr(cs,"coverage")
+  return(out)
+}
+
+# TO DO: Explain here what this does, and how to use it.
+susie_get_cs_variables <- function (cs) {
+  L <- length(cs)
+  out <- NULL
+  for (k in 1:L) {
+    x    <- cs[[k]]
+    x$cs <- k
+    out  <- rbind(out,x)
+  }
+  d   <- duplicated(out$index)
+  out <- out[!d,]
+  i   <- order(out$index,decreasing = FALSE)
+  out <- out[i,]
+  out$cs <- factor(out$cs,1:L)
   return(out)
 }
