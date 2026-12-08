@@ -281,6 +281,10 @@ fit_ser_model <- function (fit, dat, return_data = missing(dat), ...) {
 #'
 #' @param object An object of class \sQuote{ser}.
 #' 
+#' @return The summary method returns parameter estimates, posterior
+#'     quantities, and other useful information about the fitted SER
+#'     model.
+#' 
 #' @export
 #' 
 summary.ser <- function (object, ...)

@@ -6,6 +6,8 @@
 #'
 #' @inheritParams single_effect_regression
 #'
+#' @param prior Describe the 
+#' 
 #' @param init_method Describe the "init_method" input argument here.
 #' 
 #' @return Describe the return value here.
@@ -296,8 +298,9 @@ variable.names.ser_normal <- function (object, ...)
 #' @export
 #' 
 summary.ser_normal <- function (object, ...) {
-  out <- list(nvar = length(object$prior$prob),
-              lbf  = object$lbf,
+  out <- list(family = "ser_normal",
+              nvar   = length(object$prior$prob),
+              lbf    = object$lbf,
               prior_variance = object$prior$prior_variance)
   class(out) <- c("summary_ser_normal","list")
   return(out)

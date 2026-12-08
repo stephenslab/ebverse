@@ -32,9 +32,7 @@ ser_normal_control_default()
 \item{variable.names}{The names of the variables in the
 SER model.}
 
-\item{prior}{An object, possibly a list, specifying the SER
-prior. The exact form of this input will depend on which SER
-model is used.}
+\item{prior}{Describe the}
 
 \item{init_method}{Describe the "init_method" input argument here.}
 
