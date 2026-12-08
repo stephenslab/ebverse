@@ -78,7 +78,8 @@ included in the output.}
 
 \item{object}{An object of class \dQuote{susie}.}
 
-\item{\dots}{Other arguments.}
+\item{\dots}{Other arguments. (TO DO: Explain what this is used for
+in the print.summary_susie method.)}
 
 \item{coverage}{A number between 0 and 1 specifying the target
 coverage level for the credible sets.}

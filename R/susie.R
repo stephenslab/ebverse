@@ -186,7 +186,6 @@ init_susie_model <-
 fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #
   # TO DO:
-  # - Add lbfs to cs_summary.
   # - Write a "primer" on SuSiE in ebverse (working title: 
   #   "Revisiting the SuSiE model through the ebverse").
   # - Look into the possibility of simulating data using the LD matrix
@@ -198,7 +197,7 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #   model fitting and analysis interface", and (iii) a section
   #   on the "control" input argument.
   # - Document (in detail) the "progress" and "verbose" outputs
-  #   both for fit_susie_model() and fit_ser_model().
+  #   for fit_susie_model(),
   # - Create a function to perform *model selection* or *model
   #   comparison* by calling susie with different settings of L, 
   #   e.g., compare_susie_models().
@@ -211,8 +210,9 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #   analysis into R, then calls prepare_mlm_summary_data().
   # - Start to develop a mr.ash implementation (start with writing up 
   #   the model and posterior computations in the Overleaf).
-  # - Implement a predict method.
-  # - Implement a residuals method.
+  # - Implement a "predict" method.
+  # - Implement a "residuals" method.
+  # - Implement a "fitted" method.
   # - Add residuals to summary method? (see lm)
   # - Add r.squared (see lm) or similar (e.g., pve) to summary method.
   # - Run R CMD check --as-cran.
@@ -403,7 +403,8 @@ susie_control_default <- function()
 #'
 #' @param object An object of class \dQuote{susie}.
 #' 
-#' @param \dots Other arguments.
+#' @param \dots Other arguments. (TO DO: Explain what this is used for
+#'   in the print.summary_susie method.)
 #' 
 #' @importFrom stats variable.names
 #'
@@ -438,7 +439,7 @@ summary.susie <- function (object, coverage = 0.95, ...) {
               fitted_values     = object$fitted_values,
               posterior         = post,
               credible_sets     = cs,
-              cs_summary        = susie_make_cs_summary(cs),
+              cs_summary        = susie_make_cs_summary(object,cs),
               cs_variables      = susie_get_cs_variables(cs))
   class(out) <- c("summary_susie","list")
   return(out)
@@ -469,22 +470,25 @@ print.summary_susie <- function (x, coverage = 0.95, ...) {
     cat(sprintf("(log) Bayes factor is %0.4f.\n",x$lbf))
   if (!is.na(x$elbo))
     cat(sprintf("ELBO is %0.4f.\n",x$elbo))
-  cs_sizes <- sapply(cs,nrow)
-  if (L == 1) {
-    cat(sprintf("The %0.0f%% CS contains %d %s.\n",
-                100*attr(cs,"target_coverage"),cs_sizes,
-                ifelse(cs_sizes == 1,"variable","variables")))
-  } else {
-    cat(sprintf("The smallest %0.0f%% CS has %d %s; ",
-                100*attr(cs,"target_coverage"),min(cs_sizes),
-                ifelse(min(cs_sizes) == 1,"variable","variables")))
-    cat(sprintf("the largest has %d %s.\n",max(cs_sizes),
-                ifelse(max(cs_sizes) == 1,"variable","variables")))
-  }
   if (!is.na(x$numiter)) {
     cat(sprintf("%d iterations ",x$numiter))
     cat("of the IBSS algorithm were completed.\n")
   }
+  a <- 100*attr(cs,"target_coverage")
+  cs_sizes <- x$cs_summary$size
+  if (L == 1) {
+    cat(sprintf("The %0.0f%% CS contains %d %s.\n",a,cs_sizes,
+                ifelse(cs_sizes == 1,"variable","variables")))
+  } else {
+    cat(sprintf("The smallest %0.0f%% CS has %d %s; ",a,min(cs_sizes),
+                ifelse(min(cs_sizes) == 1,"variable","variables")))
+    cat(sprintf("the largest has %d %s.\n",max(cs_sizes),
+                ifelse(max(cs_sizes) == 1,"variable","variables")))
+  }
+  cat(sprintf("%d variables are included in at least one %0.0f%% CS.\n",
+              nrow(x$cs_variables),a))
+  cat("Credible set summary:\n")
+  print(x$cs_summary,...)
   return(invisible(x))
 }
 
@@ -704,22 +708,27 @@ susie_get_credible_sets <- function (fit, posterior, coverage) {
   return(out)
 }
 
-# TO DO: Explain here what this does, and how to use it.
-susie_make_cs_summary <- function (cs) {
+# Given a list of credible sets (cs) --- that is, an output from the
+# function susie_get_credible _sets() --- create a data frame
+# containing a summary of the credible sets.
+susie_make_cs_summary <- function (fit, cs) {
   L <- length(cs)
   out <- data.frame(row.names = names(cs),
                     index     = 1:L,
+                    lbf       = sapply(fit$ser,"[[","lbf"),
                     size      = sapply(cs,nrow),
                     sentinel  = sapply(cs,function (x) {
                                   j <- which.max(x$pip)
                                   return(x[j,"name"])
                                 }),
                     stringsAsFactors = FALSE)
-  attr(out,"target_coverage") <- attr(cs,"coverage")
   return(out)
 }
 
-# TO DO: Explain here what this does, and how to use it.
+# Given a list of credible sets (cs) --- that is, an output from the
+# function susie_get_credible_sets() --- create a single data frame
+# listing all the variables included in at least one CS (without
+# listing any variable more than once).
 susie_get_cs_variables <- function (cs) {
   L <- length(cs)
   out <- NULL
