@@ -30,21 +30,39 @@
 #' 
 #' @return See \link{single_effect_regression}.
 #' 
-#' @details Add details here about:
-#'
-#'  Progress/verbose output.
-#'  
-#'  Control parameters.
+#' @details When \code{control$trace = TRUE}, the \sQuote{progress}
+#'   return value is a data frame with the following five columns:
+#'   \enumerate{
 #' 
-#'  \code{estimate_prior_variance} When
-#'     \code{estimate_prior_variance = TRUE}, the prior variance
-#'     parameter is estimated.
+#'     \item \sQuote{iter}, iteration number.
 #'
-#'   \code{global_prior_variance} When
-#'     \code{global_prior_variance = TRUE}, the prior variance parameters
-#'     are shared with other SERs for which this setting is also
-#'     \code{TRUE}.
+#'     \item \sQuote{lbf}, log-Bayes factor.
 #'
+#'     \item \sQuote{s0}, prior variance.
+#' 
+#'     \item \sQuote{delta.lbf}, change in the log-Bayes factor
+#'     from one iteration to the next.
+#'
+#'     \item \sQuote{delta.s0}, change in the prior variance from
+#'     one iteration to the next.
+#'
+#'   }
+#'   This information is also printed to the console when
+#'   \code{control$verbose = TRUE}.
+#'  
+#'
+#'   Some additional information about the control parameters:
+#'   \itemize{
+#'
+#'     \item When \code{control$estimate_prior_variance = TRUE}, the
+#'     prior variance parameter is estimated.
+#'
+#'     \item When \code{control$global_prior_variance = TRUE}, the prior
+#'     variance parameters are shared with any other SERs in which
+#'     this setting is also \code{TRUE}.
+#'
+#' }
+#' 
 #' @seealso \link{single_effect_regression}, \link{susie}
 #' 
 #' @examples

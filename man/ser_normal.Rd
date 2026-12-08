@@ -81,20 +81,38 @@ Methods for fitting and computing posterior statistics
   that can be learned to the data.
 }
 \details{
-Add details here about:
+When \code{control$trace = TRUE}, the \sQuote{progress}
+  return value is a data frame with the following five columns:
+  \enumerate{
 
- Progress/verbose output.
+    \item \sQuote{iter}, iteration number.
+
+    \item \sQuote{lbf}, log-Bayes factor.
+
+    \item \sQuote{s0}, prior variance.
+
+    \item \sQuote{delta.lbf}, change in the log-Bayes factor
+    from one iteration to the next.
+
+    \item \sQuote{delta.s0}, change in the prior variance from
+    one iteration to the next.
+
+  }
+  This information is also printed to the console when
+  \code{control$verbose = TRUE}.
  
- Control parameters.
 
- \code{estimate_prior_variance} When
-    \code{estimate_prior_variance = TRUE}, the prior variance
-    parameter is estimated.
+  Some additional information about the control parameters:
+  \itemize{
 
-  \code{global_prior_variance} When
-    \code{global_prior_variance = TRUE}, the prior variance parameters
-    are shared with other SERs for which this setting is also
-    \code{TRUE}.
+    \item When \code{control$estimate_prior_variance = TRUE}, the
+    prior variance parameter is estimated.
+
+    \item When \code{control$global_prior_variance = TRUE}, the prior
+    variance parameters are shared with any other SERs in which
+    this setting is also \code{TRUE}.
+
+}
 }
 \examples{
 # TO DO: Add one or several examples.
