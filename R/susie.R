@@ -189,8 +189,8 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   # - Make sure susie summary works after model initialization and
   #   before running fit_susie_model().
   # - Document the ser_normal class.
-  # - Write a "primer" on SuSiE in ebverse (working title: "A
-  #   (re)introduction to SuSiE through the ebverse").
+  # - Write a "primer" on SuSiE in ebverse (working title: 
+  #   "Revisiting the SuSiE model through the ebverse").
   # - Look into the possibility of simulating data using the LD matrix
   #   instead of X.
   # - Add lbf's to credible sets (?).

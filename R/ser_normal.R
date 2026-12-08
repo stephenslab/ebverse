@@ -3,13 +3,30 @@
 #' @title An SER Family with Zero-Centered Normal Priors for the
 #'   Coefficients
 #'
-#' @description Add description here.
+#' @description Methods for fitting and computing posterior statistics
+#'   from single effect regression (SER) models in which the nonzero
+#'   coefficients are i.i.d. normal with zero mean and a variance
+#'   that can be learned to the data. 
 #'
 #' @inheritParams single_effect_regression
 #'
-#' @param prior Describe the "prior" input argument here.
+#' @param prior Specification of the SER prior. This is a list with
+#'   two components: \sQuote{prob}, a single number or a vector of
+#'   numbers of the same length as the number of variables
+#'   specifying the prior inclusion proabilities (if this is a
+#'   single number, then the prior inclusion probabilities are the
+#'   same for all variables); \sQuote{prior_variance}, a number
+#'   specifying the prior variance of the nonzero coefficients. Note
+#'   that if the prior inclusion probabilities do not add up to 1,
+#'   then are automatically divided by the total to ensure that they
+#'   are probabilities.
 #' 
-#' @param init_method Describe the "init_method" input argument here.
+#' @param init_method When \code{init_method = "null"}, the initial
+#'   guess for the posterior is that the posterior means are all
+#'   zero. When \code{init_methd = "random"}, the posterior mean
+#'   estimates are initialized randomly. Alternatively, when
+#'   \code{init_method} is a single number or a numeric vector, the
+#'   posterior means are initialized to these values.
 #' 
 #' @return See \link{single_effect_regression}.
 #' 

@@ -76,7 +76,7 @@
 #'   multiple regression model in which only a single candidate
 #'   variable is active (\dQuote{included}). Therefore, the
 #'   posterior distribution becomes a \dQuote{mixture} of simpler
-#'   single-variable regression models.
+#'   single-variable regression models. 
 #'
 #'   The first element of an SER model is a multiple regression
 #'   model of an outcome y,
@@ -93,12 +93,18 @@
 #'   coefficient \eqn{j} is nonzero with prior probability
 #'   \eqn{\pi_j}, and the nonzero coefficient is assigned a normal
 #'   prior with zero mean and a variance \eqn{\sigma_0^2} which may be
-#'   estimated. Because the SER posterior reduces to a mixture of
-#'   single-variable regression models, the sufficient statistics
-#'   needed to compute the posterior are the same as the sufficient
-#'   statistics needed to compute the posterior under each
-#'   single-variable model, such as the least-squares estimate of each
-#'   coefficient and its variance.
+#'   estimated.
+#'
+#'   Because the SER posterior reduces to a mixture of single-variable
+#'   regression models, the sufficient statistics needed to compute
+#'   the posterior are the same as the sufficient statistics needed to
+#'   compute the posterior under each single-variable model, such as
+#'   the least-squares estimate of each coefficient and its variance.
+#'
+#'   There is an alternative and more general definition of a single
+#'   effect regression model in which the SER model is defined as a
+#'   \emph{mapping} from the prior settings and the single-variable
+#'   statistics to a posterior distribution.
 #' 
 #'   The key steps of an analysis with a single effect regression are:
 #'   (i) prepare the data using the \code{prepare_ser_data} function;
