@@ -45,11 +45,11 @@ then are automatically divided by the total to ensure that they
 are probabilities.}
 
 \item{init_method}{When \code{init_method = "null"}, the initial
-guess for the posterior is that the posterior means are all
-zero. When \code{init_methd = "random"}, the posterior mean
-estimates are initialized randomly. Alternatively, when
-\code{init_method} is a single number or a numeric vector, the
-posterior means are initialized to these values.}
+guess for the posterior is that the posterior means of the
+coefficients are all zero. When \code{init_methd = "random"},
+the posterior means are initialized randomly. Alternatively,
+when \code{init_method} is a single number or a numeric vector,
+the posterior means are initialized to these values.}
 
 \item{control}{A list specifying settings that control the model
 fitting. See \sQuote{Details} for more information.}

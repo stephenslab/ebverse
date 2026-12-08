@@ -42,10 +42,13 @@
 #'     include parameters that change during model fitting.}
 #'
 #'   \item{lbf}{Log-Bayes factor comparing the SER model to the
-#'     \dQuote{null} model (when b = 0).}
+#'     \dQuote{null} model (when b = 0). The Bayes factors are not
+#'     defined without data, so is \code{NA} when the model is
+#'     initialized.}
 #'
 #'   \item{KL}{Kullback-Leibler divergence between the SER posterior
-#'     distribution and the SER prior.}
+#'     distribution and the SER prior. It is \code{NA} when the model
+#'     is initialized.}
 #'
 #'   \item{posterior}{A data frame with one row per variable and the
 #'     following columns: \sQuote{lbf}, the log-Bayes factor;
@@ -53,7 +56,9 @@
 #'     \sQuote{mean}, the posterior mean of the regression
 #'     coefficient; \sQuote{var}, the posterior variance of the
 #'     regression coefficient. The posterior output from
-#'     \code{init_ser_model} is only an initial guess.}
+#'     \code{init_ser_model} is only an initial guess. Also
+#'     note that the Bayes factors are not defined without data,
+#'     so \sQuote{lbf} is \code{NA} upon model initialization.}
 #'
 #'   \item{progress}{A data frame containing detailed information
 #'     about progress on the model fitting. See \sQuote{Details} for
@@ -149,8 +154,10 @@
 #'   \enumerate{
 #' 
 #'   \item A function that initializes the SER model and posterior
-#'     statistics (e.g., \code{init_ser_model_normal}). It returns
-#'     an \sQuote{ser} model.
+#'     statistics (e.g., \code{init_ser_model_normal}). It returns an
+#'     \sQuote{ser} model containing the initial parameter estimates
+#'     and initial \dQuotes{guesses} of the posterior statistics
+#'     (they are guesses because we haven't seen the data yet).
 #' 
 #'   \item A \sQuote{fit_ser_model} method that takes at least two
 #'     inputs, an \sQuote{ser} model and an \sQuote{ser_data} data

@@ -22,11 +22,11 @@
 #'   are probabilities.
 #' 
 #' @param init_method When \code{init_method = "null"}, the initial
-#'   guess for the posterior is that the posterior means are all
-#'   zero. When \code{init_methd = "random"}, the posterior mean
-#'   estimates are initialized randomly. Alternatively, when
-#'   \code{init_method} is a single number or a numeric vector, the
-#'   posterior means are initialized to these values.
+#'   guess for the posterior is that the posterior means of the
+#'   coefficients are all zero. When \code{init_methd = "random"},
+#'   the posterior means are initialized randomly. Alternatively,
+#'   when \code{init_method} is a single number or a numeric vector,
+#'   the posterior means are initialized to these values.
 #' 
 #' @return See \link{single_effect_regression}.
 #' 
@@ -80,10 +80,6 @@ init_ser_model_normal <-
             init_method = "null",
             control = list(),
             ...) {
-  #
-  # TO DO: Implement "init_method" option for posterior means to be
-  # specified manually.
-  #
 
   # Basic checks and processing of the inputs.
   nvar <- length(variable.names)
@@ -99,7 +95,7 @@ init_ser_model_normal <-
                         keep.null = TRUE)
 
   # Make an initial guess for the posterior statistics.
-  posterior <- data.frame(lbf  = 0,
+  posterior <- data.frame(lbf  = as.numeric(NA),
                           pip  = prior$prob,
                           mean = 0,
                           var  = prior$prior_variance,
@@ -151,7 +147,6 @@ fit_ser_model.ser_normal <- function (fit, dat,
   # - Implement an Rcpp version of this and see if it speeds up 
   #   fit_susie_model() for the small n, large J case.
   # - Add some simple unit tests.
-  # - Fill out the docs, and in particular define the SER model.
   # - Give a small example illustrating its use.
   # - Run R CMD check.
   #
