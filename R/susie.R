@@ -187,7 +187,7 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #
   # TO DO:
   # - Write a "primer" on SuSiE in ebverse (working title: 
-  #   "Revisiting the SuSiE model through the ebverse").
+  #   "Revisiting SuSiE models through the ebverse").
   # - Look into the possibility of simulating data using the LD matrix
   #   instead of X.
   # - Update the pkgdown site.
