@@ -291,7 +291,7 @@ fit_ser_model <- function (fit, dat, return_data = missing(dat), ...) {
 #' @export
 #' 
 summary.ser <- function (object, ...)
-  list(family = class(fit_ser)[1],
+  list(family = class(object)[1],
        nvar = length(variable.names(object)))
 
 #' @rdname single_effect_regression

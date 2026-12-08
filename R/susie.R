@@ -186,16 +186,11 @@ init_susie_model <-
 fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #
   # TO DO:
-  # - Make sure susie summary works after model initialization and
-  #   before running fit_susie_model().
-  # - Document the ser_normal class.
+  # - Add lbfs to cs_summary.
   # - Write a "primer" on SuSiE in ebverse (working title: 
   #   "Revisiting the SuSiE model through the ebverse").
   # - Look into the possibility of simulating data using the LD matrix
   #   instead of X.
-  # - Add lbf's to credible sets (?).
-  # - Add "included_variables" output to summary.
-  # - See susieR >= 2.0 for ways to improve summary method.
   # - Update the pkgdown site.
   # - Ask Gao Wang about being an "external advisor".
   # - Fill out "Details", including: (i) a section defining the
@@ -439,8 +434,7 @@ summary.susie <- function (object, coverage = 0.95, ...) {
               lbf               = object$lbf,
               residual_variance = object$residual_variance,
               numiter           = ifelse(is.data.frame(object$progress),
-                                         nrow(object$progress),
-                                         as.numeric(NA)),
+                                         nrow(object$progress),0),
               fitted_values     = object$fitted_values,
               posterior         = post,
               credible_sets     = cs,
