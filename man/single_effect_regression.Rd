@@ -124,9 +124,8 @@ included in the output.}
   estimates. See \sQuote{Details} for precise definitions of
   these terms.
 
-The summary method returns parameter estimates, posterior
-    quantities, and other useful information about the fitted SER
-    model.
+The summary method returns parameter estimates and other
+  potentially useful information about the fitted SER model.
 }
 \description{
 Methods for fitting single effect regression (SER)

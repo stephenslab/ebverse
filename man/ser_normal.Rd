@@ -58,14 +58,17 @@ included in the output.}
 \item{x}{An object of class \sQuote{ser}.}
 }
 \value{
-See \link{single_effect_regression} for information about the
-  return values.
+See \link{single_effect_regression}.
 }
 \description{
 Add description here.
 }
 \details{
-Add details here.
+Add details here about:
+
+ Progress/verbose output.
+ 
+ Control parameters.
 
  \code{estimate_prior_variance} When
     \code{estimate_prior_variance = TRUE}, the prior variance

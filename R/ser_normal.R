@@ -11,10 +11,13 @@
 #' 
 #' @param init_method Describe the "init_method" input argument here.
 #' 
-#' @return See \link{single_effect_regression} for information about the
-#'   return values.
+#' @return See \link{single_effect_regression}.
 #' 
-#' @details Add details here.
+#' @details Add details here about:
+#'
+#'  Progress/verbose output.
+#'  
+#'  Control parameters.
 #' 
 #'  \code{estimate_prior_variance} When
 #'     \code{estimate_prior_variance = TRUE}, the prior variance
@@ -303,8 +306,11 @@ variable.names.ser_normal <- function (object, ...)
 #' 
 summary.ser_normal <- function (object, ...) {
   out <- list(family = "ser_normal",
-              nvar   = length(object$prior$prob),
-              lbf    = object$lbf,
+              nvar    = length(object$prior$prob),
+              numiter = ifelse(is.data.frame(object$progress),
+                               nrow(object$progress),
+                               as.numeric(NA)),
+              lbf     = object$lbf,
               prior_variance = object$prior$prior_variance)
   class(out) <- c("summary_ser_normal","list")
   return(out)
@@ -323,6 +329,8 @@ print.summary_ser_normal <- function (x, ...) {
   cat(sprintf("variance %0.3f.\n",x$prior_variance))
   if (!is.na(x$lbf))
     cat(sprintf("SER (log) Bayes factor is %0.3f.\n",x$lbf))
+  if (!is.na(x$numiter))
+    cat(sprintf("%d EM updates were performed.\n",x$numiter))
   return(invisible(x))
 }
 
