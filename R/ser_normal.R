@@ -4,16 +4,10 @@
 #'
 #' @description Add description here.
 #'
-#' @param variable.names Describe the "variable.names" input argument
-#'   here. See \url{https://roxygen2.r-lib.org/articles/reuse.html}.
+#' @inheritParams single_effect_regression
 #'
-#' @param prior Describe the "prior" input argument here.
-#'
-#' @param init_method Describe the "init_method" input argument
-#'   here.
-#'
-#' @param control Describe the "control" input argument here.
-#'
+#' @param init_method Describe the "init_method" input argument here.
+#' 
 #' @return Describe the return value here.
 #' 
 #' @details Add details here.
@@ -41,8 +35,9 @@ init_ser_model_normal <-
   function (variable.names, 
             prior = list(prob = 1/length(variable.names), 
                          prior_variance = 1),
-            init_method = c("null","random"),
-            control = list()) {
+            init_method = "null",
+            control = list(),
+            ...) {
   #
   # TO DO: Implement "init_method" option for posterior means to be
   # specified manually.
@@ -58,7 +53,6 @@ init_ser_model_normal <-
     stop("prior$prior_variance should be a positive number",domain = NA)
   prior$prob <- prior$prob/sum(prior$prob)
   names(prior$prob) <- variable.names
-  init_method <- match.arg(init_method)
   control <- modifyList(ser_normal_control_default(),control,
                         keep.null = TRUE)
 
@@ -68,8 +62,12 @@ init_ser_model_normal <-
                           mean = 0,
                           var  = prior$prior_variance,
                           row.names = variable.names)
-  if (init_method == "random")
+  if (is.numeric(init_method))
+    posterior$mean <- init_method
+  else if (init_method == "random")
     posterior$mean <- rnorm(nvar,0,sqrt(prior$prior_variance))
+  else if (init_method != "null")
+    stop("Invalid setting of 'init_method'")
 
   # Initialize the SER model.
   fit <- list(prior     = prior,
@@ -101,11 +99,6 @@ ser_normal_control_default <- function()
        verbose  = "none")
 
 #' @rdname ser_normal
-#'
-#' @param fit Describe the "fit" input argument here.
-#' 
-#' @param dat An object of class \sQuote{ser_data}, such as the
-#'   output from a call to \code{prepare_ser_data}.
 #'
 #' @export
 #' 
@@ -291,8 +284,6 @@ fit_ser_model_normal_core <- function (dat, prior, lbf, control) {
 #'
 #' @param object An object of class \sQuote{ser}.
 #'
-#' @param \dots Describe the extra arguments here.
-#' 
 #' @importFrom stats variable.names
 #'
 #' @export

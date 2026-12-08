@@ -13,8 +13,9 @@
 init_ser_model_normal(
   variable.names,
   prior = list(prob = 1/length(variable.names), prior_variance = 1),
-  init_method = c("null", "random"),
-  control = list()
+  init_method = "null",
+  control = list(),
+  ...
 )
 
 ser_normal_control_default()
@@ -28,22 +29,30 @@ ser_normal_control_default()
 \method{print}{summary_ser_normal}(x, ...)
 }
 \arguments{
-\item{variable.names}{Describe the "variable.names" input argument
-here. See \url{https://roxygen2.r-lib.org/articles/reuse.html}.}
+\item{variable.names}{The names of the variables in the
+SER model.}
 
-\item{prior}{Describe the "prior" input argument here.}
+\item{prior}{An object, possibly a list, specifying the SER
+prior. The exact form of this input will depend on which SER
+model is used.}
 
-\item{init_method}{Describe the "init_method" input argument
-here.}
+\item{init_method}{Describe the "init_method" input argument here.}
 
-\item{control}{Describe the "control" input argument here.}
+\item{control}{A list specifying settings that control the model
+fitting.}
 
-\item{fit}{Describe the "fit" input argument here.}
+\item{...}{Additional arguments controlling the model fitting.}
+
+\item{fit}{An object of class \sQuote{ser} that captures the state
+of an SER model fit, typically the output from running an
+\sQuote{init_ser_model} function, or an output from a previous
+\code{fit_ser_model} call.}
 
 \item{dat}{An object of class \sQuote{ser_data}, such as the
 output from a call to \code{prepare_ser_data}.}
 
-\item{\dots}{Describe the extra arguments here.}
+\item{return_data}{If \code{return_data = TRUE}, the input data are
+included in the output.}
 
 \item{object}{An object of class \sQuote{ser}.}
 

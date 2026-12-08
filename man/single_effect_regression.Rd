@@ -5,6 +5,7 @@
 \alias{init_ser_model}
 \alias{prepare_ser_data}
 \alias{fit_ser_model}
+\alias{summary.ser}
 \alias{print.ser}
 \title{Fitting Single Effect Regression Models}
 \usage{
@@ -13,12 +14,15 @@ init_ser_model(
   family = "normal",
   prior = list(prob = 1/length(variable.names), prior_variance = 1),
   init_method = "null",
-  control = list()
+  control = list(),
+  ...
 )
 
 prepare_ser_data(bhat, shat, X, y, residual_variance)
 
 fit_ser_model(fit, dat, return_data = missing(dat), ...)
+
+\method{summary}{ser}(object, ...)
 
 \method{print}{ser}(x, ...)
 }
@@ -31,14 +35,15 @@ information.}
 
 \item{prior}{An object, possibly a list, specifying the SER
 prior. The exact form of this input will depend on which SER
-model is used. See \sQuote{Details} for further information.}
+model is used.}
 
-\item{init_method}{Posterior statistics need to be in SER model
-fits at all times, even if they are just initial guesses. This
-argument specifies how the initial guess is obtained.}
+\item{init_method}{This argument specifies an initial guess of the
+posterior statistics.}
 
 \item{control}{A list specifying settings that control the model
-fitting. See \sQuote{Details} for further information.}
+fitting.}
+
+\item{\dots}{Additional arguments controlling the model fitting.}
 
 \item{bhat}{A numeric vector containing least-squares estimates of
 the coefficients.}
@@ -69,7 +74,7 @@ output from a call to \code{prepare_ser_data}.}
 \item{return_data}{If \code{return_data = TRUE}, the input data are
 included in the output.}
 
-\item{\dots}{Additional arguments controlling the model fitting.}
+\item{object}{An object of class \sQuote{ser}.}
 
 \item{x}{An object of class \sQuote{ser}.}
 }
@@ -90,9 +95,11 @@ included in the output.}
 
   \item{posterior}{A data frame with one row per variable and the
     following columns: \sQuote{lbf}, the log-Bayes factor;
-    \sQuote{pip}, the posterior inclusion probability; \sQuote{mean},
-    the posterior mean of the regression coefficient; \sQuote{var},
-    the posterior variance of the regression coefficient.}
+    \sQuote{pip}, the posterior inclusion probability;
+    \sQuote{mean}, the posterior mean of the regression
+    coefficient; \sQuote{var}, the posterior variance of the
+    regression coefficient. The posterior output from
+    \code{init_ser_model} is only an initial guess.}
 
   \item{progress}{A data frame containing detailed information
     about progress on the model fitting. See \sQuote{Details} for
@@ -127,8 +134,9 @@ Methods for fitting single effect regression (SER)
   is the main method for fitting SER models and returning key
   posterior statistics. SER models are implemented in a modular
   (object-oriented) interface, allowing for different
-  types of SER families (see \sQuote{Details} for a general
-  specification of SER classes).
+  types of SER families. See \sQuote{Details} for a general
+  specification of SER classes, and see \link{ser_normal} for an
+  example.
 }
 \details{
 A single effect regression (SER) model is a Bayesian
@@ -161,32 +169,10 @@ A single effect regression (SER) model is a Bayesian
 
   The key steps of an analysis with a single effect regression are:
   (i) prepare the data using the \code{prepare_ser_data} function;
-  (ii) initialize the SER model using the \code{init_ser_data}
-  function; and (iii) fit the model and compute posterior
-  statistics from the fitted model using the \code{fit_ser_data}
-  function. 
-
-  \bold{Design of single effect regression classes.} A
-  \dQuote{single effect regression} (SER) class has at a minimum
-  the following four elements:
-  \enumerate{
-
-  \item A function that initializes the SER model (e.g.,
-    \code{init_ser_model_normal}). It returns an \sQuote{ser}
-    model.
-
-  \item A \sQuote{fit_ser_model} method that takes at least two
-    inputs, an \sQuote{ser} model and an \sQuote{ser_data} data
-    set. It returns an updated SER model (object of class
-    \sQuote{ser}). See \sQuote{Value} for details.
-
-  \item A \sQuote{variable.names} method that returns the
-    variable names.
-
-  \item A \sQuote{summary} method that extracts the estimated
-    model parameters and other quantities that may be useful.
- 
-  }
+  (ii) initialize the SER model and posterior statistics using the
+  \code{init_ser_data} function; and (iii) fit the model and
+  compute posterior statistics from the fitted model using the
+  \code{fit_ser_data} function.
 
   The \code{control} argument is a list in which the named components
   will override the default model fitting settings. The default
@@ -226,6 +212,31 @@ In \code{prepare_ser_data}, only provide (bhat, shat) or
   (X, y); an error will occur if the wrong combination of data
   are provided.
 }
+\section{Design of single effect regression classes}{
+
+
+  \dQuote{single effect regression} (SER) class has at a minimum
+  the following four elements:
+  \enumerate{
+
+  \item A function that initializes the SER model and posterior
+    statistics (e.g., \code{init_ser_model_normal}). It returns
+    an \sQuote{ser} model.
+
+  \item A \sQuote{fit_ser_model} method that takes at least two
+    inputs, an \sQuote{ser} model and an \sQuote{ser_data} data
+    set. It returns an updated SER model (object of class
+    \sQuote{ser}). See \sQuote{Value} for details.
+
+  \item A \sQuote{variable.names} method that returns the names
+    of the variables.
+
+  \item A \sQuote{summary} method that extracts the estimated
+    model parameters and other quantities that may be useful.
+ 
+  }
+}
+
 \examples{
 # TO DO: Add one or several examples.
 
@@ -242,5 +253,5 @@ Single Effects} model.} \emph{PLoS Genetics}, \bold{18}(5),
 e1010299.
 }
 \seealso{
-\link{susie}, \link{ser_normal}
+\link{ser_normal}, \link{susie}
 }
