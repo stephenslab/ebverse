@@ -1,16 +1,18 @@
 #' @name ser_normal
 #'
-#' @title SER Family with Adaptive, Zero-Centered Normal Priors
+#' @title An SER Family with Zero-Centered Normal Priors for the
+#'   Coefficients
 #'
 #' @description Add description here.
 #'
 #' @inheritParams single_effect_regression
 #'
-#' @param prior Describe the 
+#' @param prior Describe the "prior" input argument here.
 #' 
 #' @param init_method Describe the "init_method" input argument here.
 #' 
-#' @return Describe the return value here.
+#' @return See \link{single_effect_regression} for information about the
+#'   return values.
 #' 
 #' @details Add details here.
 #' 
@@ -23,7 +25,7 @@
 #'     are shared with other SERs for which this setting is also
 #'     \code{TRUE}.
 #'
-#' @seealso \link{single_effect_regression}
+#' @seealso \link{single_effect_regression}, \link{susie}
 #' 
 #' @examples
 #' # TO DO: Add one or several examples.
@@ -295,6 +297,8 @@ variable.names.ser_normal <- function (object, ...)
 
 #' @rdname ser_normal
 #'
+#' @inheritParams single_effect_regression
+#' 
 #' @export
 #' 
 summary.ser_normal <- function (object, ...) {

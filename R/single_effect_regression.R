@@ -29,7 +29,7 @@
 #'   posterior statistics.
 #' 
 #' @param control A list specifying settings that control the model
-#'   fitting.
+#'   fitting. See \sQuote{Details} for more information.
 #'
 #' @param \dots Other arguments.
 #' 
@@ -42,7 +42,7 @@
 #'     include parameters that change during model fitting.}
 #'
 #'   \item{lbf}{Log-Bayes factor comparing the SER model to the
-#'     \dQuote{null} model (b = 0).}
+#'     \dQuote{null} model (when b = 0).}
 #'
 #'   \item{KL}{Kullback-Leibler divergence between the SER posterior
 #'     distribution and the SER prior.}
@@ -269,8 +269,6 @@ prepare_ser_data <- function (bhat, shat, X, y, residual_variance) {
 #' @param return_data If \code{return_data = TRUE}, the input data are
 #'   included in the output.
 #'
-#' @param \dots Additional arguments controlling the model fitting.
-#' 
 #' @export
 #'
 fit_ser_model <- function (fit, dat, return_data = missing(dat), ...) {

@@ -41,9 +41,9 @@ model is used.}
 posterior statistics.}
 
 \item{control}{A list specifying settings that control the model
-fitting.}
+fitting. See \sQuote{Details} for more information.}
 
-\item{\dots}{Additional arguments controlling the model fitting.}
+\item{\dots}{Other arguments.}
 
 \item{bhat}{A numeric vector containing least-squares estimates of
 the coefficients.}
@@ -88,7 +88,7 @@ included in the output.}
     include parameters that change during model fitting.}
 
   \item{lbf}{Log-Bayes factor comparing the SER model to the
-    \dQuote{null} model (b = 0).}
+    \dQuote{null} model (when b = 0).}
 
   \item{KL}{Kullback-Leibler divergence between the SER posterior
     distribution and the SER prior.}

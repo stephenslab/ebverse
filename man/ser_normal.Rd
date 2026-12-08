@@ -8,7 +8,8 @@
 \alias{variable.names.ser_normal}
 \alias{summary.ser_normal}
 \alias{print.summary_ser_normal}
-\title{SER Family with Adaptive, Zero-Centered Normal Priors}
+\title{An SER Family with Zero-Centered Normal Priors for the
+  Coefficients}
 \usage{
 init_ser_model_normal(
   variable.names,
@@ -32,14 +33,14 @@ ser_normal_control_default()
 \item{variable.names}{The names of the variables in the
 SER model.}
 
-\item{prior}{Describe the}
+\item{prior}{Describe the "prior" input argument here.}
 
 \item{init_method}{Describe the "init_method" input argument here.}
 
 \item{control}{A list specifying settings that control the model
-fitting.}
+fitting. See \sQuote{Details} for more information.}
 
-\item{...}{Additional arguments controlling the model fitting.}
+\item{...}{Other arguments.}
 
 \item{fit}{An object of class \sQuote{ser} that captures the state
 of an SER model fit, typically the output from running an
@@ -57,7 +58,8 @@ included in the output.}
 \item{x}{An object of class \sQuote{ser}.}
 }
 \value{
-Describe the return value here.
+See \link{single_effect_regression} for information about the
+  return values.
 }
 \description{
 Add description here.
@@ -79,5 +81,5 @@ Add details here.
 
 }
 \seealso{
-\link{single_effect_regression}
+\link{single_effect_regression}, \link{susie}
 }
