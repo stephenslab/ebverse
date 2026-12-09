@@ -6,20 +6,22 @@
   maximizing the likelihood, but potentially other parameters
   could be estimated as well. The &amp;#8216;fit_ser_model&amp;#8217; method
   is the main method for fitting SER models and returning key
-  posterior statistics. SER models are implemented as a modular
-  (&amp;#8220;object-oriented&amp;#8221;) interface, allowing for different
-  types of SER families (see &amp;#8216;Details&amp;#8217; for a general
-  specification of SER classes)."><meta property="og:description" content="Methods for fitting single effect regression (SER)
+  posterior statistics. SER models are implemented in a modular
+  (object-oriented) interface, allowing for different
+  types of SER families. See &amp;#8216;Details&amp;#8217; for a general
+  specification of SER classes, and see ser_normal for an
+  example."><meta property="og:description" content="Methods for fitting single effect regression (SER)
   models and computing posterior statistics from summary
   data. Typically the model fitting involves estimating
   parameters in the prior (&amp;#8220;hyperparameters&amp;#8221;) by
   maximizing the likelihood, but potentially other parameters
   could be estimated as well. The &amp;#8216;fit_ser_model&amp;#8217; method
   is the main method for fitting SER models and returning key
-  posterior statistics. SER models are implemented as a modular
-  (&amp;#8220;object-oriented&amp;#8221;) interface, allowing for different
-  types of SER families (see &amp;#8216;Details&amp;#8217; for a general
-  specification of SER classes)."></head><body>
+  posterior statistics. SER models are implemented in a modular
+  (object-oriented) interface, allowing for different
+  types of SER families. See &amp;#8216;Details&amp;#8217; for a general
+  specification of SER classes, and see ser_normal for an
+  example."></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -27,7 +29,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ebverse</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1-115</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1-136</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -59,10 +61,11 @@
   maximizing the likelihood, but potentially other parameters
   could be estimated as well. The ‘fit_ser_model’ method
   is the main method for fitting SER models and returning key
-  posterior statistics. SER models are implemented as a modular
-  (“object-oriented”) interface, allowing for different
-  types of SER families (see ‘Details’ for a general
-  specification of SER classes).</p>
+  posterior statistics. SER models are implemented in a modular
+  (object-oriented) interface, allowing for different
+  types of SER families. See ‘Details’ for a general
+  specification of SER classes, and see <a href="ser_normal.html">ser_normal</a> for an
+  example.</p>
     </div>
 
     <div class="section level2">
@@ -72,35 +75,18 @@
 <span>  family <span class="op">=</span> <span class="st">"normal"</span>,</span>
 <span>  prior <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>prob <span class="op">=</span> <span class="fl">1</span><span class="op">/</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">variable.names</span><span class="op">)</span>, prior_variance <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>,</span>
 <span>  init_method <span class="op">=</span> <span class="st">"null"</span>,</span>
-<span>  control <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu">init_ser_model_normal</span><span class="op">(</span></span>
-<span>  <span class="va">variable.names</span>,</span>
-<span>  prior <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>prob <span class="op">=</span> <span class="fl">1</span><span class="op">/</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">variable.names</span><span class="op">)</span>, prior_variance <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>,</span>
-<span>  init_method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"null"</span>, <span class="st">"random"</span><span class="op">)</span>,</span>
-<span>  control <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span></span>
+<span>  control <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">prepare_ser_data</span><span class="op">(</span><span class="va">bhat</span>, <span class="va">shat</span>, <span class="va">X</span>, <span class="va">y</span>, <span class="va">residual_variance</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">ser_normal_control_default</span><span class="op">(</span><span class="op">)</span></span>
-<span></span>
 <span><span class="fu">fit_ser_model</span><span class="op">(</span><span class="va">fit</span>, <span class="va">dat</span>, return_data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/missing.html" class="external-link">missing</a></span><span class="op">(</span><span class="va">dat</span><span class="op">)</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># S3 method for class 'ser_normal'</span></span>
-<span><span class="fu">fit_ser_model</span><span class="op">(</span><span class="va">fit</span>, <span class="va">dat</span>, return_data <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/missing.html" class="external-link">missing</a></span><span class="op">(</span><span class="va">dat</span><span class="op">)</span>, <span class="va">...</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># S3 method for class 'ser_normal'</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/stats/case.names.html" class="external-link">variable.names</a></span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># S3 method for class 'ser_normal'</span></span>
+<span><span class="co"># S3 method for class 'ser'</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># S3 method for class 'ser_normal'</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># S3 method for class 'summary_ser_normal'</span></span>
+<span><span class="co"># S3 method for class 'ser'</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -121,18 +107,21 @@ information.</p></dd>
 <dt id="arg-prior">prior<a class="anchor" aria-label="anchor" href="#arg-prior"></a></dt>
 <dd><p>An object, possibly a list, specifying the SER
 prior. The exact form of this input will depend on which SER
-model is used. See ‘Details’ for further information.</p></dd>
+model is used.</p></dd>
 
 
 <dt id="arg-init-method">init_method<a class="anchor" aria-label="anchor" href="#arg-init-method"></a></dt>
-<dd><p>Posterior statistics need to be in SER model
-fits at all times, even if they are just initial guesses. This
-argument specifies how the initial guess is obtained.</p></dd>
+<dd><p>This argument specifies an initial guess of the
+posterior statistics.</p></dd>
 
 
 <dt id="arg-control">control<a class="anchor" aria-label="anchor" href="#arg-control"></a></dt>
 <dd><p>A list specifying settings that control the model
-fitting. See ‘Details’ for further information.</p></dd>
+fitting. See ‘Details’ for more information.</p></dd>
+
+
+<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
+<dd><p>Other arguments.</p></dd>
 
 
 <dt id="arg-bhat">bhat<a class="anchor" aria-label="anchor" href="#arg-bhat"></a></dt>
@@ -142,8 +131,8 @@ the coefficients.</p></dd>
 
 <dt id="arg-shat">shat<a class="anchor" aria-label="anchor" href="#arg-shat"></a></dt>
 <dd><p>A numeric vector containing the variances of the
-least-squares estimates. (Note that these are variances, not
-standard deviations or standard errors.)</p></dd>
+least-squares estimates. (<b>Note:</b> these are <em>variances</em>,
+not standard deviations or standard errors.)</p></dd>
 
 
 <dt id="arg-x">X<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
@@ -180,10 +169,6 @@ output from a call to <code>prepare_ser_data</code>.</p></dd>
 included in the output.</p></dd>
 
 
-<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>Additional arguments controlling the model fitting.</p></dd>
-
-
 <dt id="arg-object">object<a class="anchor" aria-label="anchor" href="#arg-object"></a></dt>
 <dd><p>An object of class ‘ser’.</p></dd>
 
@@ -197,53 +182,54 @@ included in the output.</p></dd>
     <p><code>init_ser_model</code> and <code>fit_ser_model</code> return
   objects of class ‘ser’ storing key posterior statistics
   for all variables and the state of the SER model fit. It is a
-  list with the following elements (and possibly others):</p>
+  list with, at a minimum, the following elements:</p>
 <p></p>
 <dl><dt>prior</dt>
 <dd><p>Data structure specifying the prior. This may
-    include hyperparameters that change during model fitting.</p></dd>
+    include parameters that change during model fitting.</p></dd>
+
+
+  <dt>lbf</dt>
+<dd><p>Log-Bayes factor comparing the SER model to the
+    “null” model (when b = 0). The Bayes factors are not
+    defined without data, so is <code>NA</code> when the model is
+    initialized.</p></dd>
+
+
+  <dt>KL</dt>
+<dd><p>Kullback-Leibler divergence between the SER posterior
+    distribution and the SER prior. It is <code>NA</code> when the model
+    is initialized.</p></dd>
 
 
   <dt>posterior</dt>
 <dd><p>A data frame with one row per variable and the
     following columns: ‘lbf’, the log-Bayes factor;
-    ‘pip’, the posterior inclusion probability; ‘mean’,
-    the posterior mean of the regression coefficient; ‘var’,
-    the posterior variance of the regression coefficient.</p></dd>
-
-
-  <dt>lbf</dt>
-<dd><p>Log-Bayes factor comparing the SER model to the
-    “null” model (b = 0).</p></dd>
-
-
-  <dt>KL</dt>
-<dd><p>Kullback-Leibler divergence between the SER posterior
-    distribution and the SER prior.</p></dd>
+    ‘pip’, the posterior inclusion probability;
+    ‘mean’, the posterior mean of the regression
+    coefficient; ‘var’, the posterior variance of the
+    regression coefficient. The posterior output from
+    <code>init_ser_model</code> is only an initial guess. Also
+    note that the Bayes factors are not defined without data,
+    so ‘lbf’ is <code>NA</code> upon model initialization.</p></dd>
 
 
   <dt>progress</dt>
-<dd><p>A data frame containing detailed information about
-    the progress on the model fitting.</p></dd>
-
-
-  <dt>local</dt>
-<dd><p>Logical specifying whether one or more parameters may
-    be estimated “locally” (that is, they are estimated
-    separately in this SER).</p></dd>
-
-
-  <dt>global</dt>
-<dd><p>Logical specifying whether one or more parameters
-    may be estimated “globally” (that is, they are estimated
-    simultaneously in multiple SERs). This is used when the SER
-    model is used as a building block for another model such as a
-    SuSiE model.</p></dd>
+<dd><p>A data frame containing detailed information
+    about progress on the model fitting. See ‘Details’ for
+    more information.</p></dd>
 
 
   <dt>control</dt>
 <dd><p>A data structure, likely a list, containing the
-    settings that affect how the model fitting is conducted.</p></dd>
+    settings that affect how the model fitting is conducted. When
+    <code>control$local = TRUE</code>, one or more parameters may be
+    estimated “locally” (that is, they are estimated in this
+    SER only). When <code>control$global = TRUE</code>, one or more
+    parameters may be estimated “globally” (that is, they
+    are estimated simultaneously within multiple SERs). The latter
+    is onlyrelevant when the SER model is used as a building block
+    for another model such as a SuSiE model.</p></dd>
 
 
   <dt>dat</dt>
@@ -256,6 +242,8 @@ included in the output.</p></dd>
   coefficients; ‘shat’, the variances of these
   estimates. See ‘Details’ for precise definitions of
   these terms.</p>
+<p>The summary method returns parameter estimates and other
+  potentially useful information about the fitted SER model.</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -274,97 +262,107 @@ included in the output.</p></dd>
   the coefficients vector \(b\). An SER prior has the
   property that any \(b\) drawn from the prior has exactly
   one nonzero coefficient. For example, the SER model initialized
-  by <code>init_ser_model_normal()</code> defines a prior in which
+  by <code><a href="ser_normal.html">init_ser_model_normal()</a></code> defines a prior in which
   coefficient \(j\) is nonzero with prior probability
   \(\pi_j\), and the nonzero coefficient is assigned a normal
   prior with zero mean and a variance \(\sigma_0^2\) which may be
-  estimated. Because the SER posterior reduces to a mixture of
-  single-variable regression models, the sufficient statistics
-  needed to compute the posterior are the same as the sufficient
-  statistics needed to compute the posterior under each
-  single-variable model, such as the least-squares estimate of each
-  coefficient and its variance.</p>
+  estimated.</p>
+<p>Because the SER posterior reduces to a mixture of single-variable
+  regression models, the sufficient statistics needed to compute
+  the posterior are the same as the sufficient statistics needed to
+  compute the posterior under each single-variable model, such as
+  the least-squares estimate of each coefficient and its variance.</p>
+<p>There is an alternative and more general definition of a single
+  effect regression model in which the SER model is defined as a
+  <em>mapping</em> from the prior settings and the single-variable
+  statistics to a posterior distribution.</p>
 <p>The key steps of an analysis with a single effect regression are:
   (i) prepare the data using the <code>prepare_ser_data</code> function;
-  (ii) initialize the SER model using the <code>init_ser_data</code>
-  function; and (iii) fit the model and compute posterior
-  statistics from the fitted model using the <code>fit_ser_data</code>
-  function.</p>
-<p><b>Design of single effect regression classes.</b> A
-  “single effect regression” (SER) class has at a minimum
-  the following three elements:</p><ol><li><p>A function that initializes the SER model (e.g.,
-    <code>init_ser_model_normal</code>). It returns an ‘ser’
-    model.</p></li>
-<li><p>A ‘fit_ser_model’ method that takes (at least) two
-    inputs, an ‘ser’ model and an ‘ser_data’ data
-    set. It returns an updated SER model (object of class
-    ‘ser’).</p></li>
-<li><p>A ‘variable.names’ method that returns the
-    variable names.</p></li>
-</ol><p>The <code>control</code> argument is a list in which named components
-will override the default model fitting settings, typically defined
-by a separate function. For example, for the ‘ser_normal’
-family the default settings are defined in
-<code>ser_normal_control_default()</code>. The exact model-fitting
-options will be different for each SER family, and may include:</p><dl><dt><code>estimate_prior_variance</code></dt>
-<dd><p>When
-  <code>estimate_prior_variance = TRUE</code>, the prior variance
-  parameter is estimated.</p></dd>
-
-
-<dt><code>global_prior_variance</code></dt>
-<dd><p>When
-  <code>global_prior_variance = TRUE</code>, the prior variance parameters
-  are shared with other SERs for which this setting is also
-  <code>TRUE</code>.</p></dd>
-
-
-<dt><code>trace</code></dt>
+  (ii) initialize the SER model and posterior statistics using the
+  <code>init_ser_data</code> function; and (iii) fit the model and
+  compute posterior statistics from the fitted model using the
+  <code>fit_ser_data</code> function.</p>
+<p>The <code>control</code> argument is a list in which the named components
+  will override the default model fitting settings. The default
+  settings are typically defined by a separate function. For example,
+  for the ‘ser_normal’ family the default settings are defined
+  in <code><a href="ser_normal.html">ser_normal_control_default()</a></code>. The exact model-fitting
+  options will be different for each SER family, and may include:</p><dl><dt><code>trace</code></dt>
 <dd><p>When <code>trace = TRUE</code>, progress on the model
-  fitting is recorded and returned.</p></dd>
+    fitting is recorded and returned.</p></dd>
 
 
-<dt><code>verbose</code></dt>
-<dd><p>When <code>verbose = TRUE</code>, progress on the model
-  fitting is outputted to the console.</p></dd>
+  <dt><code>verbose</code></dt>
+<dd><p>When <code>verbose != "none"</code>, progress on the
+    model fitting is outputted to the console.</p></dd>
 
 
-<dt><code>version</code></dt>
+  <dt><code>version</code></dt>
 <dd><p>The implementation of the model fitting algorithm
-  to use. Should be “R” or “Rcpp”.</p></dd>
+    to use.</p></dd>
 
 
-<dt><code>paramtol</code></dt>
+  <dt><code>paramtol</code></dt>
 <dd><p>When this is not <code>NA</code>, stop the model
-  fitting if the change in the prior variance parameter between two
-  successive iterations is less than this value.</p></dd>
+    fitting if the change in the prior variance parameter between two
+    successive iterations is less than this value.</p></dd>
 
 
-<dt><code>lbftol</code></dt>
+  <dt><code>lbftol</code></dt>
 <dd><p>When this is not <code>NA</code>, stop the model
-  fitting if the change in the log-Bayes factor between two success
-  iterations is less than this value.</p></dd>
+    fitting if the change in the log-Bayes factor between two success
+    iterations is less than this value.</p></dd>
 
 
-<dt><code>maxiter</code></dt>
+  <dt><code>maxiter</code></dt>
 <dd><p>Terminate the model fitting after reaching
-  this many iterations.</p></dd>
-
+    this many iterations.</p></dd>
 
 
 </dl></div>
     <div class="section level2">
     <h2 id="note">Note<a class="anchor" aria-label="anchor" href="#note"></a></h2>
-    <p>This is a lightweight interface with relatively few features
-  and few checks; it is mainly used to implement the susie
-  methods.</p>
-<p>In <code>prepare_set_data</code>, only provide (bhat, shat) or
+    <p>This is a ‘lightweight’ interface with relatively few
+  features and few checks; it is mainly used internally for the
+  <a href="susie.html">susie</a> methods.</p>
+<p>In <code>prepare_ser_data</code>, only provide (bhat, shat) or
   (X, y); an error will occur if the wrong combination of data
   are provided.</p>
     </div>
     <div class="section level2">
+    <h2 id="design-of-single-effect-regression-classes">Design of single effect regression classes<a class="anchor" aria-label="anchor" href="#design-of-single-effect-regression-classes"></a></h2>
+
+
+
+<p>“single effect regression” (SER) class has at a minimum
+  the following four elements:</p><ol><li><p>A function that initializes the SER model and posterior
+    statistics (e.g., <code>init_ser_model_normal</code>). It returns an
+    ‘ser’ model containing the initial parameter estimates
+    and initial “guesses” of the posterior statistics
+    (they are guesses because we haven't seen the data yet).</p></li>
+<li><p>A ‘fit_ser_model’ method that takes at least two
+    inputs, an ‘ser’ model and an ‘ser_data’ data
+    set. It returns an updated SER model (object of class
+    ‘ser’). See ‘Value’ for details.</p></li>
+<li><p>A <code><a href="https://rdrr.io/r/stats/case.names.html" class="external-link">variable.names</a></code> method that returns
+    the names of the variables.</p></li>
+<li><p>A <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></code> method that extracts the estimated
+    model parameters and other quantities that may be useful.</p></li>
+</ol></div>
+    <div class="section level2">
+    <h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a></h2>
+    <p>Wang G, Sarkar A, Carbonetto P, Stephens M (2020). “A simple
+new approach to variable selection in regression, with application
+to genetic fine mapping.” <em>Journal of the Royal Statistical
+Society, Series B</em>, <b>82</b>, 1273-1300.</p>
+<p>Zou Y, Carbonetto P, Wang G, Stephens M (2022).
+“Fine-mapping from summary data with the ‘Sum of
+Single Effects’ model.” <em>PLoS Genetics</em>, <b>18</b>(5),
+e1010299.</p>
+    </div>
+    <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><a href="susie.html">susie</a></p></div>
+    <div class="dont-index"><p><a href="ser_normal.html">ser_normal</a>, <a href="susie.html">susie</a></p></div>
     </div>
 
     <div class="section level2">

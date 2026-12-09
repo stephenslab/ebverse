@@ -236,7 +236,7 @@ In \code{prepare_ser_data}, only provide (bhat, shat) or
   \item A function that initializes the SER model and posterior
     statistics (e.g., \code{init_ser_model_normal}). It returns an
     \sQuote{ser} model containing the initial parameter estimates
-    and initial \dQuotes{guesses} of the posterior statistics
+    and initial \dQuote{guesses} of the posterior statistics
     (they are guesses because we haven't seen the data yet).
 
   \item A \sQuote{fit_ser_model} method that takes at least two

@@ -11,6 +11,7 @@ navbar:
 reference:
 - contents:
   - single_effect_regression
+  - ser_normal
   - mlm_data
   - susie
   - sample.names
