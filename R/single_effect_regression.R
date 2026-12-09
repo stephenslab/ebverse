@@ -132,8 +132,7 @@
 #'   \item{\code{verbose}}{When \code{verbose != "none"}, progress on the
 #'     model fitting is outputted to the console.}
 #'
-#'   \item{\code{version}}{The implementation of the model fitting algorithm
-#'     to use.}
+#'   \item{\code{version}}{The algorithm implementation to use.}
 #'
 #'   \item{\code{paramtol}}{When this is not \code{NA}, stop the model
 #'     fitting if the change in the prior variance parameter between two
