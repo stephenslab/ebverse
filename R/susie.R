@@ -210,19 +210,21 @@
 #' @section Design of the SuSiE interface:
 #'
 #'   The SuSiE interface combines two object-oriented data
-#'   structures:
+#'   structures, or \emph{modules}:
 #'   \enumerate{
 #'
-#'   \item A data class, inheriting from \link{mlm_data}, that defines
-#'     the SuSiE data in a modular fashion.
+#'   \item A data module, inheriting from \link{mlm_data}, that defines
+#'     the SuSiE data.
 #'
-#'   \item One or several SER classes, inheriting from \link{ser}, that
+#'   \item One or several SER modules, inheriting from \link{ser}, that
 #'     define the single effect regressions in the SuSiE model.  The
-#'     SERs are effectively the \dQuote{modeling units} used to
-#'     construct a SuSiE model.
+#'     SERs are the basic \dQuote{modeling units} that make up the
+#'     SuSiE model.
 #' 
 #'   }
-#' 
+#'   In short, the flexibility of the SuSiE interface mostly comes
+#'   from building on the \link{mlm_data} and \link{ser} modules.
+#'
 #' @references
 #'
 #' Wang G, Sarkar A, Carbonetto P, Stephens M (2020). \dQuote{A simple
