@@ -147,12 +147,11 @@
 #'
 #'   }
 #'   
-#'   The \code{control} argument is a list in which the named components
-#'   will override the default model fitting settings. The default
-#'   settings are typically defined by a separate function. For example,
-#'   for the \sQuote{ser_normal} family the default settings are defined
-#'   in \code{ser_normal_control_default()}. The exact model-fitting
-#'   options will be different for each SER family, and may include:
+#'   The \code{control} argument is a list in which the named
+#'   components override the default model-fitting settings. The
+#'   default settings defined in a separate function,
+#'   \code{susie_control_default}. The model-fitting options
+#'   are as follows:
 #'   \describe{
 #'
 #'   \item{\code{trace}}{When \code{trace = TRUE}, progress on the model
@@ -164,15 +163,20 @@
 #'   \item{\code{version}}{The algorithm implementation to use.}
 #'
 #'   \item{\code{paramtol}}{When this is not \code{NA}, stop the model
-#'     fitting if the change in the prior variance parameter between two
+#'     fitting if the largest change in the PIPs between two
 #'     successive iterations is less than this value.}
 #'
-#'   \item{\code{lbftol}}{When this is not \code{NA}, stop the model
-#'     fitting if the change in the log-Bayes factor between two success
+#'   \item{\code{elbotol}}{When this is not \code{NA}, stop the model
+#'     fitting if the change in the ELBO between two successive
 #'     iterations is less than this value.}
 #' 
 #'   \item{\code{maxiter}}{Terminate the model fitting after reaching
 #'     this many iterations.}
+#'
+#'   \item{\code{estimate_residual_variance}}{When
+#'     \code{estimate_residual_variance = TRUE}, residual variance
+#'     parameter is learned from the data.}
+#' 
 #'   }
 #'
 #' @references

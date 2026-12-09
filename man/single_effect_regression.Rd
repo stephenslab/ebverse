@@ -215,8 +215,8 @@ A single effect regression (SER) model is a Bayesian
     successive iterations is less than this value.}
 
   \item{\code{lbftol}}{When this is not \code{NA}, stop the model
-    fitting if the change in the log-Bayes factor between two success
-    iterations is less than this value.}
+    fitting if the change in the log-Bayes factor between two
+    successive iterations is less than this value.}
 
   \item{\code{maxiter}}{Terminate the model fitting after reaching
     this many iterations.}
