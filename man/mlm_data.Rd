@@ -104,8 +104,8 @@ Methods for preparing and working with data sets for
   \sQuote{Details} for a general specification of MLM data
   classes).
 }
-\details{
-\bold{Design of MLM data classes.}
+\section{Design of MLM data classes}{
+
 
   An MLM data object defines a data set for J candidate explanatory
   variables measured in n samples and a response variable or
@@ -133,8 +133,10 @@ Methods for preparing and working with data sets for
   \item Print and summary methods that output a summary of the
     data.
 
-  \item A compute_XtXb method that returns the matrix-vector
-    product \code{drop(crossprod(X) \%*\% b)} for a vector
+  \item A \sQuote{compute_XtXb} method that returns the matrix-vector
+    product \code{drop(crossprod(X) \%*\% b)} for any vector
     \code{b} of length J.
+
   }
 }
+

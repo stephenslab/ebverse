@@ -149,9 +149,10 @@ Methods for fitting single effect regression (SER)
 \details{
 A single effect regression (SER) model is a Bayesian
   multiple regression model in which only a single candidate
-  variable is active (\dQuote{included}). Therefore, the
-  posterior distribution becomes a \dQuote{mixture} of simpler
-  single-variable regression models. 
+  variable is \dQuote{active} or \dQuote{included} (that is, the
+  corresponding coefficient in the regression model is
+  nonzero). The SER posterior distribution becomes a
+  \dQuote{mixture} of simpler single-variable regression models.
 
   The first element of an SER model is a multiple regression
   model of an outcome y,
@@ -182,11 +183,16 @@ A single effect regression (SER) model is a Bayesian
   statistics to a posterior distribution.
 
   The key steps of an analysis with a single effect regression are:
-  (i) prepare the data using the \code{prepare_ser_data} function;
-  (ii) initialize the SER model and posterior statistics using the
-  \code{init_ser_data} function; and (iii) fit the model and
-  compute posterior statistics from the fitted model using the
-  \code{fit_ser_data} function.
+  \enumerate{
+
+  \item Prepare the data using the \code{prepare_ser_data} function.
+
+  \item Initialize the SER model and posterior statistics using the
+    \code{init_ser_model} function.
+
+  \item Fit the model and compute posterior statistics from the
+    fitted model using the \code{fit_ser_model} function.
+  }
 
   The \code{control} argument is a list in which the named components
   will override the default model fitting settings. The default

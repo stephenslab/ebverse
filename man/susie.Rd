@@ -176,8 +176,76 @@ Methods for fitting \dQuote{Sum of Single Effect}
   probabilities (PIPs), from the fitted model.
 }
 \details{
-TO DO: Explain that the special case of L = 1 reduces to
-a single effect regression.
+A \dQuote{Sum of Single Effects} (SuSiE) model is a
+  Bayesian multiple regression model in which at most L candidate
+  variables are \dQuote{active} or \dQuote{included} (that is,
+  the corresponding coefficient in the regression model is
+  nonzero).
+
+  The first element of an SuSiE model is a multiple regression
+  model of an outcome y,
+  \deqn{y = Xb + e,}
+  where \eqn{e} is a vector of independent, normally distributed
+  error terms, \eqn{e \sim N(0, \sigma^2 I)}. The residual variance
+  \eqn{\sigma^2} may be specified in advance or may be estimated.
+
+  The second element of a SuSiE model is a \emph{SuSiE prior} on
+  the coefficient vector \eqn{b}. A SuSiE prior has the property
+  that any \eqn{b} drawn from this prior has at most L nonzero
+  coefficients. The SuSiE prior is 
+  \deqn{b = b_1 + ... + b_L,}
+  in which each random vector \eqn{b_l}, \eqn{l = 1, ..., L}, is
+  assigned an SER prior (see \link{single_effect_regression} for a
+  definition). In the special case of L = 1, the SuSiE model
+  reduces to an SER model (although in implementation they are
+  different, so so they aren't exactly equivalent).
+
+  The key steps of a SuSiE analysis are:
+  \enumerate{
+
+  \item Prepare the data set using a function that creates an
+    \sQuote{mlm_data} object, e.g., using
+    \code{\link{prepare_mlm_full_data}}.
+
+  \item Initialize the SuSiE model and posterior statistics using
+    the \code{init_susie_model} function. (This involves,
+    implicitly or explicitly, initializing L SER models.)
+
+  \item Fit the SuSiE model by calling \code{fit_susie_model}.
+
+  \item \dQuote{Summarize} the SuSiE fit, which involves computing
+    or extracting key posterior quantities such as posterior
+    inclusion probabilities (PIPs) and credible sets (CSs).
+
+  }
+  
+  The \code{control} argument is a list in which the named components
+  will override the default model fitting settings. The default
+  settings are typically defined by a separate function. For example,
+  for the \sQuote{ser_normal} family the default settings are defined
+  in \code{ser_normal_control_default()}. The exact model-fitting
+  options will be different for each SER family, and may include:
+  \describe{
+
+  \item{\code{trace}}{When \code{trace = TRUE}, progress on the model
+    fitting is recorded and returned.}
+
+  \item{\code{verbose}}{When \code{verbose != "none"}, progress on the
+    model fitting is outputted to the console.}
+
+  \item{\code{version}}{The algorithm implementation to use.}
+
+  \item{\code{paramtol}}{When this is not \code{NA}, stop the model
+    fitting if the change in the prior variance parameter between two
+    successive iterations is less than this value.}
+
+  \item{\code{lbftol}}{When this is not \code{NA}, stop the model
+    fitting if the change in the log-Bayes factor between two success
+    iterations is less than this value.}
+
+  \item{\code{maxiter}}{Terminate the model fitting after reaching
+    this many iterations.}
+  }
 }
 \examples{
 # TO DO: Add one or several examples.

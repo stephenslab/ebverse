@@ -39,7 +39,7 @@
 #'     of X). If no scaling is applied, this should be a vector of
 #'     ones.}
 #'
-#' @details \bold{Design of MLM data classes.}
+#' @section Design of MLM data classes:
 #' 
 #'   An MLM data object defines a data set for J candidate explanatory
 #'   variables measured in n samples and a response variable or
@@ -67,9 +67,10 @@
 #'   \item Print and summary methods that output a summary of the
 #'     data.
 #'
-#'   \item A compute_XtXb method that returns the matrix-vector
-#'     product \code{drop(crossprod(X) \%*\% b)} for a vector
+#'   \item A \sQuote{compute_XtXb} method that returns the matrix-vector
+#'     product \code{drop(crossprod(X) \%*\% b)} for any vector
 #'     \code{b} of length J.
+#' 
 #'   }
 #'
 #' @export
