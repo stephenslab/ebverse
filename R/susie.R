@@ -187,21 +187,41 @@
 #' 
 #'   }
 #'
+#'   When \code{control$trace = TRUE}, the \sQuote{progress}
+#'   return value is a data frame with the following five columns:
+#'   \enumerate{
+#' 
+#'     \item \sQuote{iter}, iteration number.
+#'
+#'     \item \sQuote{lbf}, log-Bayes factor.
+#'
+#'     \item \sQuote{s0}, prior variance.
+#' 
+#'     \item \sQuote{delta.lbf}, change in the log-Bayes factor
+#'     from one iteration to the next.
+#'
+#'     \item \sQuote{delta.s0}, change in the prior variance from
+#'     one iteration to the next.
+#'
+#'   }
+#'   This information is also printed to the console when
+#'   \code{control$verbose = TRUE}.
+#' 
 #' @section Design of the SuSiE interface:
 #'
-#' The SuSiE interface combines two object-oriented data
-#' structures:
-#' \enumerate{
+#'   The SuSiE interface combines two object-oriented data
+#'   structures:
+#'   \enumerate{
 #'
-#' \item A data class, inheriting from \link{mlm_data}, that defines
-#'   the SuSiE data in a modular fashion.
+#'   \item A data class, inheriting from \link{mlm_data}, that defines
+#'     the SuSiE data in a modular fashion.
 #'
-#' \item One or several SER classes, inheriting from \link{ser}, that
-#'   define the single effect regressions in the SuSiE model.  The
-#'   SERs are effectively the \dQuote{modeling units} used to
-#'   construct a SuSiE model.
+#'   \item One or several SER classes, inheriting from \link{ser}, that
+#'     define the single effect regressions in the SuSiE model.  The
+#'     SERs are effectively the \dQuote{modeling units} used to
+#'     construct a SuSiE model.
 #' 
-#' }
+#'   }
 #' 
 #' @references
 #'

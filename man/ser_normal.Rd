@@ -101,7 +101,6 @@ When \code{control$trace = TRUE}, the \sQuote{progress}
   This information is also printed to the console when
   \code{control$verbose = TRUE}.
  
-
   Some additional information about the control parameters:
   \itemize{
 
@@ -112,7 +111,7 @@ When \code{control$trace = TRUE}, the \sQuote{progress}
     variance parameters are shared with any other SERs in which
     this setting is also \code{TRUE}.
 
-}
+  }
 }
 \examples{
 # TO DO: Add one or several examples.

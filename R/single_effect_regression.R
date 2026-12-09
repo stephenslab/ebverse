@@ -63,8 +63,7 @@
 #'     so \sQuote{lbf} is \code{NA} upon model initialization.}
 #'
 #'   \item{progress}{A data frame containing detailed information
-#'     about progress on the model fitting. See \sQuote{Details} for
-#'     more information.}
+#'     about progress on the model fitting.}
 #' 
 #'   \item{control}{A data structure, likely a list, containing the
 #'     settings that affect how the model fitting is conducted. When
