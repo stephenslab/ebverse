@@ -164,10 +164,10 @@
 #'     set. It returns an updated SER model (object of class
 #'     \sQuote{ser}). See \sQuote{Value} for details.
 #'
-#'   \item A \sQuote{variable.names} method that returns the names
-#'     of the variables.
+#'   \item A \code{\link[stats]{variable.names}} method that returns
+#'     the names of the variables.
 #'
-#'   \item A \sQuote{summary} method that extracts the estimated
+#'   \item A \code{\link{summary}} method that extracts the estimated
 #'     model parameters and other quantities that may be useful.
 #'  
 #'   }
