@@ -124,9 +124,17 @@
 #'   \deqn{b = b_1 + ... + b_L,}
 #'   in which each random vector \eqn{b_l}, \eqn{l = 1, ..., L}, is
 #'   assigned an SER prior (see \link{single_effect_regression} for a
-#'   definition). In the special case of L = 1, the SuSiE model
-#'   reduces to an SER model (although in implementation they are
-#'   different, so so they aren't exactly equivalent).
+#'   definition).
+#'
+#'   In the special case of L = 1, the SuSiE model reduces to an SER
+#'   model (although in implementation they are different, so so they
+#'   aren't exactly equivalent).
+#'
+#'   With a particular choice of approximation (which was described in
+#'   the original SuSiE paper), computing a SuSiE posterior mostly
+#'   reduces to computing SER posteriors, with the one exception that
+#'   additional matrix-vector products of the form \code{X^T X u} are
+#'   also needed, for to-be-determined vectors \eqn{u} of length J.
 #'
 #'   The key steps of a SuSiE analysis are:
 #'   \enumerate{
@@ -179,6 +187,22 @@
 #' 
 #'   }
 #'
+#' @section Design of the SuSiE interface:
+#'
+#' The SuSiE interface combines two object-oriented data
+#' structures:
+#' \enumerate{
+#'
+#' \item A data class, inheriting from \link{mlm_data}, that defines
+#'   the SuSiE data in a modular fashion.
+#'
+#' \item One or several SER classes, inheriting from \link{ser}, that
+#'   define the single effect regressions in the SuSiE model.  The
+#'   SERs are effectively the \dQuote{modeling units} used to
+#'   construct a SuSiE model.
+#' 
+#' }
+#' 
 #' @references
 #'
 #' Wang G, Sarkar A, Carbonetto P, Stephens M (2020). \dQuote{A simple
@@ -272,6 +296,8 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   # - Fill out the missing susie documentation.
   # 
   # TO DO:
+  # - Document (in detail) the "progress" and "verbose" outputs
+  #   for fit_susie_model(),
   # - Update the coef method to return other posterior statistics, 
   #   including the PIPs.
   # - Write a "primer" on SuSiE in ebverse (working title: 
@@ -281,12 +307,6 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #   instead of X.
   # - Update the pkgdown site.
   # - Ask Gao Wang about being an "external advisor".
-  # - Fill out "Details", including: (i) a section defining the
-  #   SuSiE model, (ii) a section on "Design of the SuSiE 
-  #   model fitting and analysis interface", and (iii) a section
-  #   on the "control" input argument.
-  # - Document (in detail) the "progress" and "verbose" outputs
-  #   for fit_susie_model(),
   # - Create a function to perform *model selection* or *model
   #   comparison* by calling susie with different settings of L, 
   #   e.g., compare_susie_models().

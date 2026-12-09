@@ -3,6 +3,7 @@
 \name{single_effect_regression}
 \alias{single_effect_regression}
 \alias{init_ser_model}
+\alias{ser}
 \alias{prepare_ser_data}
 \alias{fit_ser_model}
 \alias{summary.ser}

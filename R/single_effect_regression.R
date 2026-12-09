@@ -1,5 +1,7 @@
 #' @name single_effect_regression
 #' 
+#' @aliases ser
+#' 
 #' @title Fitting Single Effect Regression Models
 #'
 #' @description Methods for fitting single effect regression (SER)
