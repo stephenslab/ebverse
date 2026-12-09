@@ -265,15 +265,23 @@ A \dQuote{Sum of Single Effects} (SuSiE) model is a
 
     \item \sQuote{iter}, iteration number.
 
-    \item \sQuote{lbf}, log-Bayes factor.
+    \item \sQuote{elbo}, the ELBO (\dQuote{evidence lower bound}).
 
-    \item \sQuote{s0}, prior variance.
+    \item \sQuote{sigma}, the residual variance parameter.
 
-    \item \sQuote{delta.lbf}, change in the log-Bayes factor
-    from one iteration to the next.
+    \item \sQuote{delta.elbo}, change in the ELBO from one
+      iteration to the next.
 
-    \item \sQuote{delta.s0}, change in the prior variance from
-    one iteration to the next.
+    \item \sQuote{delta.sigma}, change in the residual variance
+      parameter from one iteration to the next.
+
+    \item \sQuote{delta.coef}, largest change (magnitude only) in
+      the posterior mean estimates of the coefficients from one
+      iteration to the next.
+
+    \item \sQuote{delta.pip}, largest change (magnitude only) in
+      the posterior inclusion probabilities from one iteration to the
+      next.
 
   }
   This information is also printed to the console when
@@ -296,7 +304,8 @@ A \dQuote{Sum of Single Effects} (SuSiE) model is a
 
   }
   In short, the flexibility of the SuSiE interface mostly comes
-  from building on the \link{mlm_data} and \link{ser} modules.
+  from the fact that it builds on the \link{mlm_data} and
+  \link{ser} modules.
 }
 
 \examples{
