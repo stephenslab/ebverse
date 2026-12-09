@@ -54,7 +54,7 @@ effects.}
 \item{ser}{An object of class \sQuote{ser} or a list of
 \sQuote{ser} objects specifying the SER family for each of the
 L single effect regressions. If \code{ser} is a list, it should
-have L elements.}
+have L elements. See \code{\link{init_ser_model}} for details.}
 
 \item{residual_variance}{Initial estimate of the residual variance
 parameter.}
@@ -65,8 +65,8 @@ information.}
 
 \item{fit}{An object of class \sQuote{susie} that captures the
 state of a SuSiE model fit, typically the output from running
-an \sQuote{init_susie_model} function, or an output from a
-previous \code{fit_susie_model} call.}
+the \sQuote{init_susie_model} function, or an output from a
+previous call to \code{fit_susie_model}.}
 
 \item{dat}{An object of class \sQuote{mlm_data}, for example the
 output from a call to \code{\link{prepare_mlm_full_data}} or
@@ -89,7 +89,7 @@ coverage level for the credible sets.}
 
 \item{newdata}{Document "newdata" input argument here.}
 
-\item{font_size}{Specifies the font size for the plot.}
+\item{font_size}{Specifies the font size for the PIP plot.}
 }
 \value{
 \code{init_susie_model} and \code{fit_susie_model} return

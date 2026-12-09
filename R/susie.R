@@ -18,7 +18,7 @@
 #' @param ser An object of class \sQuote{ser} or a list of
 #'   \sQuote{ser} objects specifying the SER family for each of the
 #'   L single effect regressions. If \code{ser} is a list, it should
-#'   have L elements.
+#'   have L elements. See \code{\link{init_ser_model}} for details.
 #'
 #' @param residual_variance Initial estimate of the residual variance
 #'   parameter.
@@ -177,8 +177,8 @@ init_susie_model <-
 #'
 #' @param fit An object of class \sQuote{susie} that captures the
 #'   state of a SuSiE model fit, typically the output from running
-#'   an \sQuote{init_susie_model} function, or an output from a
-#'   previous \code{fit_susie_model} call.
+#'   the \sQuote{init_susie_model} function, or an output from a
+#'   previous call to \code{fit_susie_model}.
 #'
 #' @param dat An object of class \sQuote{mlm_data}, for example the
 #'   output from a call to \code{\link{prepare_mlm_full_data}} or
@@ -550,7 +550,7 @@ predict.susie = function (object, newdata, ...) {
 
 #' @rdname susie
 #'
-#' @param font_size Specifies the font size for the plot.
+#' @param font_size Specifies the font size for the PIP plot.
 #' 
 #' @importFrom rlang .data
 #' @importFrom ggplot2 ggplot
