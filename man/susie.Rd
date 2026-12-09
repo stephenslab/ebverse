@@ -109,15 +109,17 @@ coverage level for the credible sets.}
     to the \dQuote{null} model (b = 0).}
 
   \item{ss}{The MLM summary statistics used in fitting the model.
-    This is always returned even if \code{return_data = FALSE}.}
+    Note that this is always returned, even if
+    \code{return_data = FALSE}.}
 
   \item{dat}{When \code{return_data = TRUE}, this contains the 
     data that were used to fit the model.}
 
   \item{fitted_values}{The fitted values of \code{dat$ss$bhat}.}
 
-  \item{progress}{A data frame containing detailed information about
-    progress on the model fitting.}
+  \item{progress}{When \code{control$trace = TRUE}, this is a data
+    frame containing detailed information about progress on the
+    model fitting.}
 
   \item{control}{A list containing the settings that affect how the
     model fitting is performed.}
@@ -162,8 +164,8 @@ elements:
   \item{cs_summary}{A data frame giving a more succinct summary
     of the credible sets.}
 
-  \item{cs_variables}{A listing all the variables included in at
-    least one credible set.}
+  \item{cs_variables}{A data frame giving information about all the
+    variables included in at least one credible set.}
 }
 \description{
 Methods for fitting \dQuote{Sum of Single Effect}
