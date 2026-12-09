@@ -435,9 +435,11 @@ summary.susie <- function (object, coverage = 0.95, ...) {
               lbf               = object$lbf,
               residual_variance = object$residual_variance,
               numiter           = ifelse(is.data.frame(object$progress),
-                                         nrow(object$progress),0),
+                                         nrow(object$progress),
+                                         as.numeric(NA)),
               fitted_values     = object$fitted_values,
               posterior         = post,
+              ser               = lapply(object$ser,summary),
               credible_sets     = cs,
               cs_summary        = susie_make_cs_summary(object,cs),
               cs_variables      = susie_get_cs_variables(cs))

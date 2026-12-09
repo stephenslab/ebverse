@@ -338,7 +338,8 @@ summary.ser_normal <- function (object, ...) {
   out <- list(family = "ser_normal",
               nvar    = length(object$prior$prob),
               numiter = ifelse(is.data.frame(object$progress),
-                               nrow(object$progress),0),
+                               nrow(object$progress),
+                               as.numeric(NA)),
               lbf     = object$lbf,
               prior_variance = object$prior$prior_variance)
   class(out) <- c("summary_ser_normal","list")
