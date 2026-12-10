@@ -118,6 +118,8 @@ coverage level for the credible sets.}
     Note that this is always returned, even if
     \code{return_data = FALSE}.}
 
+  \item{var_y}{The variance of y.}
+
   \item{dat}{When \code{return_data = TRUE}, this contains the 
     data that were used to fit the model.}
 
@@ -150,6 +152,9 @@ elements:
     to the \dQuote{null} model (b = 0).}
 
   \item{residual_variance}{The residual variance parameter.}
+
+  \item{r.squared}{The proportion of variance explained (PVE) by
+    the model.}
 
   \item{numiter}{The number of iterations of the IBSS model
     fitting algorithm performed.}

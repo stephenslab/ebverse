@@ -46,6 +46,8 @@
 #'   \item{ss}{The MLM summary statistics used in fitting the model.
 #'     Note that this is always returned, even if
 #'     \code{return_data = FALSE}.}
+#'
+#'   \item{var_y}{The variance of y.}
 #' 
 #'   \item{dat}{When \code{return_data = TRUE}, this contains the 
 #'     data that were used to fit the model.}
@@ -80,6 +82,9 @@
 #' 
 #'   \item{residual_variance}{The residual variance parameter.}
 #'
+#'   \item{r.squared}{The proportion of variance explained by the
+#'     model.}
+#' 
 #'   \item{numiter}{The number of iterations of the IBSS model
 #'     fitting algorithm performed.}
 #'
@@ -314,6 +319,7 @@ init_susie_model <-
   fit <- list(elbo              = as.numeric(NA),
               lbf               = as.numeric(NA),
               ss                = ss,
+              var_y             = as.numeric(NA),
               ser               = ser,
               residual_variance = residual_variance,
               fitted_values     = as.numeric(NA),
@@ -368,7 +374,6 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   # - Start to develop a mr.ash implementation (start with writing up 
   #   the model and posterior computations in the Overleaf).
   # - Implement a "predict" method.
-  # - Add r.squared (see lm) or similar (e.g., pve) to summary method.
   # - Run R CMD check --as-cran.
   # - Write a function to simulate different X matrices---
   #   see https://github.com/stephenslab/dsc-linreg.
@@ -526,6 +531,7 @@ fit_susie_model_core <- function (dat, fit, control) {
                        shat = dat$ss$shat,
                        xs   = dat$xs,
                        row.names = variable.names(dat))
+  fit$var_y <- dat$var_y
   b <- compute_post_mean_susie(fit$ser)
   fit$fitted_values <- dat$ss$shat * compute_XtXb(dat,b)
   fit$residuals     <- dat$ss$bhat - fit$fitted_values
@@ -593,6 +599,7 @@ summary.susie <- function (object, coverage = 0.95, ...) {
               elbo              = object$elbo,
               lbf               = object$lbf,
               residual_variance = object$residual_variance,
+              r.squared         = 1 - object$residual_variance/object$var_y,
               numiter           = ifelse(is.data.frame(object$progress),
                                          nrow(object$progress),
                                          as.numeric(NA)),
@@ -629,6 +636,10 @@ print.summary_susie <- function (x, coverage = 0.95, ...) {
   cat(sprintf("SuSiE model for %d variables with L=%d single %s.\n",
               x$nvar,L,ifelse(L == 1,"effect","effects")))
   cat(sprintf("residual variance is %0.4f.\n",x$residual_variance))
+  if (!is.na(x$r.squared)) {
+    cat("multiple R-squared (proportion of variance explained) is ")
+    cat(sprintf("%0.4f.\n",x$r.squared))
+  }
   if (!is.na(x$lbf))
     cat(sprintf("(log) Bayes factor is %0.4f.\n",x$lbf))
   if (!is.na(x$elbo))
@@ -871,9 +882,14 @@ susie_update_residual_variance <- function (dat, erss) {
 # Create a data frame containing the "residuals" that were used to fit
 # each single effect regression in the SuSiE model.
 susie_get_ser_residuals <- function (fit) {
-  out <- do.call(cbind,lapply(fit$ser,function (x) x$dat$bhat))
-  rownames(out) <- variable.names(fit)
-  colnames(out) <- names(fit$ser)
+  has_data <- sapply(fit$ser,function (x) "dat" %in% names(x))
+  if (all(has_data)) {
+    out <- do.call(cbind,lapply(fit$ser,function (x) x$dat$bhat))
+    rownames(out) <- variable.names(fit)
+    colnames(out) <- names(fit$ser)
+  }
+  else
+    out <- as.numeric(NA)
   return(out)
 }
 
