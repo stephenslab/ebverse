@@ -102,6 +102,14 @@
 #'   \item{cs_variables}{A data frame giving information about all the
 #'     variables included in at least one credible set.}
 #'
+#' The outputs from other methods are:
+#'
+#'   \item{coef}{The \sQuote{coef} method returns the posterior mean
+#'     estimates of the coefficients.}
+#'
+#'   \item{fitted}{The \sQuote{fitted} method returns the fitted values of
+#'     \code{dat$ss$bhat}.}
+#'
 #' @seealso \link{single_effect_regression}, \link{mlm_data}
 #'
 #' @details A \dQuote{Sum of Single Effects} (SuSiE) model is a
@@ -323,12 +331,7 @@ init_susie_model <-
 #'
 fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #
-  # TO DO NEXT:
-  # - Fill out the missing susie documentation.
-  # 
   # TO DO:
-  # - Update the coef method to return other posterior statistics, 
-  #   including the PIPs.
   # - Write a "primer" on SuSiE in ebverse (working title: 
   #   "Revisiting the SuSiE model for individual-level data and 
   #   summary data through the ebverse").
@@ -336,7 +339,6 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #   instead of X.
   # - Better organize the pkgdown site.
   # - Update the pkgdown site.
-  # - Ask Gao Wang about being an "external advisor".
   # - Create a function to perform *model selection* or *model
   #   comparison* by calling susie with different settings of L, 
   #   e.g., compare_susie_models().
@@ -351,7 +353,6 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #   the model and posterior computations in the Overleaf).
   # - Implement a "predict" method.
   # - Implement a "residuals" method.
-  # - Implement a "fitted" method.
   # - Add residuals to summary method? (see lm)
   # - Add r.squared (see lm) or similar (e.g., pve) to summary method.
   # - Run R CMD check --as-cran.
@@ -635,6 +636,15 @@ print.summary_susie <- function (x, coverage = 0.95, ...) {
   print(x$cs_summary,...)
   return(invisible(x))
 }
+
+#' @rdname susie
+#'
+#' @importFrom stats fitted
+#'
+#' @export
+#'
+fitted.susie <- function (object, ...)
+  object$fitted_values
 
 #' @rdname susie
 #'

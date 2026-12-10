@@ -9,6 +9,7 @@
 \alias{summary.susie}
 \alias{print.susie}
 \alias{print.summary_susie}
+\alias{fitted.susie}
 \alias{coef.susie}
 \alias{residuals.susie}
 \alias{predict.susie}
@@ -35,6 +36,8 @@ susie_control_default()
 \method{print}{susie}(x, ...)
 
 \method{print}{summary_susie}(x, coverage = 0.95, ...)
+
+\method{fitted}{susie}(object, ...)
 
 \method{coef}{susie}(object, ...)
 
@@ -166,6 +169,14 @@ elements:
 
   \item{cs_variables}{A data frame giving information about all the
     variables included in at least one credible set.}
+
+The outputs from other methods are:
+
+  \item{coef}{The \sQuote{coef} method returns the posterior mean
+    estimates of the coefficients.}
+
+  \item{fitted}{The \sQuote{fitted} method returns the fitted values of
+    \code{dat$ss$bhat}.}
 }
 \description{
 Methods for fitting \dQuote{Sum of Single Effect}
