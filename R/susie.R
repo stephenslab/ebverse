@@ -327,8 +327,6 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   # - Fill out the missing susie documentation.
   # 
   # TO DO:
-  # - Document (in detail) the "progress" and "verbose" outputs
-  #   for fit_susie_model(),
   # - Update the coef method to return other posterior statistics, 
   #   including the PIPs.
   # - Write a "primer" on SuSiE in ebverse (working title: 
@@ -336,6 +334,7 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #   summary data through the ebverse").
   # - Look into the possibility of simulating data using the LD matrix
   #   instead of X.
+  # - Better organize the pkgdown site.
   # - Update the pkgdown site.
   # - Ask Gao Wang about being an "external advisor".
   # - Create a function to perform *model selection* or *model
