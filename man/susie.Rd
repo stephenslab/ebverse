@@ -156,6 +156,12 @@ elements:
 
   \item{fitted_values}{The fitted values of \code{dat$ss$bhat}.}
 
+  \item{residuals}{The residuals, that is, \code{dat$ss$bhat} minus
+    the fitted values.}
+
+  \item{ser_residuals}{Data frame containing the residuals used to
+    fit each single effect regression.}
+
   \item{posterior}{A data frame with one row per variable and the
     following columns: \sQuote{pip}, the posterior inclusion
     probability; and \sQuote{mean}, the posterior mean of the
@@ -184,11 +190,11 @@ The outputs from other methods are:
   \item{fitted}{The \sQuote{fitted} method returns the fitted values of
     \code{dat$ss$bhat}.}
 
-  \item{residuals}{The residuals method returns the residuals, that
-    is, \code{dat$ss$bhat} minus the fitted values. For
-    \code{residuals_type = "ser"}, the return value is a data frame
-    containing the residuals used to fit each single effect
-    regression.}
+  \item{residuals}{The \sQuote{residuals} method returns the
+    residuals, that is, \code{dat$ss$bhat} minus the fitted
+    values. For \code{residuals_type = "ser"}, the return value is
+    a data frame containing the residuals used to fit each single
+    effect regression.}
 }
 \description{
 Methods for fitting \dQuote{Sum of Single Effect}

@@ -84,6 +84,12 @@
 #'     fitting algorithm performed.}
 #'
 #'   \item{fitted_values}{The fitted values of \code{dat$ss$bhat}.}
+#'
+#'   \item{residuals}{The residuals, that is, \code{dat$ss$bhat} minus
+#'     the fitted values.}
+#'
+#'   \item{ser_residuals}{Data frame containing the residuals used to
+#'     fit each single effect regression.}
 #' 
 #'   \item{posterior}{A data frame with one row per variable and the
 #'     following columns: \sQuote{pip}, the posterior inclusion
@@ -113,11 +119,11 @@
 #'   \item{fitted}{The \sQuote{fitted} method returns the fitted values of
 #'     \code{dat$ss$bhat}.}
 #'
-#'   \item{residuals}{The residuals method returns the residuals, that
-#'     is, \code{dat$ss$bhat} minus the fitted values. For
-#'     \code{residuals_type = "ser"}, the return value is a data frame
-#'     containing the residuals used to fit each single effect
-#'     regression.}
+#'   \item{residuals}{The \sQuote{residuals} method returns the
+#'     residuals, that is, \code{dat$ss$bhat} minus the fitted
+#'     values. For \code{residuals_type = "ser"}, the return value is
+#'     a data frame containing the residuals used to fit each single
+#'     effect regression.}
 #'
 #' @seealso \link{single_effect_regression}, \link{mlm_data}
 #'
@@ -361,8 +367,6 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   # - Start to develop a mr.ash implementation (start with writing up 
   #   the model and posterior computations in the Overleaf).
   # - Implement a "predict" method.
-  # - Implement a "residuals" method.
-  # - Add residuals to summary method? (see lm)
   # - Add r.squared (see lm) or similar (e.g., pve) to summary method.
   # - Run R CMD check --as-cran.
   # - Write a function to simulate different X matrices---
@@ -592,6 +596,8 @@ summary.susie <- function (object, coverage = 0.95, ...) {
                                          nrow(object$progress),
                                          as.numeric(NA)),
               fitted_values     = object$fitted_values,
+              residuals         = object$residuals,
+              ser_residuals     = susie_get_ser_residuals(object),
               posterior         = post,
               ser               = lapply(object$ser,summary),
               credible_sets     = cs,
@@ -672,11 +678,9 @@ residuals.susie <- function (object,
   residuals_type <- match.arg(residuals_type)
   if (residuals_type == "susie")
     out <- object$residuals
-  else if (residuals_type == "ser") {
-    out <- do.call(cbind,lapply(object$ser,function (x) x$dat$bhat))
-    rownames(out) <- variable.names(object)
-    colnames(out) <- names(object$ser)
-  } else
+  else if (residuals_type == "ser")
+    out <- susie_get_ser_residuals(object)
+  else
     stop("Invalid setting of residuals_type")
   return(out)
 }
@@ -861,6 +865,15 @@ susie_update_residual_variance <- function (dat, erss) {
   n <- dat$n
   yy <- (n-1)*dat$var_y
   return((yy + erss)/n)
+}
+
+# Create a data frame containing the "residuals" that were used to fit
+# each single effect regression in the SuSiE model.
+susie_get_ser_residuals <- function (fit) {
+  out <- do.call(cbind,lapply(fit$ser,function (x) x$dat$bhat))
+  rownames(out) <- variable.names(fit)
+  colnames(out) <- names(fit$ser)
+  return(out)
 }
 
 # Returns L credible sets, one for each single effect.
