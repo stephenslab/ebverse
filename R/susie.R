@@ -317,9 +317,10 @@ init_susie_model <-
               ser               = ser,
               residual_variance = residual_variance,
               fitted_values     = as.numeric(NA),
+              residuals         = as.numeric(NA),
               progress          = as.numeric(NA),
-              control           = control)
-  fit$version <- packageVersion("ebverse")
+              control           = control,
+              version           = packageVersion("ebverse"))
   class(fit) <- c("susie","list")
   return(fit)
 }
