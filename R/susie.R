@@ -51,6 +51,9 @@
 #'     data that were used to fit the model.}
 #'
 #'   \item{fitted_values}{The fitted values of \code{dat$ss$bhat}.}
+#'
+#'   \item{residuals}{The residuals, that is, \code{dat$ss$bhat} minus
+#'     the fitted values.}
 #' 
 #'   \item{progress}{When \code{control$trace = TRUE}, this is a data
 #'     frame containing detailed information about progress on the
@@ -109,6 +112,12 @@
 #'
 #'   \item{fitted}{The \sQuote{fitted} method returns the fitted values of
 #'     \code{dat$ss$bhat}.}
+#'
+#'   \item{residuals}{The residuals method returns the residuals, that
+#'     is, \code{dat$ss$bhat} minus the fitted values. For
+#'     \code{residuals_type = "ser"}, the return value is a data frame
+#'     containing the residuals used to fit each single effect
+#'     regression.}
 #'
 #' @seealso \link{single_effect_regression}, \link{mlm_data}
 #'
@@ -514,7 +523,9 @@ fit_susie_model_core <- function (dat, fit, control) {
                        row.names = variable.names(dat))
   b <- compute_post_mean_susie(fit$ser)
   fit$fitted_values <- dat$ss$shat * compute_XtXb(dat,b)
+  fit$residuals     <- dat$ss$bhat - fit$fitted_values
   names(fit$fitted_values) <- variable.names(dat)
+  names(fit$residuals)     <- variable.names(dat)
   if (control$trace) {
     progress <- progress[1:iter,]
     if (is.data.frame(fit$progress)) {
@@ -648,25 +659,36 @@ fitted.susie <- function (object, ...)
 
 #' @rdname susie
 #'
+#' @param residuals_type The type of residuals to return. See
+#'   \sQuote{Value} for more details.
+#' 
+#' @importFrom stats residuals
+#'
+#' @export
+#' 
+residuals.susie <- function (object, 
+                             residuals_type = c("susie", "ser"), 
+                             ...) {
+  residuals_type <- match.arg(residuals_type)
+  if (residuals_type == "susie")
+    out <- object$residuals
+  else if (residuals_type == "ser") {
+    out <- do.call(cbind,lapply(object$ser,function (x) x$dat$bhat))
+    rownames(out) <- variable.names(object)
+    colnames(out) <- names(object$ser)
+  } else
+    stop("Invalid setting of residuals_type")
+  return(out)
+}
+
+#' @rdname susie
+#'
 #' @importFrom stats coef
 #'
 #' @export
 #'
 coef.susie <- function (object, ...)
   compute_post_mean_susie(object$ser)
-
-#' @rdname susie
-#' 
-#' @importFrom stats residuals
-#'
-#' @export
-#' 
-residuals.susie <- function (object, ...) {
-  out <- do.call(cbind,lapply(object$ser,function (x) x$dat$bhat))
-  rownames(out) <- variable.names(object)
-  colnames(out) <- names(object$ser)
-  return(out)
-}
 
 #' @rdname susie
 #'

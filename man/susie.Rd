@@ -10,8 +10,8 @@
 \alias{print.susie}
 \alias{print.summary_susie}
 \alias{fitted.susie}
-\alias{coef.susie}
 \alias{residuals.susie}
+\alias{coef.susie}
 \alias{predict.susie}
 \alias{plot.susie}
 \title{Fitting Sum of Single Effect (SuSiE) Models}
@@ -39,9 +39,9 @@ susie_control_default()
 
 \method{fitted}{susie}(object, ...)
 
-\method{coef}{susie}(object, ...)
+\method{residuals}{susie}(object, residuals_type = c("susie", "ser"), ...)
 
-\method{residuals}{susie}(object, ...)
+\method{coef}{susie}(object, ...)
 
 \method{predict}{susie}(object, newdata, ...)
 
@@ -90,6 +90,9 @@ coverage level for the credible sets.}
 
 \item{x}{An object of class \sQuote{susie}.}
 
+\item{residuals_type}{The type of residuals to return. See
+\sQuote{Value} for more details.}
+
 \item{newdata}{Document "newdata" input argument here.}
 
 \item{font_size}{Specifies the font size for the PIP plot.}
@@ -119,6 +122,9 @@ coverage level for the credible sets.}
     data that were used to fit the model.}
 
   \item{fitted_values}{The fitted values of \code{dat$ss$bhat}.}
+
+  \item{residuals}{The residuals, that is, \code{dat$ss$bhat} minus
+    the fitted values.}
 
   \item{progress}{When \code{control$trace = TRUE}, this is a data
     frame containing detailed information about progress on the
@@ -177,6 +183,12 @@ The outputs from other methods are:
 
   \item{fitted}{The \sQuote{fitted} method returns the fitted values of
     \code{dat$ss$bhat}.}
+
+  \item{residuals}{The residuals method returns the residuals, that
+    is, \code{dat$ss$bhat} minus the fitted values. For
+    \code{residuals_type = "ser"}, the return value is a data frame
+    containing the residuals used to fit each single effect
+    regression.}
 }
 \description{
 Methods for fitting \dQuote{Sum of Single Effect}
