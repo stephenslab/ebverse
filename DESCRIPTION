@@ -1,8 +1,8 @@
 Encoding: UTF-8
 Type: Package
 Package: ebverse
-Version: 0.1-148
-Date: 2026-12-10
+Version: 0.1-149
+Date: 2026-12-11
 Title: Empirical Bayes Linear Models in R
 Authors@R: c(person("Peter","Carbonetto",role=c("aut","cre"),
                     email="peter.carbonetto@gmail.com"),

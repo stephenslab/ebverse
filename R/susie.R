@@ -354,6 +354,13 @@ init_susie_model <-
 fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #
   # TO DO:
+  # - Benchmark susieR vs. ebverse on a larger gtex data set.
+  # - Implement the core SER computations in C++ (version = "Rcpp").
+  # - Check whether susie and susie_rss give the exact same results 
+  #   on the same data (are the prior variances the same?).
+  # - Implement a "predict" method.
+  # - Implement some functions to simulate data from susie or 
+  #   "susie-like" models.
   # - Write a "primer" on SuSiE in ebverse (working title: 
   #   "Revisiting the SuSiE model for individual-level data and 
   #   summary data through the ebverse").
@@ -368,17 +375,15 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #   of susieR (old and new versions) and ebverse on a variety
   #   of data sets, both individual-level and summary.
   # - Implement a function to load PLINK data into R, then calls 
-  #   prepare_mlm_full_data(). See the snpStats package.
+  #   prepare_mlm_full_data(). See the snpStats and pgenlibr packages.
   # - Implement a function to load the results of a PLINK association
   #   analysis into R, then calls prepare_mlm_summary_data().
   # - Start to develop a mr.ash implementation (start with writing up 
   #   the model and posterior computations in the Overleaf).
-  # - Implement a "predict" method.
   # - Run R CMD check --as-cran.
   # - Write a function to simulate different X matrices---
   #   see https://github.com/stephenslab/dsc-linreg.
-  #   (Use a coalescent simulator?)
-  # - Implement some functions for simulating data from susie models.
+  #   (or use a coalescent simulator?)
   # - Research efficient storage of genotype data (e.g., "pgen").
   # - Think about how to make unit tests "efficient" (i.e., less code).
   # - Implement a new mlm_data object for PLINK "pgen" data sets.
