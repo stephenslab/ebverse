@@ -95,6 +95,8 @@ prepare_mlm_full_data <- function (X, y, standardize = FALSE) {
     stop("X should be a numeric matrix with at least 2 rows and 2 ",
          "columns, and nrow(X) should be the same as length(y)",
          domain = NA)
+  if (storage.mode(X) != "double")
+    storage.mode(X) <- "double"
     
   # Check the variable and sample names.
   if (is.null(names(y)) | 
