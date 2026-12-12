@@ -205,6 +205,9 @@ fit_ser_model_normal_core <- function (dat, prior, lbf, control) {
       # Save some quantities that are used to monitor progress.
       current_state <- list(prior_variance = prior$prior_variance,lbf = lbf)
 
+      #
+      # TO DO: Implement the E and M steps in C++.
+      # 
       # E step.
       post <- compute_posterior_ebnm_normal(dat$bhat,dat$shat,
                                             prior$prior_variance)
@@ -276,6 +279,9 @@ fit_ser_model_normal_core <- function (dat, prior, lbf, control) {
     }
   }
   
+  #
+  # TO DO: Implement these posterior computations in C++.
+  # 
   # Compute the posterior statistics one last time.
   current_state <- list(lbf = lbf)
   post <- compute_posterior_ebnm_normal(dat$bhat,dat$shat,

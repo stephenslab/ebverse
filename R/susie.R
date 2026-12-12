@@ -354,7 +354,6 @@ init_susie_model <-
 fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #
   # TO DO:
-  # - Benchmark susieR vs. ebverse on a larger gtex data set.
   # - Implement the core SER computations in C++ (version = "Rcpp").
   # - Check whether susie and susie_rss give the exact same results 
   #   on the same data (are the prior variances the same?).
