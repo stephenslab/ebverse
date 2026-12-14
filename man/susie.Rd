@@ -181,8 +181,13 @@ elements:
     sum of the PIPs is equal to or greater than the specified
     target coverage.}
 
-  \item{cs_summary}{A data frame giving a more succinct summary
-    of the credible sets.}
+  \item{cs_summary}{A data frame giving a more succinct summary of
+    the credible sets. This summary includes: \sQuote{lbf} the
+    log-Bayes factors of the corresponding SERs; \sQuote{size}, the
+    size of each credible set (that is, the number of variables
+    included in the CS at the target coverage level; and
+    \sQuote{sentinel}, the variable in the CS with the largest
+    posterior inclusion probability.}
 
   \item{cs_variables}{A data frame giving information about all the
     variables included in at least one credible set.}

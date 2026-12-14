@@ -109,9 +109,14 @@
 #'     fit. For each SER, the CS is a set of variables such that the
 #'     sum of the PIPs is equal to or greater than the specified
 #'     target coverage.}
-#' 
-#'   \item{cs_summary}{A data frame giving a more succinct summary
-#'     of the credible sets.}
+#'
+#'   \item{cs_summary}{A data frame giving a more succinct summary of
+#'     the credible sets. This summary includes: \sQuote{lbf} the
+#'     log-Bayes factors of the corresponding SERs; \sQuote{size}, the
+#'     size of each credible set (that is, the number of variables
+#'     included in the CS at the target coverage level; and
+#'     \sQuote{sentinel}, the variable in the CS with the largest
+#'     posterior inclusion probability.}
 #'
 #'   \item{cs_variables}{A data frame giving information about all the
 #'     variables included in at least one credible set.}
@@ -354,6 +359,8 @@ init_susie_model <-
 fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #
   # TO DO:
+  # - More thoroughly document the return values across all the 
+  #   interfaces (mlm_data, single_effect_regression, etc).
   # - Implement some functions to simulate data from susie or 
   #   "susie-like" models.
   # - Make misc. improvements to the pkgdown site.
