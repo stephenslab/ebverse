@@ -294,9 +294,11 @@ init_susie_model <-
             control = list()) {
 
   # Checks and processing of the inputs.
-  L <- as.integer(floor(L))
   if (L < 1)
     stop("L should be at least 1",domain = NA)
+  if (L != floor(L)) 
+    stop("L should be a positive integer (1, 2, etc)") 
+  L <- as.integer(floor(L))
   if (inherits(ser,"ser")) {
     ser <- rep(list(ser),L)
   } else if (is.list(ser)) {
@@ -352,7 +354,6 @@ init_susie_model <-
 fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #
   # TO DO:
-  # - Reorganize the MLM data objects.
   # - Make misc. improvements to the pkgdown site.
   # - Remove "global" parameter estimation option in SER objects since
   #   should actually be a feature of susie models, not SER models.
