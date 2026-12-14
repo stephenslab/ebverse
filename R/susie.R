@@ -363,6 +363,7 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #   interfaces (mlm_data, single_effect_regression, etc).
   # - Implement some functions to simulate data from susie or 
   #   "susie-like" models.
+  # - Implement standardize = TRUE for mlm_full_data.
   # - Make misc. improvements to the pkgdown site.
   # - Implement a "predict" method.
   # - Write a "primer" on SuSiE in ebverse (working title: 
