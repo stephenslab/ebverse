@@ -8,8 +8,7 @@
 \alias{variable.names.ser_normal}
 \alias{summary.ser_normal}
 \alias{print.summary_ser_normal}
-\title{An SER Family with Zero-Centered Normal Priors for the
-  Coefficients}
+\title{SER Family with Zero-Centered Normal Priors}
 \usage{
 init_ser_model_normal(
   variable.names,
@@ -72,7 +71,8 @@ included in the output.}
 \item{x}{An object of class \sQuote{ser}.}
 }
 \value{
-See \link{single_effect_regression}.
+An \dQuote{ser_normal} object. See
+  \link{single_effect_regression} for details.
 }
 \description{
 Methods for fitting and computing posterior statistics

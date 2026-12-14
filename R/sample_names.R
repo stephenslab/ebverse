@@ -11,7 +11,7 @@
 #' 
 #' @export
 #'
-sample.names <- function (dat, ...) {
+sample.names <- function (dat, ...)
   UseMethod("sample.names")
-}
+
 

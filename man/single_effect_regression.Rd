@@ -8,7 +8,7 @@
 \alias{fit_ser_model}
 \alias{summary.ser}
 \alias{print.ser}
-\title{Fitting Single Effect Regression Models}
+\title{Generic interface for Single Effect Regression Models}
 \usage{
 init_ser_model(
   variable.names,

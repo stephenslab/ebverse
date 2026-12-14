@@ -2,7 +2,7 @@
 #' 
 #' @aliases ser
 #' 
-#' @title Fitting Single Effect Regression Models
+#' @title Generic interface for Single Effect Regression Models
 #'
 #' @description Methods for fitting single effect regression (SER)
 #'   models and computing posterior statistics from summary
@@ -252,10 +252,14 @@ prepare_ser_data <- function (bhat, shat, X, y, residual_variance) {
         (!missing(X) & !missing(y) & missing(bhat) & missing(shat))))
     stop("Either {bhat, shat} or {X, y} should be provided ",
          "(and not both)",domain = NA)
+  residual_variance <- as.double(residual_variance)
   if (missing(bhat) & missing(shat)) {
     J <- ncol(X)
     if (length(residual_variance) != 1)
       stop("residual_variance should be a single number",domain = NA)
+    if (storage.mode(X) != "double")
+      storage.mode(X) <- "double"
+    storage.mode(y) <- "double"
     res  <- compute_lse(X,y,residual_variance)
     bhat <- res$bhat
     shat <- res$shat
@@ -267,6 +271,8 @@ prepare_ser_data <- function (bhat, shat, X, y, residual_variance) {
   if (is.null(names(bhat)) | is.null(names(shat)))
     stop("variables must be named by providing names for bhat and shat, or ",
          "column names for X",domain = NA)
+  storage.mode(bhat) <- "double"
+  storage.mode(shat) <- "double"
   dat <- data.frame(bhat = bhat,
                     shat = shat,
                     row.names = names(bhat))
@@ -290,9 +296,8 @@ prepare_ser_data <- function (bhat, shat, X, y, residual_variance) {
 #'
 #' @export
 #'
-fit_ser_model <- function (fit, dat, return_data = missing(dat), ...) {
+fit_ser_model <- function (fit, dat, return_data = missing(dat), ...)
    UseMethod("fit_ser_model")
-}
 
 #' @rdname single_effect_regression
 #'

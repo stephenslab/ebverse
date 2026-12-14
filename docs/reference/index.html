@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ebverse</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1-136</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1-151</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -15,9 +15,8 @@
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
-<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Functions</a></li>
-      </ul><ul class="navbar-nav"><li class="nav-item"><a class="nav-link" href="https://github.com/stephenslab/ebverse">Source</a></li>
+      <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">reference</a></li>
+      </ul><ul class="navbar-nav"><li class="nav-item"><a class="nav-link" href="https://github.com/stephenslab/ebverse">source</a></li>
       </ul></div>
 
 
@@ -30,6 +29,47 @@
     </div>
 
     <div class="section level2">
+      <h2 id="data-types">Data Types<a class="anchor" aria-label="anchor" href="#data-types"></a></h2>
+
+
+
+
+    </div><div class="section level2">
+
+      <h3 id="data-for-multiple-linear-regression-models">Data for Multiple Linear Regression models<a class="anchor" aria-label="anchor" href="#data-for-multiple-linear-regression-models"></a></h3>
+
+
+
+    </div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="mlm_full_data.html">prepare_mlm_full_data()</a></code> <code><a href="mlm_full_data.html">sample.names(<i>&lt;mlm_full_data&gt;</i>)</a></code> <code><a href="mlm_full_data.html">variable.names(<i>&lt;mlm_full_data&gt;</i>)</a></code> <code><a href="mlm_full_data.html">summary(<i>&lt;mlm_full_data&gt;</i>)</a></code> <code><a href="mlm_full_data.html">print(<i>&lt;mlm_full_data&gt;</i>)</a></code> <code><a href="mlm_full_data.html">print(<i>&lt;summary_mlm_full_data&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Sample-Level Data for Multiple Linear Regression Models</dd>
+      </dl><dl><dt>
+
+          <code><a href="mlm_summary_data.html">prepare_mlm_summary_data()</a></code> <code><a href="mlm_summary_data.html">sample.names(<i>&lt;mlm_summary_data&gt;</i>)</a></code> <code><a href="mlm_summary_data.html">variable.names(<i>&lt;mlm_summary_data&gt;</i>)</a></code> <code><a href="mlm_summary_data.html">summary(<i>&lt;mlm_summary_data&gt;</i>)</a></code> <code><a href="mlm_summary_data.html">print(<i>&lt;summary_mlm_summary_data&gt;</i>)</a></code> <code><a href="mlm_summary_data.html">print(<i>&lt;mlm_summary_data&gt;</i>)</a></code>
+
+        </dt>
+        <dd>Summary Data for Multiple Linear Regression Models</dd>
+      </dl></div><div class="section level2">
+      <h2 id="models">Models<a class="anchor" aria-label="anchor" href="#models"></a></h2>
+
+
+
+
+    </div><div class="section level2">
+
+      <h3 id="single-effect-regression-models">Single Effect Regression models<a class="anchor" aria-label="anchor" href="#single-effect-regression-models"></a></h3>
+
+
+
+    </div><div class="section level2">
 
 
 
@@ -39,39 +79,67 @@
           <code><a href="single_effect_regression.html">init_ser_model()</a></code> <code><a href="single_effect_regression.html">prepare_ser_data()</a></code> <code><a href="single_effect_regression.html">fit_ser_model()</a></code> <code><a href="single_effect_regression.html">summary(<i>&lt;ser&gt;</i>)</a></code> <code><a href="single_effect_regression.html">print(<i>&lt;ser&gt;</i>)</a></code>
 
         </dt>
-        <dd>Fitting Single Effect Regression Models</dd>
+        <dd>Generic interface for Single Effect Regression Models</dd>
       </dl><dl><dt>
 
           <code><a href="ser_normal.html">init_ser_model_normal()</a></code> <code><a href="ser_normal.html">ser_normal_control_default()</a></code> <code><a href="ser_normal.html">fit_ser_model(<i>&lt;ser_normal&gt;</i>)</a></code> <code><a href="ser_normal.html">variable.names(<i>&lt;ser_normal&gt;</i>)</a></code> <code><a href="ser_normal.html">summary(<i>&lt;ser_normal&gt;</i>)</a></code> <code><a href="ser_normal.html">print(<i>&lt;summary_ser_normal&gt;</i>)</a></code>
 
         </dt>
-        <dd>An SER Family with Zero-Centered Normal Priors for the Coefficients</dd>
-      </dl><dl><dt>
+        <dd>SER Family with Zero-Centered Normal Priors</dd>
+      </dl></div><div class="section level2">
 
-          <code><a href="mlm_data.html">prepare_mlm_full_data()</a></code> <code><a href="mlm_data.html">prepare_mlm_summary_data()</a></code> <code><a href="mlm_data.html">sample.names(<i>&lt;mlm_full_data&gt;</i>)</a></code> <code><a href="mlm_data.html">variable.names(<i>&lt;mlm_full_data&gt;</i>)</a></code> <code><a href="mlm_data.html">variable.names(<i>&lt;mlm_summary_data&gt;</i>)</a></code> <code><a href="mlm_data.html">summary(<i>&lt;mlm_full_data&gt;</i>)</a></code> <code><a href="mlm_data.html">summary(<i>&lt;mlm_summary_data&gt;</i>)</a></code> <code><a href="mlm_data.html">print(<i>&lt;summary_mlm_full_data&gt;</i>)</a></code> <code><a href="mlm_data.html">print(<i>&lt;summary_mlm_summary_data&gt;</i>)</a></code> <code><a href="mlm_data.html">print(<i>&lt;mlm_full_data&gt;</i>)</a></code> <code><a href="mlm_data.html">print(<i>&lt;mlm_summary_data&gt;</i>)</a></code>
+      <h3 id="sum-of-single-effect-susie-models">Sum of Single Effect (SuSiE) models<a class="anchor" aria-label="anchor" href="#sum-of-single-effect-susie-models"></a></h3>
+
+
+
+    </div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="susie.html">init_susie_model()</a></code> <code><a href="susie.html">fit_susie_model()</a></code> <code><a href="susie.html">susie_control_default()</a></code> <code><a href="susie.html">variable.names(<i>&lt;susie&gt;</i>)</a></code> <code><a href="susie.html">summary(<i>&lt;susie&gt;</i>)</a></code> <code><a href="susie.html">print(<i>&lt;susie&gt;</i>)</a></code> <code><a href="susie.html">print(<i>&lt;summary_susie&gt;</i>)</a></code> <code><a href="susie.html">fitted(<i>&lt;susie&gt;</i>)</a></code> <code><a href="susie.html">residuals(<i>&lt;susie&gt;</i>)</a></code> <code><a href="susie.html">coef(<i>&lt;susie&gt;</i>)</a></code> <code><a href="susie.html">predict(<i>&lt;susie&gt;</i>)</a></code> <code><a href="susie.html">plot(<i>&lt;susie&gt;</i>)</a></code>
 
         </dt>
-        <dd>Data Objects for Multiple Linear Regression Models</dd>
-      </dl><dl><dt>
+        <dd>Sum of Single Effect (SuSiE) Models</dd>
+      </dl></div><div class="section level2">
+      <h2 id="miscellaneous">Miscellaneous<a class="anchor" aria-label="anchor" href="#miscellaneous"></a></h2>
 
-          <code><a href="susie.html">init_susie_model()</a></code> <code><a href="susie.html">fit_susie_model()</a></code> <code><a href="susie.html">susie_control_default()</a></code> <code><a href="susie.html">variable.names(<i>&lt;susie&gt;</i>)</a></code> <code><a href="susie.html">summary(<i>&lt;susie&gt;</i>)</a></code> <code><a href="susie.html">print(<i>&lt;susie&gt;</i>)</a></code> <code><a href="susie.html">print(<i>&lt;summary_susie&gt;</i>)</a></code> <code><a href="susie.html">coef(<i>&lt;susie&gt;</i>)</a></code> <code><a href="susie.html">residuals(<i>&lt;susie&gt;</i>)</a></code> <code><a href="susie.html">predict(<i>&lt;susie&gt;</i>)</a></code> <code><a href="susie.html">plot(<i>&lt;susie&gt;</i>)</a></code>
 
-        </dt>
-        <dd>Fitting Sum of Single Effect (SuSiE) Models</dd>
-      </dl><dl><dt>
+
+
+    </div><div class="section level2">
+
+
+
+
+      <dl><dt>
 
           <code><a href="sample.names.html">sample.names()</a></code>
 
         </dt>
         <dd>Sample Names</dd>
-      </dl><dl><dt>
+      </dl></div><div class="section level2">
+      <h2 id="internal">Internal<a class="anchor" aria-label="anchor" href="#internal"></a></h2>
+
+
+
+
+    </div><div class="section level2">
+
+
+
+
+      <dl><dt>
 
           <code><a href="mlm_data_internal.html">compute_XtXb()</a></code>
 
         </dt>
         <dd>Internal Methods for MLM Data Objects.</dd>
       </dl></div>
-  </main></div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">

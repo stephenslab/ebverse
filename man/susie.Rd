@@ -14,7 +14,7 @@
 \alias{coef.susie}
 \alias{predict.susie}
 \alias{plot.susie}
-\title{Fitting Sum of Single Effect (SuSiE) Models}
+\title{Sum of Single Effect (SuSiE) Models}
 \usage{
 init_susie_model(
   variable.names,
@@ -153,8 +153,8 @@ elements:
 
   \item{residual_variance}{The residual variance parameter.}
 
-  \item{r.squared}{The proportion of variance explained (PVE) by
-    the model.}
+  \item{r.squared}{The proportion of variance explained by the
+    model.}
 
   \item{numiter}{The number of iterations of the IBSS model
     fitting algorithm performed.}

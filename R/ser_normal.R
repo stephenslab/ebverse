@@ -1,7 +1,6 @@
 #' @name ser_normal
 #'
-#' @title An SER Family with Zero-Centered Normal Priors for the
-#'   Coefficients
+#' @title SER Family with Zero-Centered Normal Priors
 #'
 #' @description Methods for fitting and computing posterior statistics
 #'   from single effect regression (SER) models in which the nonzero
@@ -28,7 +27,8 @@
 #'   when \code{init_method} is a single number or a numeric vector,
 #'   the posterior means are initialized to these values.
 #' 
-#' @return See \link{single_effect_regression}.
+#' @return An \dQuote{ser_normal} object. See
+#'   \link{single_effect_regression} for details.
 #' 
 #' @details When \code{control$trace = TRUE}, the \sQuote{progress}
 #'   return value is a data frame with the following five columns:
@@ -88,8 +88,10 @@ init_ser_model_normal <-
     prior$prob <- rep(1,nvar)
   if (prior$prior_variance <= 0)
     stop("prior$prior_variance should be a positive number",domain = NA)
+  storage.mode(prior$prob) <- "double"
   prior$prob <- prior$prob/sum(prior$prob)
   names(prior$prob) <- variable.names
+  prior$prior_variance <- as.double(prior$prior_variance)
   control <- modifyList(ser_normal_control_default(),control,
                         keep.null = TRUE)
 
@@ -206,7 +208,7 @@ fit_ser_model_normal_core <- function (dat, prior, lbf, control) {
       current_state <- list(prior_variance = prior$prior_variance,lbf = lbf)
 
       #
-      # TO DO: Implement the E and M steps in C++.
+      # TO DO: Implement the E step and M step in C++.
       # 
       # E step.
       post <- compute_posterior_ebnm_normal(dat$bhat,dat$shat,
@@ -280,7 +282,7 @@ fit_ser_model_normal_core <- function (dat, prior, lbf, control) {
   }
   
   #
-  # TO DO: Implement these posterior computations in C++.
+  # TO DO: Implement these computations in C++.
   # 
   # Compute the posterior statistics one last time.
   current_state <- list(lbf = lbf)

@@ -1,6 +1,6 @@
 #' @name susie
 #'  
-#' @title Fitting Sum of Single Effect (SuSiE) Models
+#' @title Sum of Single Effect (SuSiE) Models
 #'
 #' @description Methods for fitting \dQuote{Sum of Single Effect}
 #'   (SuSiE) models and computing posterior statistics from SuSiE
@@ -292,12 +292,9 @@ init_susie_model <-
                                  control = list(maxiter = 1,trace = FALSE)),
             residual_variance = 1, 
             control = list()) {
-  #
-  # NOTES: 
-  # - This is a function that is intended to be part of the main
-  #   user interface and so there should be more careful checking
-  #   of the inputs.
-  # 
+
+  # Checks and processing of the inputs.
+  L <- as.integer(floor(L))
   if (L < 1)
     stop("L should be at least 1",domain = NA)
   if (inherits(ser,"ser")) {
@@ -310,6 +307,7 @@ init_susie_model <-
          "objects",domain = NA)
   if (is.null(names(ser)))
     names(ser) <- paste0("L",1:L)
+  residual_variance <- as.double(residual_variance)
   control <- modifyList(susie_control_default(),control,keep.null = TRUE)
   J <- length(variable.names)
   ss <- data.frame(bhat = rep(as.numeric(NA),J),
@@ -354,9 +352,16 @@ init_susie_model <-
 fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #
   # TO DO:
+  # - Reorganize the MLM data objects.
+  # - Make misc. improvements to the pkgdown site.
+  # - Remove "global" parameter estimation option in SER objects since
+  #   should actually be a feature of susie models, not SER models.
+  #   (Think a little more carefully about this further, but yes
+  #    I think this is the right approach.)
   # - Implement the core SER computations in C++ (version = "Rcpp").
   # - Check whether susie and susie_rss give the exact same results 
   #   on the same data (are the prior variances the same?).
+  #   It seems that the answer is no --- but why?
   # - Implement a "predict" method.
   # - Implement some functions to simulate data from susie or 
   #   "susie-like" models.
@@ -383,6 +388,9 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   # - Write a function to simulate different X matrices---
   #   see https://github.com/stephenslab/dsc-linreg.
   #   (or use a coalescent simulator?)
+  # - Get in touch with Nick M. about his susie models.
+  # - Get in touch with Chris C. about making computations more
+  #   efficient (memory & time) with PLINK data (bgen and pgen).
   # - Research efficient storage of genotype data (e.g., "pgen").
   # - Think about how to make unit tests "efficient" (i.e., less code).
   # - Implement a new mlm_data object for PLINK "pgen" data sets.

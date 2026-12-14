@@ -17,7 +17,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ebverse</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1-136</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1-151</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -25,9 +25,8 @@
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
-<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Functions</a></li>
-      </ul><ul class="navbar-nav"><li class="nav-item"><a class="nav-link" href="https://github.com/stephenslab/ebverse">Source</a></li>
+      <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">reference</a></li>
+      </ul><ul class="navbar-nav"><li class="nav-item"><a class="nav-link" href="https://github.com/stephenslab/ebverse">source</a></li>
       </ul></div>
 
 
@@ -186,8 +185,10 @@ of the coefficients, e.g., using <code><a href="https://rdrr.io/r/stats/lm.html"
 
 </dl></div>
     <div class="section level2">
-    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p><b>Design of MLM data classes.</b></p>
+    <h2 id="design-of-mlm-data-classes">Design of MLM data classes<a class="anchor" aria-label="anchor" href="#design-of-mlm-data-classes"></a></h2>
+
+
+
 <p>An MLM data object defines a data set for J candidate explanatory
   variables measured in n samples and a response variable or
   regression outcome. The canonical representation of MLM data is
@@ -206,8 +207,8 @@ of the coefficients, e.g., using <code><a href="https://rdrr.io/r/stats/lm.html"
     names.</p></li>
 <li><p>Print and summary methods that output a summary of the
     data.</p></li>
-<li><p>A compute_XtXb method that returns the matrix-vector
-    product <code>drop(crossprod(X) %*% b)</code> for a vector
+<li><p>A ‘compute_XtXb’ method that returns the matrix-vector
+    product <code>drop(crossprod(X) %*% b)</code> for any vector
     <code>b</code> of length J.</p></li>
 </ol></div>
 

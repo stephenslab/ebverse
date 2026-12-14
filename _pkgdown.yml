@@ -1,21 +1,76 @@
 navbar:
   left:
-    - text: "Home"
-      href: index.html
-    - text: "Functions"
+    - text: "reference"
       href: reference/index.html
   right:
-    - text: "Source"
+    - text: "source"
       href: https://github.com/stephenslab/ebverse
 
 reference:
-- contents:
-  - single_effect_regression
-  - ser_normal
-  - mlm_data
-  - susie
+
+- title: Data Types
+
+- subtitle: Data for Multiple Linear Regression models
+
+  contents: 
+  - prepare_mlm_full_data
+  - sample.names.mlm_full_data
+  - variable.names.mlm_full_data
+  - summary.mlm_full_data
+  - print.mlm_full_data
+  - print.summary_mlm_full_data
+
+  - prepare_mlm_summary_data
+  - variable.names.mlm_summary_data
+  - sample.names.mlm_summary_data
+  - summary.mlm_summary_data
+  - print.mlm_summary_data
+  - print.summary_mlm_summary_data
+
+- title: Models
+
+- subtitle: Single Effect Regression models
+
+  contents:
+  - init_ser_model
+  - prepare_ser_data
+  - fit_ser_model
+  - summary.ser
+  - print.ser
+
+  - init_ser_model_normal
+  - fit_ser_model.ser_normal
+  - variable.names.ser_normal
+  - summary.ser_normal
+  - print.summary_ser_normal
+  - ser_normal_control_default
+
+- subtitle: Sum of Single Effect (SuSiE) models
+
+  contents:
+  - init_susie_model
+  - fit_susie_model
+  - variable.names.susie
+  - summary.susie
+  - print.susie
+  - print.summary_susie
+  - fitted.susie
+  - residuals.susie
+  - coef.susie
+  - predict.susie
+  - plot.susie
+  - susie_control_default
+
+- title: Miscellaneous
+  contents:
   - sample.names
-  - mlm_data_internal
+
+- title: Internal
+
+  contents: 
+  - compute_XtXb
+  - compute_XtXb.mlm_full_data
+  - compute_XtXb.mlm_summary_data
 
 template:
   bootstrap: 5
