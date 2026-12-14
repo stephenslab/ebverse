@@ -354,13 +354,10 @@ init_susie_model <-
 fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #
   # TO DO:
-  # - Make misc. improvements to the pkgdown site.
-  # - Check whether susie and susie_rss give the exact same results 
-  #   on the same data (are the prior variances the same?).
-  #   It seems that the answer is no --- but why?
-  # - Implement a "predict" method.
   # - Implement some functions to simulate data from susie or 
   #   "susie-like" models.
+  # - Make misc. improvements to the pkgdown site.
+  # - Implement a "predict" method.
   # - Write a "primer" on SuSiE in ebverse (working title: 
   #   "Revisiting the SuSiE model for individual-level data and 
   #   summary data through the ebverse").
