@@ -13,3 +13,7 @@ callViaXPtr <- function(x, xpsexp) {
     .Call('_ebverse_callViaXPtr', PACKAGE = 'ebverse', x, xpsexp)
 }
 
+compute_posterior_ser_normal_rcpp <- function(bhat, shat, prior_prob, s0) {
+    .Call('_ebverse_compute_posterior_ser_normal_rcpp', PACKAGE = 'ebverse', bhat, shat, prior_prob, s0)
+}
+

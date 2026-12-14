@@ -111,14 +111,7 @@ included in the output.}
     about progress on the model fitting.}
 
   \item{control}{A data structure, likely a list, containing the
-    settings that affect how the model fitting is conducted. When
-    \code{control$local = TRUE}, one or more parameters may be
-    estimated \dQuote{locally} (that is, they are estimated in this
-    SER only). When \code{control$global = TRUE}, one or more
-    parameters may be estimated \dQuote{globally} (that is, they
-    are estimated simultaneously within multiple SERs). The latter
-    is onlyrelevant when the SER model is used as a building block
-    for another model such as a SuSiE model.}
+    settings that affect how the model fitting is conducted.}
 
   \item{dat}{When \code{return_data = TRUE}, this contains the 
     data that were used to fit the model.}

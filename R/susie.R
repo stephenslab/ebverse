@@ -355,11 +355,6 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #
   # TO DO:
   # - Make misc. improvements to the pkgdown site.
-  # - Remove "global" parameter estimation option in SER objects since
-  #   should actually be a feature of susie models, not SER models.
-  #   (Think a little more carefully about this further, but yes
-  #    I think this is the right approach.)
-  # - Implement the core SER computations in C++ (version = "Rcpp").
   # - Check whether susie and susie_rss give the exact same results 
   #   on the same data (are the prior variances the same?).
   #   It seems that the answer is no --- but why?
@@ -396,7 +391,9 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   # - Think about how to make unit tests "efficient" (i.e., less code).
   # - Implement a new mlm_data object for PLINK "pgen" data sets.
   #   (Idea: specialized packages should be "Suggests".)
-  # - Implement "global" estimation of parameters in the SER models.
+  # - Implement "global" estimation of parameters. Think carefully
+  #   about the interface for this since it involves interaction
+  #   between the SERs and SuSiE. Maybe call this "parameter sharing"?
   #
 
   # Check and process the inputs.

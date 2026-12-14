@@ -45,11 +45,26 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// compute_posterior_ser_normal_rcpp
+Rcpp::List compute_posterior_ser_normal_rcpp(const arma::vec& bhat, const arma::vec& shat, const arma::vec& prior_prob, double s0);
+RcppExport SEXP _ebverse_compute_posterior_ser_normal_rcpp(SEXP bhatSEXP, SEXP shatSEXP, SEXP prior_probSEXP, SEXP s0SEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const arma::vec& >::type bhat(bhatSEXP);
+    Rcpp::traits::input_parameter< const arma::vec& >::type shat(shatSEXP);
+    Rcpp::traits::input_parameter< const arma::vec& >::type prior_prob(prior_probSEXP);
+    Rcpp::traits::input_parameter< double >::type s0(s0SEXP);
+    rcpp_result_gen = Rcpp::wrap(compute_posterior_ser_normal_rcpp(bhat, shat, prior_prob, s0));
+    return rcpp_result_gen;
+END_RCPP
+}
 
 static const R_CallMethodDef CallEntries[] = {
     {"_ebverse_rcpp_hello_world", (DL_FUNC) &_ebverse_rcpp_hello_world, 0},
     {"_ebverse_putFunPtrInXPtr", (DL_FUNC) &_ebverse_putFunPtrInXPtr, 1},
     {"_ebverse_callViaXPtr", (DL_FUNC) &_ebverse_callViaXPtr, 2},
+    {"_ebverse_compute_posterior_ser_normal_rcpp", (DL_FUNC) &_ebverse_compute_posterior_ser_normal_rcpp, 4},
     {NULL, NULL, 0}
 };
 

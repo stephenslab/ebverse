@@ -50,17 +50,8 @@
 #'   This information is also printed to the console when
 #'   \code{control$verbose = TRUE}.
 #'  
-#'   Some additional information about the control parameters:
-#'   \itemize{
-#'
-#'     \item When \code{control$estimate_prior_variance = TRUE}, the
+#'     When \code{control$estimate_prior_variance = TRUE}, the
 #'     prior variance parameter is estimated.
-#'
-#'     \item When \code{control$global_prior_variance = TRUE}, the prior
-#'     variance parameters are shared with any other SERs in which
-#'     this setting is also \code{TRUE}.
-#'
-#'   }
 #' 
 #' @seealso \link{single_effect_regression}, \link{susie}
 #' 
@@ -115,10 +106,6 @@ init_ser_model_normal <-
               posterior = posterior,
               progress  = as.numeric(NA),
               control   = control)
-  fit$control$local  <- control$estimate_prior_variance &
-                        !control$global_prior_variance
-  fit$control$global <- control$estimate_prior_variance & 
-                        control$global_prior_variance
   class(fit) <- c("ser_normal","ser","list")
   return(fit)
 }
@@ -129,11 +116,10 @@ init_ser_model_normal <-
 #' 
 ser_normal_control_default <- function()
   list(estimate_prior_variance = TRUE,
-       global_prior_variance = FALSE,
        paramtol = 1e-6,
        lbftol   = as.numeric(NA),
        maxiter  = 10,
-       version  = "R",
+       version  = "Rcpp",
        trace    = TRUE,
        verbose  = "none")
 
@@ -145,8 +131,6 @@ fit_ser_model.ser_normal <- function (fit, dat,
                                       return_data = missing(dat), ...) {
   #
   # TO DO: 
-  # - Implement an Rcpp version of this and see if it speeds up 
-  #   fit_susie_model() for the small n, large J case.
   # - Add some simple unit tests.
   # - Give a small example illustrating its use.
   # - Run R CMD check.
@@ -190,8 +174,8 @@ fit_ser_model.ser_normal <- function (fit, dat,
 fit_ser_model_normal_core <- function (dat, prior, lbf, control) {
   progress <- as.numeric(NA)
 
-  # Estimate the prior variance parameter "locally".
-  if (control$estimate_prior_variance & control$local) {
+  # Estimate the prior variance parameter.
+  if (control$estimate_prior_variance) {
     if (control$trace | control$verbose == "detailed") {
       progress <- as.data.frame(matrix(0,control$maxiter + 1,5))
       names(progress) <- c("iter","lbf","s0","delta.lbf","delta.s0")
@@ -207,21 +191,34 @@ fit_ser_model_normal_core <- function (dat, prior, lbf, control) {
       # Save some quantities that are used to monitor progress.
       current_state <- list(prior_variance = prior$prior_variance,lbf = lbf)
 
-      #
-      # TO DO: Implement the E step and M step in C++.
-      # 
-      # E step.
-      post <- compute_posterior_ebnm_normal(dat$bhat,dat$shat,
-                                            prior$prior_variance)
-      ans <- normalizelogweights(log(prior$prob) + post$lbf)
-      lbf <- ans$weight_sum
-      pip <- ans$probs
-      b1  <- post$b1
-      s1  <- post$s1
+      # Perform the E and M steps.
+      if (control$version == "R") {
 
-      # M-step.
-      prior$prior_variance <- sum(pip * (b1^2 + s1))
-      
+        # E step.
+        post <- compute_posterior_ebnm_normal(dat$bhat,dat$shat,
+                                              prior$prior_variance)
+        ans <- normalizelogweights(log(prior$prob) + post$lbf)
+        lbf <- ans$weight_sum
+        pip <- ans$probs
+        b1  <- post$b1
+        s1  <- post$s1
+
+        # M-step.
+        prior$prior_variance <- sum(pip * (b1^2 + s1))
+      } else if (control$version == "Rcpp") {
+
+        # E and M steps.
+        post <- compute_posterior_ser_normal_rcpp(dat$bhat,dat$shat,
+                                                  prior$prob,
+                                                  prior$prior_variance)
+        lbf <- post$ws
+        pip <- drop(post$pip)
+        b1  <- drop(post$b1)
+        s1  <- drop(post$s1)
+        prior$prior_variance <- post$s0_new
+      } else
+        stop("Invalid setting of control$version")
+
       # Update the progress data frame.
       if (is.data.frame(progress)) {
         progress[iter,"lbf"]       <- lbf
@@ -281,19 +278,27 @@ fit_ser_model_normal_core <- function (dat, prior, lbf, control) {
     }
   }
   
-  #
-  # TO DO: Implement these computations in C++.
-  # 
   # Compute the posterior statistics one last time.
   current_state <- list(lbf = lbf)
-  post <- compute_posterior_ebnm_normal(dat$bhat,dat$shat,
-                                        prior$prior_variance)
-  ans <- normalizelogweights(log(prior$prob) + post$lbf)
-  lbf <- ans$weight_sum 
-  pip <- ans$probs
-  b1  <- post$b1
-  s1  <- post$s1
-  b2  <- s1 + b1^2
+  if (control$version == "R") {
+    post <- compute_posterior_ebnm_normal(dat$bhat,dat$shat,
+                                          prior$prior_variance)
+    ans <- normalizelogweights(log(prior$prob) + post$lbf)
+    lbf <- ans$weight_sum 
+    pip <- ans$probs
+    b1  <- post$b1
+    s1  <- post$s1
+  } else if (control$version == "Rcpp") {
+    post <- compute_posterior_ser_normal_rcpp(dat$bhat,dat$shat,
+                                              prior$prob,
+                                              prior$prior_variance)
+    lbf <- post$ws
+    pip <- drop(post$pip)
+    b1  <- drop(post$b1)
+    s1  <- drop(post$s1)
+  } else
+    stop("Invalid setting of control$version")
+  b2        <- s1 + b1^2
   post_mean <- pip*b1
   post_var  <- pip*b2 - post_mean^2
 
