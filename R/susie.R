@@ -361,11 +361,12 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   # TO DO:
   # - Start to develop a mr.ash implementation (start with writing up 
   #   the model and posterior computations in the Overleaf).
-  # - Look into running glmnet/Lasso with summary statistics.
-  # * Focus on completing the "basic" interface for susie and mr.ash
-  #   to enable comparisons with methods such as glmnet.
   # * Develop a suite of functions for conveniently simulating
   #   MLM data sets, both individual-level and summary.
+  # * Focus on completing the basic mlm_data interface.
+  # * Focus on completing the basic susie and mr.ash interface
+  #   to enable comparisons with methods such as glmnet.
+  # - Look into running glmnet/Lasso with summary statistics.
   # - Implement a "predict" method.
   # - Implement standardize = TRUE for mlm_full_data.
   # - Make misc. improvements to the pkgdown site.
