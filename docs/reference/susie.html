@@ -17,7 +17,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ebverse</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1-151</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1-155</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -133,8 +133,8 @@ previous call to <code>fit_susie_model</code>.</p></dd>
 
 <dt id="arg-dat">dat<a class="anchor" aria-label="anchor" href="#arg-dat"></a></dt>
 <dd><p>An object of class ‘mlm_data’, for example the
-output from a call to <code><a href="mlm_data.html">prepare_mlm_full_data</a></code> or
-<code><a href="mlm_data.html">prepare_mlm_summary_data</a></code>. See <a href="mlm_data.html">mlm_data</a>
+output from a call to <code><a href="mlm_full_data.html">prepare_mlm_full_data</a></code> or
+<code><a href="mlm_summary_data.html">prepare_mlm_summary_data</a></code>. See <a href="mlm_full_data.html">mlm_data</a>
 for other ways to create ‘mlm_data’ objects.</p></dd>
 
 
@@ -311,8 +311,13 @@ elements:</p>
 
 
   <dt>cs_summary</dt>
-<dd><p>A data frame giving a more succinct summary
-    of the credible sets.</p></dd>
+<dd><p>A data frame giving a more succinct summary of
+    the credible sets. This summary includes: ‘lbf’ the
+    log-Bayes factors of the corresponding SERs; ‘size’, the
+    size of each credible set (that is, the number of variables
+    included in the CS at the target coverage level; and
+    ‘sentinel’, the variable in the CS with the largest
+    posterior inclusion probability.</p></dd>
 
 
   <dt>cs_variables</dt>
@@ -371,7 +376,7 @@ elements:</p>
   also needed, for to-be-determined vectors \(u\) of length J.</p>
 <p>The key steps of a SuSiE analysis are:</p><ol><li><p>Prepare the data set using a function that creates an
     ‘mlm_data’ object, e.g., using
-    <code><a href="mlm_data.html">prepare_mlm_full_data</a></code>.</p></li>
+    <code><a href="mlm_full_data.html">prepare_mlm_full_data</a></code>.</p></li>
 <li><p>Initialize the SuSiE model and posterior statistics using
     the <code>init_susie_model</code> function. (This involves,
     implicitly or explicitly, initializing L SER models.)</p></li>
@@ -444,14 +449,14 @@ elements:</p>
 
 
 <p>The SuSiE interface combines two object-oriented data
-  structures, or <em>modules</em>:</p><ol><li><p>A data module, inheriting from <a href="mlm_data.html">mlm_data</a>, that defines
+  structures, or <em>modules</em>:</p><ol><li><p>A data module, inheriting from <a href="mlm_full_data.html">mlm_data</a>, that defines
     the SuSiE data.</p></li>
 <li><p>One or several SER modules, inheriting from <a href="single_effect_regression.html">ser</a>, that
     define the single effect regressions in the SuSiE model.  The
     SERs are the basic “modeling units” that make up the
     SuSiE model.</p></li>
 </ol><p>In short, the flexibility of the SuSiE interface mostly comes
-  from the fact that it builds on the <a href="mlm_data.html">mlm_data</a> and
+  from the fact that it builds on the <a href="mlm_full_data.html">mlm_data</a> and
   <a href="single_effect_regression.html">ser</a> modules.</p>
     </div>
     <div class="section level2">
@@ -467,7 +472,7 @@ e1010299.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
-    <div class="dont-index"><p><a href="single_effect_regression.html">single_effect_regression</a>, <a href="mlm_data.html">mlm_data</a></p></div>
+    <div class="dont-index"><p><a href="single_effect_regression.html">single_effect_regression</a>, <a href="mlm_full_data.html">mlm_data</a></p></div>
     </div>
 
     <div class="section level2">

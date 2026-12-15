@@ -51,11 +51,13 @@ of the coefficients, e.g., using \code{\link[stats]{lm}}.}
 \item{x}{An object of class \sQuote{mlm_summary_data}.}
 }
 \value{
-An \sQuote{mlm_summary_data} object inheriting from the
+\code{prepare_mlm_summary_data} return an
+  \sQuote{mlm_summary_data} object, inheriting from the
   \sQuote{mlm_data} class. See \link{mlm_data} for details.
 }
 \description{
-TO DO: Add description here.
+TO DO: Add description here. (Wait until the
+  functionality is more fully implemented.)
 }
 \examples{
 # TO DO: Add one or several examples.

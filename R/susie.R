@@ -359,20 +359,16 @@ init_susie_model <-
 fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #
   # TO DO:
-  # - More thoroughly document the return values across all the 
-  #   interfaces (mlm_data, single_effect_regression, etc).
+  # - Implement standardize = TRUE for mlm_full_data.
+  # - Implement a "predict" method.
   # - Implement some functions to simulate data from susie or 
   #   "susie-like" models.
-  # - Implement standardize = TRUE for mlm_full_data.
   # - Make misc. improvements to the pkgdown site.
-  # - Implement a "predict" method.
   # - Write a "primer" on SuSiE in ebverse (working title: 
-  #   "Revisiting the SuSiE model for individual-level data and 
+  #   "Revisiting SuSiE for individual-level data and 
   #   summary data through the ebverse").
   # - Look into the possibility of simulating data using the LD matrix
   #   instead of X.
-  # - Better organize the pkgdown site.
-  # - Update the pkgdown site.
   # - Create a function to perform *model selection* or *model
   #   comparison* by calling susie with different settings of L, 
   #   e.g., compare_susie_models().
@@ -389,8 +385,8 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   # - Write a function to simulate different X matrices---
   #   see https://github.com/stephenslab/dsc-linreg.
   #   (or use a coalescent simulator?)
-  # - Get in touch with Nick M. about his susie models.
-  # - Get in touch with Chris C. about making computations more
+  # - Get in touch with Nick M about his susie models.
+  # - Get in touch with Chris C about making computations more
   #   efficient (memory & time) with PLINK data (bgen and pgen).
   # - Research efficient storage of genotype data (e.g., "pgen").
   # - Think about how to make unit tests "efficient" (i.e., less code).

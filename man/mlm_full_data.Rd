@@ -43,8 +43,9 @@ on the original scale.}
 \item{x}{An object of class \sQuote{mlm_full_data}.}
 }
 \value{
-An \sQuote{mlm_full_data} object inheriting from the
-  \sQuote{mlm_data} class.
+\code{prepare_mlm_full_data} returns an
+    \sQuote{mlm_full_data} object, inheriting from the
+    \sQuote{mlm_data} class.
 
   An \sQuote{mlm_data} object is a list with the following
   elements (and possbly others):

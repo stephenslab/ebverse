@@ -71,8 +71,26 @@ included in the output.}
 \item{x}{An object of class \sQuote{ser}.}
 }
 \value{
-An \dQuote{ser_normal} object. See
-  \link{single_effect_regression} for details.
+\code{init_ser_model_normal} and \code{fit_ser_model}
+  return \sQuote{ser_normal} objects, inheriting from the
+  \sQuote{ser} class. See \link{single_effect_regression} for
+  details.
+
+  The \sQuote{summary} method returns a list with the following
+  elements:
+
+  \item{family}{The SER family.}
+
+  \item{nvar}{The number of variables.}
+
+  \item{numiter}{The number of model-fitting iterations
+    performed.}
+
+  \item{lbf}{Log-Bayes factor comparing the SER model to the
+    \dQuote{null} model (when b = 0).}
+
+  \item{prior_variance}{The prior variance of the nonzero
+    coefficients.}
 }
 \description{
 Methods for fitting and computing posterior statistics
@@ -101,8 +119,8 @@ When \code{control$trace = TRUE}, the \sQuote{progress}
   This information is also printed to the console when
   \code{control$verbose = TRUE}.
  
-    When \code{control$estimate_prior_variance = TRUE}, the
-    prior variance parameter is estimated.
+  When \code{control$estimate_prior_variance = TRUE}, the
+  prior variance parameter is estimated.
 }
 \examples{
 # TO DO: Add one or several examples.

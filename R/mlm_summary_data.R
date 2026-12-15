@@ -2,7 +2,8 @@
 #'
 #' @title Summary Data for Multiple Linear Regression Models
 #'
-#' @description TO DO: Add description here.
+#' @description TO DO: Add description here. (Wait until the
+#'   functionality is more fully implemented.)
 #' 
 #' @param z A vector of z-scores (not yet implemented).
 #'
@@ -23,7 +24,8 @@
 #' @param df.residual The residual degrees of freedom from estimation
 #'   of the coefficients, e.g., using \code{\link[stats]{lm}}.
 #'
-#' @return An \sQuote{mlm_summary_data} object inheriting from the
+#' @return \code{prepare_mlm_summary_data} returns an
+#'   \sQuote{mlm_summary_data} object, inheriting from the
 #'   \sQuote{mlm_data} class. See \link{mlm_data} for details.
 #' 
 #' @seealso \link{mlm_data}
@@ -38,7 +40,7 @@
 prepare_mlm_summary_data <- function (z, R, bhat, sehat, n, var_y,
                                       df.residual = n - 2) {
   #  
-  # NOTES: 
+  # NOTES:
   # - Handle situation when n and/or var_y are missing.
   # - Give messages/warnings to tell user what is going on.
   # - See susie_rss.R.

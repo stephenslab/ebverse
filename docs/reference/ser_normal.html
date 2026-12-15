@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ebverse</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1-151</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1-155</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -135,9 +135,36 @@ included in the output.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>An “ser_normal” object. See
-  <a href="single_effect_regression.html">single_effect_regression</a> for details.</p>
-    </div>
+    <p><code>init_ser_model_normal</code> and <code>fit_ser_model</code>
+  return ‘ser_normal’ objects, inheriting from the
+  ‘ser’ class. See <a href="single_effect_regression.html">single_effect_regression</a> for
+  details.</p>
+<p>The ‘summary’ method returns a list with the following
+  elements:</p>
+<p></p>
+<dl><dt>family</dt>
+<dd><p>The SER family.</p></dd>
+
+
+  <dt>nvar</dt>
+<dd><p>The number of variables.</p></dd>
+
+
+  <dt>numiter</dt>
+<dd><p>The number of model-fitting iterations
+    performed.</p></dd>
+
+
+  <dt>lbf</dt>
+<dd><p>Log-Bayes factor comparing the SER model to the
+    “null” model (when b = 0).</p></dd>
+
+
+  <dt>prior_variance</dt>
+<dd><p>The prior variance of the nonzero
+    coefficients.</p></dd>
+
+</dl></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>When <code>control$trace = TRUE</code>, the ‘progress’
@@ -150,12 +177,9 @@ included in the output.</p></dd>
     one iteration to the next.</p></li>
 </ol><p>This information is also printed to the console when
   <code>control$verbose = TRUE</code>.</p>
-<p>Some additional information about the control parameters:</p><ul><li><p>When <code>control$estimate_prior_variance = TRUE</code>, the
-    prior variance parameter is estimated.</p></li>
-<li><p>When <code>control$global_prior_variance = TRUE</code>, the prior
-    variance parameters are shared with any other SERs in which
-    this setting is also <code>TRUE</code>.</p></li>
-</ul></div>
+<p>When <code>control$estimate_prior_variance = TRUE</code>, the
+  prior variance parameter is estimated.</p>
+    </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><a href="single_effect_regression.html">single_effect_regression</a>, <a href="susie.html">susie</a></p></div>

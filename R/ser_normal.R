@@ -27,8 +27,26 @@
 #'   when \code{init_method} is a single number or a numeric vector,
 #'   the posterior means are initialized to these values.
 #' 
-#' @return An \dQuote{ser_normal} object. See
-#'   \link{single_effect_regression} for details.
+#' @return \code{init_ser_model_normal} and \code{fit_ser_model}
+#'   return \sQuote{ser_normal} objects, inheriting from the
+#'   \sQuote{ser} class. See \link{single_effect_regression} for
+#'   details.
+#'
+#'   The \sQuote{summary} method returns a list with the following
+#'   elements:
+#'
+#'   \item{family}{The SER family.}
+#' 
+#'   \item{nvar}{The number of variables.}
+#'
+#'   \item{numiter}{The number of model-fitting iterations
+#'     performed.}
+#'
+#'   \item{lbf}{Log-Bayes factor comparing the SER model to the
+#'     \dQuote{null} model (when b = 0).}
+#'
+#'   \item{prior_variance}{The prior variance of the nonzero
+#'     coefficients.}
 #' 
 #' @details When \code{control$trace = TRUE}, the \sQuote{progress}
 #'   return value is a data frame with the following five columns:
@@ -50,8 +68,8 @@
 #'   This information is also printed to the console when
 #'   \code{control$verbose = TRUE}.
 #'  
-#'     When \code{control$estimate_prior_variance = TRUE}, the
-#'     prior variance parameter is estimated.
+#'   When \code{control$estimate_prior_variance = TRUE}, the
+#'   prior variance parameter is estimated.
 #' 
 #' @seealso \link{single_effect_regression}, \link{susie}
 #' 
@@ -133,7 +151,6 @@ fit_ser_model.ser_normal <- function (fit, dat,
   # TO DO: 
   # - Add some simple unit tests.
   # - Give a small example illustrating its use.
-  # - Run R CMD check.
   #
   force(return_data)
   if (missing(dat)) {
@@ -347,7 +364,7 @@ variable.names.ser_normal <- function (object, ...)
 #' @export
 #' 
 summary.ser_normal <- function (object, ...) {
-  out <- list(family = "ser_normal",
+  out <- list(family  = "ser_normal",
               nvar    = length(object$prior$prob),
               numiter = ifelse(is.data.frame(object$progress),
                                nrow(object$progress),

@@ -23,8 +23,9 @@
 #'   might not wish to standardize. Coefficients are always returned
 #'   on the original scale.
 #'
-#' @return An \sQuote{mlm_full_data} object inheriting from the
-#'   \sQuote{mlm_data} class.
+#' @return \code{prepare_mlm_full_data} returns an
+#'     \sQuote{mlm_full_data} object, inheriting from the
+#'     \sQuote{mlm_data} class.
 #'
 #'   An \sQuote{mlm_data} object is a list with the following
 #'   elements (and possbly others):
