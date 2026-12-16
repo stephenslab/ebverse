@@ -359,6 +359,10 @@ init_susie_model <-
 fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #
   # TO DO:
+  # - Add functionality to "prune" SERs/CSs in summary.susie based on
+  #   certain criteria (e.g., prior variance, log-Bayes factor; 
+  #   see "prior_tol", "min_abs_corr" and "check_null_threshold" 
+  #   parameters in susieR).
   # - Start to develop a mr.ash implementation (start with writing up 
   #   the model and posterior computations in the Overleaf).
   # * Develop a suite of functions for conveniently simulating
