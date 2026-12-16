@@ -363,6 +363,9 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #   certain criteria (e.g., prior variance, log-Bayes factor; 
   #   see "prior_tol", "min_abs_corr" and "check_null_threshold" 
   #   parameters in susieR).
+  # - Develop a very simple ridge regression modeling interface that 
+  #   works with mlm_data objects. (Could be thought of as a precursor
+  #   to mr.ash.)
   # - Start to develop a mr.ash implementation (start with writing up 
   #   the model and posterior computations in the Overleaf).
   # * Develop a suite of functions for conveniently simulating
