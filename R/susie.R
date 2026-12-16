@@ -369,6 +369,8 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   # - Look into running glmnet/Lasso with summary statistics.
   # - Implement a "predict" method.
   # - Implement standardize = TRUE for mlm_full_data.
+  # - Implement intercept = TRUE/FALSE for mlm_full_data.
+  # - Add "xs" argument to prepare_mlm_summary_data().
   # - Make misc. improvements to the pkgdown site.
   # - Write a "primer" on SuSiE in ebverse (working title: 
   #   "Revisiting SuSiE for individual-level data and 
