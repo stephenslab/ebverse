@@ -17,7 +17,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ebverse</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1-155</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1-156</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -68,7 +68,7 @@
 <span><span class="fu"><a href="https://rdrr.io/r/stats/case.names.html" class="external-link">variable.names</a></span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'susie'</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">object</span>, coverage <span class="op">=</span> <span class="fl">0.95</span>, <span class="va">...</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">object</span>, coverage <span class="op">=</span> <span class="fl">0.95</span>, min_lbf <span class="op">=</span> <span class="op">-</span><span class="cn">Inf</span>, <span class="va">...</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'susie'</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">...</span><span class="op">)</span></span>
@@ -156,6 +156,15 @@ are passed to the print method for data frames.</p></dd>
 <dt id="arg-coverage">coverage<a class="anchor" aria-label="anchor" href="#arg-coverage"></a></dt>
 <dd><p>A number between 0 and 1 specifying the target
 coverage level for the credible sets.</p></dd>
+
+
+<dt id="arg-min-lbf">min_lbf<a class="anchor" aria-label="anchor" href="#arg-min-lbf"></a></dt>
+<dd><p>Before computing the results, remove all single
+effect regressions with log-Bayes factors less than
+<code>min_lbf</code>. This step has no effect when <code>min_lbf =
+-Inf</code>. Note that the model is not refitted after this filtering
+step, so model parameters and some SuSiE quantities such as the
+ELBO and SuSiE log-Bayes factor are unchanged after this step.</p></dd>
 
 
 <dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
