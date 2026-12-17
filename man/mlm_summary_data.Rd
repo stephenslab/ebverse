@@ -51,7 +51,7 @@ of the coefficients, e.g., using \code{\link[stats]{lm}}.}
 \item{x}{An object of class \sQuote{mlm_summary_data}.}
 }
 \value{
-\code{prepare_mlm_summary_data} return an
+\code{prepare_mlm_summary_data} returns an
   \sQuote{mlm_summary_data} object, inheriting from the
   \sQuote{mlm_data} class. See \link{mlm_data} for details.
 }

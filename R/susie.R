@@ -359,10 +359,8 @@ init_susie_model <-
 fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #
   # TO DO:
-  # - Add functionality to "prune" SERs/CSs in summary.susie based on
-  #   certain criteria (e.g., prior variance, log-Bayes factor; 
-  #   see "prior_tol", "min_abs_corr" and "check_null_threshold" 
-  #   parameters in susieR).
+  # - Write down what the target prepare_mlm_full_data() interface
+  #   should look like.
   # - Develop a very simple ridge regression modeling interface that 
   #   works with mlm_data objects. (Could be thought of as a precursor
   #   to mr.ash.)
@@ -606,10 +604,19 @@ variable.names.susie <- function (object, ...)
 #' 
 #' @param coverage A number between 0 and 1 specifying the target
 #'   coverage level for the credible sets.
+#'
+#' @param min_lbf Before computing the results, remove all single
+#'   effect regressions with log-Bayes factors less than
+#'   \code{min_lbf}. This step has no effect when \code{min_lbf =
+#'   -Inf}. Note that the model is not refitted after this filtering
+#'   step, so model parameters and some SuSiE quantities such as the
+#'   ELBO and SuSiE log-Bayes factor are unchanged after this step.
 #' 
 #' @export
 #' 
-summary.susie <- function (object, coverage = 0.95, ...) {
+summary.susie <- function (object, coverage = 0.95, min_lbf = -Inf, ...) {
+  if (min_lbf > -Inf)  
+    object <- susie_filter_sers(object,min_lbf)    
   pip  <- susie_get_pips(object$ser)
   b    <- compute_post_mean_susie(object$ser)
   v    <- compute_post_var_susie(object$ser)
@@ -972,5 +979,18 @@ susie_get_cs_variables <- function (cs) {
   i   <- order(out$index,decreasing = FALSE)
   out <- out[i,]
   out$cs <- factor(out$cs,1:L)
+  rownames(out) <- NULL
   return(out)
+}
+
+# Remove all single effect regressions with log-Bayes factors less
+# than min_lbf. If this results in no SERs, keep the SER with the
+# largest Bayes factor.
+susie_filter_sers <- function (fit, min_lbf) {
+  lbf <- sapply(fit$ser,"[[","lbf")
+  ks <- which(lbf >= min_lbf)
+  if (length(ks) == 0)
+    ks <- which.max(lbf)
+  fit$ser <- fit$ser[ks]
+  return(fit)
 }

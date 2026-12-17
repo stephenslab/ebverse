@@ -31,7 +31,7 @@ susie_control_default()
 
 \method{variable.names}{susie}(object, ...)
 
-\method{summary}{susie}(object, coverage = 0.95, ...)
+\method{summary}{susie}(object, coverage = 0.95, min_lbf = -Inf, ...)
 
 \method{print}{susie}(x, ...)
 
@@ -87,6 +87,13 @@ are passed to the print method for data frames.}
 
 \item{coverage}{A number between 0 and 1 specifying the target
 coverage level for the credible sets.}
+
+\item{min_lbf}{Before computing the results, remove all single
+effect regressions with log-Bayes factors less than
+\code{min_lbf}. This step has no effect when \code{min_lbf =
+-Inf}. Note that the model is not refitted after this filtering
+step, so model parameters and some SuSiE quantities such as the
+ELBO and SuSiE log-Bayes factor are unchanged after this step.}
 
 \item{x}{An object of class \sQuote{susie}.}
 
