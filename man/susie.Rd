@@ -88,12 +88,14 @@ are passed to the print method for data frames.}
 \item{coverage}{A number between 0 and 1 specifying the target
 coverage level for the credible sets.}
 
-\item{min_lbf}{Before computing the results, remove all single
-effect regressions with log-Bayes factors less than
-\code{min_lbf}. This step has no effect when \code{min_lbf =
--Inf}. Note that the model is not refitted after this filtering
-step, so model parameters and some SuSiE quantities such as the
-ELBO and SuSiE log-Bayes factor are unchanged after this step.}
+\item{min_lbf}{Before computing the results (e.g., PIPs, CSs),
+remove all single effect regressions with log-Bayes factors
+less than \code{min_lbf}. This step has no effect when
+\code{min_lbf = -Inf}. Note that the model is not refitted
+after this filtering step, so SuSiE parameter estimates (e.g.,
+the residual variance) and some SuSiE quantities such as the
+SuSiE ELBO and SuSiE log-Bayes factor are unchanged after this
+step.}
 
 \item{x}{An object of class \sQuote{susie}.}
 
