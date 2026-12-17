@@ -359,6 +359,7 @@ init_susie_model <-
 fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #
   # TO DO:
+  # - Add an intercept = TRUE argument to prepare_mlm_full_data().
   # - Write down what the target prepare_mlm_full_data() interface
   #   should look like.
   # - Develop a very simple ridge regression modeling interface that 
