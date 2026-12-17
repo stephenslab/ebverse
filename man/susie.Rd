@@ -91,11 +91,16 @@ coverage level for the credible sets.}
 \item{min_lbf}{Before computing the results (e.g., PIPs, CSs),
 remove all single effect regressions with log-Bayes factors
 less than \code{min_lbf}. This step has no effect when
-\code{min_lbf = -Inf}. Note that the model is not refitted
-after this filtering step, so SuSiE parameter estimates (e.g.,
-the residual variance) and some SuSiE quantities such as the
-SuSiE ELBO and SuSiE log-Bayes factor are unchanged after this
-step.}
+\code{min_lbf = -Inf}. This setting does something similar to
+the \sQuote{check_null_threshold} setting in the susieR
+package, but here removing the SERs is done after model
+fitting. (Another difference is that check_null_threshold
+compared likelihoods, whereas here we check the Bayes factors,
+which provide a better measure of how "useful" the SER is. Note
+that the model is not refitted after this filtering step, so
+SuSiE parameter estimates (e.g., the residual variance) and
+some SuSiE quantities such as the SuSiE ELBO and SuSiE
+log-Bayes factor are unchanged after this step.}
 
 \item{x}{An object of class \sQuote{susie}.}
 
