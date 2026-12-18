@@ -21,7 +21,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ebverse</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1-155</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1-160</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -57,7 +57,7 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">prepare_mlm_full_data</span><span class="op">(</span><span class="va">X</span>, <span class="va">y</span>, standardize <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">prepare_mlm_full_data</span><span class="op">(</span><span class="va">X</span>, <span class="va">y</span>, standardize <span class="op">=</span> <span class="cn">FALSE</span>, intercept <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'mlm_full_data'</span></span>
 <span><span class="fu"><a href="sample.names.html">sample.names</a></span><span class="op">(</span><span class="va">dat</span>, <span class="va">...</span><span class="op">)</span></span>
@@ -93,6 +93,15 @@ explanatory variables.</p></dd>
 standardized. If variables are in the same units already, you
 might not wish to standardize. Coefficients are always returned
 on the original scale.</p></dd>
+
+
+<dt id="arg-intercept">intercept<a class="anchor" aria-label="anchor" href="#arg-intercept"></a></dt>
+<dd><p>This must always be set to <code>TRUE</code>; an error
+will be thrown if set to <code>FALSE</code>. So this argument
+effectively does nothing, but it is included to distinguish
+from other multiple regression interfaces such as
+<code><a href="https://glmnet.stanford.edu/reference/glmnet.html" class="external-link">glmnet</a></code> that treat the intercept as
+optional.</p></dd>
 
 
 <dt id="arg-dat">dat<a class="anchor" aria-label="anchor" href="#arg-dat"></a></dt>

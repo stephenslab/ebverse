@@ -29,6 +29,13 @@ reference:
 
 - title: Models
 
+- subtitle: Ridge Regression models
+
+  contents:
+  - init_ridge_model
+  - fit_ridge_model
+  - ridge_control_default
+
 - subtitle: Single Effect Regression models
 
   contents:

@@ -17,7 +17,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ebverse</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1-156</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1-160</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -159,12 +159,22 @@ coverage level for the credible sets.</p></dd>
 
 
 <dt id="arg-min-lbf">min_lbf<a class="anchor" aria-label="anchor" href="#arg-min-lbf"></a></dt>
-<dd><p>Before computing the results, remove all single
-effect regressions with log-Bayes factors less than
-<code>min_lbf</code>. This step has no effect when <code>min_lbf =
--Inf</code>. Note that the model is not refitted after this filtering
-step, so model parameters and some SuSiE quantities such as the
-ELBO and SuSiE log-Bayes factor are unchanged after this step.</p></dd>
+<dd><p>Before computing the results (e.g., PIPs, CSs),
+remove all single effect regressions with log-Bayes factors
+less than <code>min_lbf</code>. This step has no effect when
+<code>min_lbf = -Inf</code>. This setting does something similar to
+the ‘check_null_threshold’ setting in the susieR
+package, but here removing the SERs is done after model
+fitting. (Another difference is that check_null_threshold
+compared likelihoods, whereas here we check the Bayes factors,
+which provide a better measure of how "useful" the SER is.
+<b>Note 1</b>: the model is not refitted after this filtering
+step, so SuSiE parameter estimates (e.g., the residual
+variance) and some SuSiE quantities such as the SuSiE ELBO and
+SuSiE log-Bayes factor are unchanged after this step.
+<b>Note 2</b>: If none of the SERs meet this filtering
+criterion, a warning is given, and the SER with the largest
+Bayes factor is retained.</p></dd>
 
 
 <dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>

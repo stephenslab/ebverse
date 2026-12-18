@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ebverse</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1-156</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1-160</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -39,7 +39,17 @@
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">prepare_mlm_summary_data</span><span class="op">(</span><span class="va">z</span>, <span class="va">R</span>, <span class="va">bhat</span>, <span class="va">sehat</span>, <span class="va">n</span>, <span class="va">var_y</span>, df.residual <span class="op">=</span> <span class="va">n</span> <span class="op">-</span> <span class="fl">2</span><span class="op">)</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">prepare_mlm_summary_data</span><span class="op">(</span></span>
+<span>  <span class="va">z</span>,</span>
+<span>  <span class="va">R</span>,</span>
+<span>  <span class="va">bhat</span>,</span>
+<span>  <span class="va">sehat</span>,</span>
+<span>  <span class="va">n</span>,</span>
+<span>  <span class="va">var_y</span>,</span>
+<span>  df.residual <span class="op">=</span> <span class="va">n</span> <span class="op">-</span> <span class="fl">2</span>,</span>
+<span>  check_R <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  check_R_tol <span class="op">=</span> <span class="fl">1e-08</span></span>
+<span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># S3 method for class 'mlm_summary_data'</span></span>
 <span><span class="fu"><a href="sample.names.html">sample.names</a></span><span class="op">(</span><span class="va">dat</span>, <span class="va">...</span><span class="op">)</span></span>
@@ -92,6 +102,20 @@ If y has a mean of zero, this should be the same as
 <dt id="arg-df-residual">df.residual<a class="anchor" aria-label="anchor" href="#arg-df-residual"></a></dt>
 <dd><p>The residual degrees of freedom from estimation
 of the coefficients, e.g., using <code><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></code>.</p></dd>
+
+
+<dt id="arg-check-r">check_R<a class="anchor" aria-label="anchor" href="#arg-check-r"></a></dt>
+<dd><p>If <code>check_R = TRUE</code>, check whether <code>R</code> is
+symmetric and positive definite, and if not produce a warning
+saying that it might not be. This check could be
+computationally intensive for large R, and therefore might want
+to be avoided in that case (at your own risk, of course).</p></dd>
+
+
+<dt id="arg-check-r-tol">check_R_tol<a class="anchor" aria-label="anchor" href="#arg-check-r-tol"></a></dt>
+<dd><p>A non-negative number specifying the stringency
+of the checks of the R matrix; smaller values will result in
+more stringent checks.</p></dd>
 
 
 <dt id="arg-dat">dat<a class="anchor" aria-label="anchor" href="#arg-dat"></a></dt>
