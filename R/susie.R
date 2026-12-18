@@ -359,12 +359,11 @@ init_susie_model <-
 fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #
   # TO DO:
-  # - Add check for R in prepare_mlm_summary_data(); see MASS::mvrnorm.
   # - Write down what the target prepare_mlm_full_data() interface
   #   should look like.
   # - Develop a very simple ridge regression modeling interface that 
   #   works with mlm_data objects. (Could be thought of as a precursor
-  #   to mr.ash.)
+  #   to susie and mr.ash.)
   # - Start to develop a mr.ash implementation (start with writing up 
   #   the model and posterior computations in the Overleaf).
   # * Develop a suite of functions for conveniently simulating

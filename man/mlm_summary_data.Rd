@@ -10,7 +10,17 @@
 \alias{print.mlm_summary_data}
 \title{Summary Data for Multiple Linear Regression Models}
 \usage{
-prepare_mlm_summary_data(z, R, bhat, sehat, n, var_y, df.residual = n - 2)
+prepare_mlm_summary_data(
+  z,
+  R,
+  bhat,
+  sehat,
+  n,
+  var_y,
+  df.residual = n - 2,
+  check_R = TRUE,
+  check_R_tol = 1e-08
+)
 
 \method{sample.names}{mlm_summary_data}(dat, ...)
 
@@ -41,6 +51,16 @@ If y has a mean of zero, this should be the same as
 
 \item{df.residual}{The residual degrees of freedom from estimation
 of the coefficients, e.g., using \code{\link[stats]{lm}}.}
+
+\item{check_R}{If \code{check_R = TRUE}, check whether \code{R} is
+symmetric and positive definite, and if not produce a warning
+saying that it might not be. This check could be
+computationally intensive for large R, and therefore might want
+to be avoided in that case (at your own risk, of course).}
+
+\item{check_R_tol}{A non-negative number specifying the stringency
+of the checks of the R matrix; smaller values will result in
+more stringent checks.}
 
 \item{dat}{An object of class \sQuote{mlm_summary_data}.}
 
