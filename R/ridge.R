@@ -98,4 +98,48 @@ ridge_control_default <- function()
 #' 
 fit_ridge_model <- function (fit, dat, return_data = missing(dat)) {
 
+  # Basic checks and processing of the inputs.
+  if (!inherits(fit,"ridge"))
+    stop("'fit' should be an object of class 'ridge'",domain = NA)
+  if (!inherits(dat,"mlm_data"))
+    stop("'dat' should be an object of class 'mlm_data'",domain = NA)
+  force(return_data)
+  if (missing(dat)) {
+    if (is.null(fit$dat))
+      stop("the data were not provided",domain = NA)
+    dat <- fit$dat
+  }  
+
+  # Solve for b using conjugate gradients.
+  # TO DO.
+
+  # Prepare the output.
+  if (return_data)
+    fit$dat <- dat
+  else
+    fit["dat"] <- NULL
+  return(fit)
 }
+
+# TO DO: Explain here what this function does, and how to use it.
+fit_ridge_model_core <- function (dat, b, control) {
+
+  # Solve Ax = z using the conjugate gradient algorithm.
+  # cg <- function (A, z, x = rep(0,ncol(A)), maxiter = 1000, tol = 1e-8) {
+  r <- z
+  p <- z
+  for (iter in 1:control$maxiter) {
+    r0 <- r
+    a <- sum(r^2)/sum((r %*% A)*r)
+    x <- x + a*p
+    r <- r0 - a*drop(A %*% p)
+    z <- sum(r^2)/sum(r0^2)
+    p <- r + z*p
+ }
+
+  return(b)
+}
+
+# TO DO: 
+# - Add intercept estimate to mlm_data.
+# - Implement a predict.ridge method.
