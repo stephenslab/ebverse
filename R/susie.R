@@ -359,6 +359,9 @@ init_susie_model <-
 fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #
   # TO DO:
+  # - Add check for R in prepare_mlm_summary_data(); see MASS::mvrnorm.
+  # - Add note about "min_lbf" setting when none of the Bayes factors
+  #   meet this criterion.
   # - Add an intercept = TRUE argument to prepare_mlm_full_data().
   # - Write down what the target prepare_mlm_full_data() interface
   #   should look like.
@@ -607,18 +610,21 @@ variable.names.susie <- function (object, ...)
 #'   coverage level for the credible sets.
 #'
 #' @param min_lbf Before computing the results (e.g., PIPs, CSs),
-#'   remove all single effect regressions with log-Bayes factors
-#'   less than \code{min_lbf}. This step has no effect when
-#'   \code{min_lbf = -Inf}. This setting does something similar to
-#'   the \sQuote{check_null_threshold} setting in the susieR
-#'   package, but here removing the SERs is done after model
-#'   fitting. (Another difference is that check_null_threshold
-#'   compared likelihoods, whereas here we check the Bayes factors,
-#'   which provide a better measure of how "useful" the SER is. Note
-#'   that the model is not refitted after this filtering step, so
-#'   SuSiE parameter estimates (e.g., the residual variance) and
-#'   some SuSiE quantities such as the SuSiE ELBO and SuSiE
-#'   log-Bayes factor are unchanged after this step.
+#'     remove all single effect regressions with log-Bayes factors
+#'     less than \code{min_lbf}. This step has no effect when
+#'     \code{min_lbf = -Inf}. This setting does something similar to
+#'     the \sQuote{check_null_threshold} setting in the susieR
+#'     package, but here removing the SERs is done after model
+#'     fitting. (Another difference is that check_null_threshold
+#'     compared likelihoods, whereas here we check the Bayes factors,
+#'     which provide a better measure of how "useful" the SER is.
+#'     \bold{Note 1}: the model is not refitted after this filtering
+#'     step, so SuSiE parameter estimates (e.g., the residual
+#'     variance) and some SuSiE quantities such as the SuSiE ELBO and
+#'     SuSiE log-Bayes factor are unchanged after this step.
+#'     \bold{Note 2}: If none of the SERs meet this filtering
+#'     criterion, a warning is given, and the SER with the largest
+#'     Bayes factor is retained.
 #' 
 #' @export
 #' 
@@ -997,8 +1003,12 @@ susie_get_cs_variables <- function (cs) {
 susie_filter_sers <- function (fit, min_lbf) {
   lbf <- sapply(fit$ser,"[[","lbf")
   ks <- which(lbf >= min_lbf)
-  if (length(ks) == 0)
+  if (length(ks) == 0) {
+    warning("No single effect regressions have log-Bayes factors larger ",
+            "than min_lbf; retaining the one SER with the largest ",
+            "log-Bayes factor.",domain = NA)
     ks <- which.max(lbf)
+  }
   fit$ser <- fit$ser[ks]
   return(fit)
 }

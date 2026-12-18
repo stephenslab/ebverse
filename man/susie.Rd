@@ -96,11 +96,14 @@ the \sQuote{check_null_threshold} setting in the susieR
 package, but here removing the SERs is done after model
 fitting. (Another difference is that check_null_threshold
 compared likelihoods, whereas here we check the Bayes factors,
-which provide a better measure of how "useful" the SER is. Note
-that the model is not refitted after this filtering step, so
-SuSiE parameter estimates (e.g., the residual variance) and
-some SuSiE quantities such as the SuSiE ELBO and SuSiE
-log-Bayes factor are unchanged after this step.}
+which provide a better measure of how "useful" the SER is.
+\bold{Note 1}: the model is not refitted after this filtering
+step, so SuSiE parameter estimates (e.g., the residual
+variance) and some SuSiE quantities such as the SuSiE ELBO and
+SuSiE log-Bayes factor are unchanged after this step.
+\bold{Note 2}: If none of the SERs meet this filtering
+criterion, a warning is given, and the SER with the largest
+Bayes factor is retained.}
 
 \item{x}{An object of class \sQuote{susie}.}
 
