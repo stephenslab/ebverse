@@ -360,9 +360,6 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #
   # TO DO:
   # - Add check for R in prepare_mlm_summary_data(); see MASS::mvrnorm.
-  # - Add note about "min_lbf" setting when none of the Bayes factors
-  #   meet this criterion.
-  # - Add an intercept = TRUE argument to prepare_mlm_full_data().
   # - Write down what the target prepare_mlm_full_data() interface
   #   should look like.
   # - Develop a very simple ridge regression modeling interface that 

@@ -23,6 +23,13 @@
 #'   might not wish to standardize. Coefficients are always returned
 #'   on the original scale.
 #'
+#' @param intercept This must always be set to \code{TRUE}; an error
+#'   will be thrown if set to \code{FALSE}. So this argument
+#'   effectively does nothing, but it is included to distinguish
+#'   from other multiple regression interfaces such as
+#'   \code{\link[glmnet]{glmnet}} that treat the intercept as
+#'   optional.
+#'
 #' @return \code{prepare_mlm_full_data} returns an
 #'     \sQuote{mlm_full_data} object, inheriting from the
 #'     \sQuote{mlm_data} class.
@@ -88,7 +95,8 @@
 #' 
 #' @export
 #'
-prepare_mlm_full_data <- function (X, y, standardize = FALSE) {
+prepare_mlm_full_data <- function (X, y, standardize = FALSE, 
+                                   intercept = TRUE) {
   # 
   # TO DO:  
   # - Implement intercept = TRUE.
@@ -111,6 +119,8 @@ prepare_mlm_full_data <- function (X, y, standardize = FALSE) {
   if (storage.mode(X) != "double")
     storage.mode(X) <- "double"
   storage.mode(y) <- "double"
+  if (!intercept)
+    stop("intercept = FALSE is not allowed")
 
   # Check the variable and sample names.
   if (is.null(names(y)) | 

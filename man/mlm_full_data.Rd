@@ -11,7 +11,7 @@
 \alias{print.summary_mlm_full_data}
 \title{Sample-Level Data for Multiple Linear Regression Models}
 \usage{
-prepare_mlm_full_data(X, y, standardize = FALSE)
+prepare_mlm_full_data(X, y, standardize = FALSE, intercept = TRUE)
 
 \method{sample.names}{mlm_full_data}(dat, ...)
 
@@ -33,6 +33,13 @@ explanatory variables.}
 standardized. If variables are in the same units already, you
 might not wish to standardize. Coefficients are always returned
 on the original scale.}
+
+\item{intercept}{This must always be set to \code{TRUE}; an error
+will be thrown if set to \code{FALSE}. So this argument
+effectively does nothing, but it is included to distinguish
+from other multiple regression interfaces such as
+\code{\link[glmnet]{glmnet}} that treat the intercept as
+optional.}
 
 \item{dat}{An object of class \sQuote{mlm_full_data}.}
 
