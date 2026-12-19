@@ -1,10 +1,10 @@
-# Solve Ax = b using the conjugate gradient algorithm. Here's a
-# small example to illustrate usage:
+# Solve n x n linear system of equations Ax = b using the conjugate
+# gradient algorithm. Here's a small example to illustrate usage:
 # 
 #   set.seed(1)
-#   n <- 100
-#   J <- 8
-#   X <- matrix(rnorm(n*J),n,J)
+#   m <- 100
+#   n <- 8
+#   X <- matrix(rnorm(m*n),m,n)
 #   A <- crossprod(X)
 #   b <- rnorm(J)
 #   f <- function (x) 
@@ -13,15 +13,21 @@
 #   print(range(A %*% x - b))
 #   print(range(x - solve(A,b)))
 # 
-cg <- function (compute_Ax, b, x = rep(0,ncol(A)), 
-                maxiter = 100, tol = 1e-8, verbose = TRUE) {
+cg <- function (compute_Ax, b, x = rep(0,length(b)), maxiter = 100, 
+                tol = 1e-8, verbose = TRUE) {
   #
   # TO DO:
-  # - Add progress data frame output.
+  # - Remove progress data frame output.
+  # - Add "converged" output instead.
   # - Add messages about meeting tolerance or reaching
-  #   upper limit on iterations.
+  #   upper limit on iterations (when verbose = TRUE).
+  # - Carefully document the inputs and outputs, 
+  #   including "control".
+  # - Also document the console output when verbose = TRUE.
+  # 
   r <- b
   p <- b
+  converged <- FALSE
   if (verbose)
     cat("iter max(res)\n")
   for (iter in 1:maxiter) {
@@ -32,10 +38,12 @@ cg <- function (compute_Ax, b, x = rep(0,ncol(A)),
     maxr <- max(abs(r))
     if (verbose)
       cat(sprintf("%4d %8.3g\n",iter,maxr))
-    if (maxr < tol)
+    if (maxr < tol) {
+      converged <- TRUE
       break
+    }
     b <- sum(r^2)/sum(r0^2)
     p <- r + b*p
   }
-  return(x)
+  return(list(x = x,converged = converged))
 }
