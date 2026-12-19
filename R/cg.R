@@ -15,6 +15,11 @@
 # 
 cg <- function (compute_Ax, b, x = rep(0,ncol(A)), 
                 maxiter = 100, tol = 1e-8, verbose = TRUE) {
+  #
+  # TO DO:
+  # - Add progress data frame output.
+  # - Add messages about meeting tolerance or reaching
+  #   upper limit on iterations.
   r <- b
   p <- b
   if (verbose)

@@ -21,6 +21,8 @@
 #' @return \code{init_ridge_model} and \code{fit_ridge_model} return
 #'     objects of class \sQuote{ridge} storing the state of the ridge
 #'     regression model fit. It is a list with the following elements:
+#'
+#'   \item{TO DO}{TO DO}
 #' 
 #'   \item{control}{A list containing the settings that affect how the
 #'     model fitting is performed. See \sQuote{Details} for more
