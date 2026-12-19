@@ -5,9 +5,9 @@
 #' @title Ridge Regression
 #'
 #' @description Add brief description here. Explain that this is
-#'   intentionally simple ("bare bones" even) because this is used
-#'   more to illustrate key ideas of the ebverse interface rather
-#'   than a fully implemented ridge regression method.
+#'   intentionally simple because this is used more to illustrate
+#'   key ideas of the ebverse interface rather than a fully
+#'   implemented ridge regression method.
 #' 
 #' @param variable.names The names of the variables in the
 #'   ridge regression model.
@@ -22,12 +22,9 @@
 #'     objects of class \sQuote{ridge} storing the state of the ridge
 #'     regression model fit. It is a list with the following elements:
 #' 
-#'   \item{progress}{When \code{control$trace = TRUE}, this is a data
-#'     frame containing detailed information about progress on the
-#'     model fitting.}
-#'
 #'   \item{control}{A list containing the settings that affect how the
-#'     model fitting is performed.}
+#'     model fitting is performed. See \sQuote{Details} for more
+#'     information.}
 #' 
 #' @details Here we define ridge regression as a multiple linear
 #'   regression model of an outcome y, \eqn{y = Xb + e}, \eqn{e \sim
@@ -75,9 +72,7 @@ init_ridge_model <- function (variable.names,
 #' @export
 #' 
 ridge_control_default <- function()
-  list(maxiter  = 10,
-       trace    = TRUE,
-       verbose  = "detailed")
+  list(maxiter = 10,verbose = "detailed")
 
 #' @rdname ridge_regression
 #'
@@ -124,18 +119,6 @@ fit_ridge_model <- function (fit, dat, return_data = missing(dat)) {
 # TO DO: Explain here what this function does, and how to use it.
 fit_ridge_model_core <- function (dat, b, control) {
 
-  # Solve Ax = z using the conjugate gradient algorithm.
-  # cg <- function (A, z, x = rep(0,ncol(A)), maxiter = 1000, tol = 1e-8) {
-  r <- z
-  p <- z
-  for (iter in 1:control$maxiter) {
-    r0 <- r
-    a <- sum(r^2)/sum((r %*% A)*r)
-    x <- x + a*p
-    r <- r0 - a*drop(A %*% p)
-    z <- sum(r^2)/sum(r0^2)
-    p <- r + z*p
- }
 
   return(b)
 }
