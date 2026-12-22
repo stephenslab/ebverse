@@ -4,10 +4,13 @@
 #' 
 #' @title Ridge Regression
 #'
-#' @description Add brief description here. Explain that this is
-#'   intentionally simple because this is used more to illustrate
-#'   key ideas of the ebverse interface rather than a fully
-#'   implemented ridge regression method.
+#' @description Compute the \emph{maximum a posteriori} (MAP) estimate
+#'   of the regression coefficients in a ridge regression model. The
+#'   MAP is estimated using the conjugate gradients (CG)
+#'   algorithm. This modeling interface is intentionally simple
+#'   because this is used mainly to illustrate some key principles
+#'   of the ebverse rather than to implement a detailed ridge
+#'   regression analysis.
 #' 
 #' @param variable.names The names of the variables in the
 #'   ridge regression model.
@@ -19,14 +22,15 @@
 #'   shrinkage.
 #'
 #' @return \code{init_ridge_model} and \code{fit_ridge_model} return
-#'     objects of class \sQuote{ridge} storing the state of the ridge
-#'     regression model fit. It is a list with the following elements:
+#'   objects of class \sQuote{ridge} storing the state of the ridge
+#'   regression model fit. It is a list with the following elements:
 #'
-#'   \item{shrinkage_level}{Describe the "shrinkage_level" output here.}
+#'   \item{shrinkage_level}{The chosen shrinkage level.}
 #'
-#'   \item{b}{Describe the "b" output here.}
+#'   \item{b}{The current coefficients estimate.}
 #'
-#'   \item{converged}{Describe the "converged" output here.}
+#'   \item{converged}{If \code{converged = TRUE}, the tolerance
+#'     setting was satified when the model fitting was performed.}
 #' 
 #'   \item{control}{A list containing the settings that affect how the
 #'     model fitting is performed. See \sQuote{Details} for more
@@ -35,11 +39,42 @@
 #' @details Here we define ridge regression as a multiple linear
 #'   regression model of an outcome y, \eqn{y = Xb + e}, \eqn{e \sim
 #'   N(0, \sigma^2 I)}, in which the estimate of b is obtained by
-#'   solving for \code{b} in the following J x J system linear of
+#'   solving for \code{b} in the following J x J system of linear 
 #'   equations:
 #'   \deqn{(X^TX + a I) b = X^Ty,}
 #'   where I denotes the J x J identity matrix, and
-#'   \eqn{a \ge 0} is the shrinkage level.
+#'   \eqn{a \ge 0} is the shrinkage level. This system of linear
+#'   equations is solved numerically using conjugate gradients.
+#'
+#'   The \code{control} argument is a list in which the named
+#'   components override the default model-fitting settings. The
+#'   default settings defined in a separate function,
+#'   \code{susie_ridge_default}. The model-fitting options
+#'   are as follows:
+#'   \describe{
+#'
+#'   \item{\code{verbose}}{When \code{verbose != "none"}, progress on
+#'     the model fitting is outputted to the console.}
+#'
+#'   \item{\code{tol}}{Setting used to assess convergence of the
+#'     iterative solver for obtaining the MAP estimate of the
+#'     coefficients; the convergence criterion is satisfied when the
+#'     largest (absolute) residual is less than \sQuote{tol}.}
+#' 
+#'   \item{\code{maxiter}}{Terminate the model fitting after reaching
+#'     this many iterations.}
+#' 
+#'   }
+#' 
+#' The following information about the model fitting progress is
+#' printed to the console when \code{control$verbose = "detailed"}:
+#'   \enumerate{
+#' 
+#'     \item \sQuote{iter}, iteration number.
+#'
+#'     \item \sQuote{max(res)}, the largest absolute residual.
+#'
+#' }
 #' 
 #' @seealso \link{mlm_data}
 #' 
@@ -102,8 +137,6 @@ ridge_control_default <- function()
 fit_ridge_model <- function (fit, dat, return_data = missing(dat)) {
   #
   # TO DO:
-  # - Carefully document the inputs and outputs, including "control".
-  # - Also document the console output when verbose = TRUE.
   # - Create ridge_demo.Rmd.
   # - Implement a summary method.
   # - Implement a coef method.

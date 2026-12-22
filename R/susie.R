@@ -246,7 +246,7 @@
 #'
 #'   }
 #'   This information is also printed to the console when
-#'   \code{control$verbose = TRUE}.
+#'   \code{control$verbose = "detailed"}.
 #' 
 #' @section Design of the SuSiE interface:
 #'

@@ -341,7 +341,7 @@ A \dQuote{Sum of Single Effects} (SuSiE) model is a
 
   }
   This information is also printed to the console when
-  \code{control$verbose = TRUE}.
+  \code{control$verbose = "detailed"}.
 }
 \section{Design of the SuSiE interface}{
 
