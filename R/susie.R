@@ -359,6 +359,8 @@ init_susie_model <-
 fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #
   # TO DO:
+  # - (Re)derive the "centering" results, as well as the "plug-in"
+  #   intercept estimates.
   # - Write down what the target prepare_mlm_full_data() and 
   #   prepare_mlm_summary_data() interfaces should look like.
   #   mlm_data objects should always include an intercept (but maybe

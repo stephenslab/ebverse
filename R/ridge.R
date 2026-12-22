@@ -105,7 +105,8 @@ fit_ridge_model <- function (fit, dat, return_data = missing(dat)) {
   # - Make sure that inputs and outputs are named.   
   # - Carefully document the inputs and outputs, including "control".
   # - Also document the console output when verbose = TRUE.
-  # - Implement a simple summary method.
+  # - Implement a summary method.
+  # - Implement a coef method.
   # - Implement a predict.ridge method.
   #
   # Basic checks and processing of the inputs.
