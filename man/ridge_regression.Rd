@@ -47,7 +47,11 @@ included in the output.}
     objects of class \sQuote{ridge} storing the state of the ridge
     regression model fit. It is a list with the following elements:
 
-  \item{TO DO}{TO DO}
+  \item{shrinkage_level}{Describe the "shrinkage_level" output here.}
+
+  \item{b}{Describe the "b" output here.}
+
+  \item{converged}{Describe the "converged" output here.}
 
   \item{control}{A list containing the settings that affect how the
     model fitting is performed. See \sQuote{Details} for more

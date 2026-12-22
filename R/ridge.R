@@ -22,7 +22,11 @@
 #'     objects of class \sQuote{ridge} storing the state of the ridge
 #'     regression model fit. It is a list with the following elements:
 #'
-#'   \item{TO DO}{TO DO}
+#'   \item{shrinkage_level}{Describe the "shrinkage_level" output here.}
+#'
+#'   \item{b}{Describe the "b" output here.}
+#'
+#'   \item{converged}{Describe the "converged" output here.}
 #' 
 #'   \item{control}{A list containing the settings that affect how the
 #'     model fitting is performed. See \sQuote{Details} for more
@@ -74,7 +78,9 @@ init_ridge_model <- function (variable.names,
 #' @export
 #' 
 ridge_control_default <- function()
-  list(maxiter = 10,verbose = "detailed")
+    list(maxiter = 10,
+         tol     = 1e-6,
+         verbose = "detailed")
 
 #' @rdname ridge_regression
 #'
@@ -94,14 +100,14 @@ ridge_control_default <- function()
 #' @export
 #' 
 fit_ridge_model <- function (fit, dat, return_data = missing(dat)) {
-
   #
   # TO DO:
-  # - Carefully document the inputs and outputs, 
-  #   including "control".
+  # - Make sure that inputs and outputs are named.   
+  # - Carefully document the inputs and outputs, including "control".
   # - Also document the console output when verbose = TRUE.
+  # - Implement a simple summary method.
+  # - Implement a predict.ridge method.
   #
-    
   # Basic checks and processing of the inputs.
   if (!inherits(fit,"ridge"))
     stop("'fit' should be an object of class 'ridge'",domain = NA)
@@ -115,23 +121,18 @@ fit_ridge_model <- function (fit, dat, return_data = missing(dat)) {
   }  
 
   # Solve for b using conjugate gradients.
-  # TO DO.
+  compute_Ax_ridge <- function (b)
+    drop(compute_XtXb(dat,b) + fit_eb$shrinkage_level * b)
+  z <- dat$ss$bhat / dat$ss$shat
+  res <- cg(compute_Ax_ridge,z,fit$b,maxiter = fit$control$maxiter,
+            tol = fit$control$tol,verbose = fit$control$verbose)
+  fit$b <- res$x
+  fit$converged <- res$converged
 
-  # Prepare the output.
+  # Prepare the final output.
   if (return_data)
     fit$dat <- dat
   else
     fit["dat"] <- NULL
   return(fit)
 }
-
-# TO DO: Explain here what this function does, and how to use it.
-fit_ridge_model_core <- function (dat, b, control) {
-
-
-  return(b)
-}
-
-# TO DO: 
-# - Add intercept estimate to mlm_data.
-# - Implement a predict.ridge method.

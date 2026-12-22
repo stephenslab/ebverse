@@ -359,8 +359,10 @@ init_susie_model <-
 fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #
   # TO DO:
-  # - Write down what the target prepare_mlm_full_data() interface
-  #   should look like.
+  # - Write down what the target prepare_mlm_full_data() and 
+  #   prepare_mlm_summary_data() interfaces should look like.
+  #   mlm_data objects should always include an intercept (but maybe
+  #   set to "NA").  
   # - Develop a very simple ridge regression modeling interface that 
   #   works with mlm_data objects. (Could be thought of as a precursor
   #   to susie and mr.ash.)
