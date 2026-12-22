@@ -47,18 +47,17 @@ included in the output.}
     objects of class \sQuote{ridge} storing the state of the ridge
     regression model fit. It is a list with the following elements:
 
-  \item{progress}{When \code{control$trace = TRUE}, this is a data
-    frame containing detailed information about progress on the
-    model fitting.}
+  \item{TO DO}{TO DO}
 
   \item{control}{A list containing the settings that affect how the
-    model fitting is performed.}
+    model fitting is performed. See \sQuote{Details} for more
+    information.}
 }
 \description{
 Add brief description here. Explain that this is
-  intentionally simple ("bare bones" even) because this is used
-  more to illustrate key ideas of the ebverse interface rather
-  than a fully implemented ridge regression method.
+  intentionally simple because this is used more to illustrate
+  key ideas of the ebverse interface rather than a fully
+  implemented ridge regression method.
 }
 \details{
 Here we define ridge regression as a multiple linear

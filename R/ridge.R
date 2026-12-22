@@ -63,7 +63,7 @@ init_ridge_model <- function (variable.names,
   # Initialize the ridge regression model.
   fit <- list(shrinkage_level = shrinkage_level,
               b               = b,
-              progress        = as.numeric(NA),
+              converged       = as.logical(NA),
               control         = control)
   class(fit) <- c("ridge","list")
   return(fit)
@@ -95,6 +95,13 @@ ridge_control_default <- function()
 #' 
 fit_ridge_model <- function (fit, dat, return_data = missing(dat)) {
 
+  #
+  # TO DO:
+  # - Carefully document the inputs and outputs, 
+  #   including "control".
+  # - Also document the console output when verbose = TRUE.
+  #
+    
   # Basic checks and processing of the inputs.
   if (!inherits(fit,"ridge"))
     stop("'fit' should be an object of class 'ridge'",domain = NA)
