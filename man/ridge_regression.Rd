@@ -71,7 +71,7 @@ Here we define ridge regression as a multiple linear
   equations:
   \deqn{(X^TX + a I) b = X^Ty,}
   where I denotes the J x J identity matrix, and
-  \eqn{a \ge 0} is the shrinkage level (\code{shrinkage_level}).
+  \eqn{a \ge 0} is the shrinkage level.
 }
 \examples{
 # TO DO: Add one or several examples.

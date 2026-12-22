@@ -39,7 +39,7 @@
 #'   equations:
 #'   \deqn{(X^TX + a I) b = X^Ty,}
 #'   where I denotes the J x J identity matrix, and
-#'   \eqn{a \ge 0} is the shrinkage level (\code{shrinkage_level}).
+#'   \eqn{a \ge 0} is the shrinkage level.
 #' 
 #' @seealso \link{mlm_data}
 #' 
@@ -54,7 +54,7 @@ init_ridge_model <- function (variable.names,
                               b = rep(0,length(variable.names)),
                               shrinkage_level = 0.01,
                               control = list()) {
-
+   
   # Basic checks and processing of the inputs.
   nvar <- length(variable.names)
   if (length(b) != nvar)
@@ -102,9 +102,9 @@ ridge_control_default <- function()
 fit_ridge_model <- function (fit, dat, return_data = missing(dat)) {
   #
   # TO DO:
-  # - Make sure that inputs and outputs are named.   
   # - Carefully document the inputs and outputs, including "control".
   # - Also document the console output when verbose = TRUE.
+  # - Create ridge_demo.Rmd.
   # - Implement a summary method.
   # - Implement a coef method.
   # - Implement a predict.ridge method.
@@ -122,12 +122,14 @@ fit_ridge_model <- function (fit, dat, return_data = missing(dat)) {
   }  
 
   # Solve for b using conjugate gradients.
+  varnames <- names(fit$b)
   compute_Ax_ridge <- function (b)
     drop(compute_XtXb(dat,b) + fit_eb$shrinkage_level * b)
   z <- dat$ss$bhat / dat$ss$shat
   res <- cg(compute_Ax_ridge,z,fit$b,maxiter = fit$control$maxiter,
             tol = fit$control$tol,verbose = fit$control$verbose)
   fit$b <- res$x
+  names(fit$b) <- varnames
   fit$converged <- res$converged
 
   # Prepare the final output.
