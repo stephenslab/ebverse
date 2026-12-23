@@ -104,10 +104,10 @@ prepare_mlm_full_data <- function (X, y, standardize = FALSE,
   #   Do something similar to "na.omit" in lm(), but post message,
   #   e.g., "1 observation deleted due to missingness"
   # - For non-finite values: error, "NA/NaN/Inf in ..."
-  # - How to deal with columns with a variance of zero? One option:
-  #   Set to zero, and set dat$shat to some "small" positive value,
-  #   and give warning. TO DO: Create a new control setting for this,
-  #   e.g., min_shat = 1e-8.
+  # - How to deal with columns with a variance of zero? 
+  #   Add an "exclude" output that is TRUE/FALSE for each 
+  #   variable, and give warning if one or more variables
+  #   are excluded.
   # - Add intercept estimate to data object.
   # - Implement a faster alternative to scale().
   #
