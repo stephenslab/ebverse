@@ -359,19 +359,18 @@ init_susie_model <-
 fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #
   # TO DO:
+  # * Develop a suite of functions for conveniently simulating
+  #   MLM data sets, both individual-level and summary.
+  #   Implement "complications", such as: missing values,
+  #   perfectly correlated variables, variables with no variance.  
   # - (Re)derive the "centering" results, as well as the "plug-in"
   #   intercept estimates.
   # - Write down what the target prepare_mlm_full_data() and 
   #   prepare_mlm_summary_data() interfaces should look like.
   #   mlm_data objects should always include an intercept (but maybe
   #   set to "NA").  
-  # - Develop a very simple ridge regression modeling interface that 
-  #   works with mlm_data objects. (Could be thought of as a precursor
-  #   to susie and mr.ash.)
   # - Start to develop a mr.ash implementation (start with writing up 
   #   the model and posterior computations in the Overleaf).
-  # * Develop a suite of functions for conveniently simulating
-  #   MLM data sets, both individual-level and summary.
   # * Focus on completing the basic mlm_data interface.
   # * Focus on completing the basic susie and mr.ash interface
   #   to enable comparisons with methods such as glmnet.
