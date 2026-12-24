@@ -112,6 +112,11 @@ prepare_mlm_full_data <- function (X, y, standardize = FALSE,
   # - Add a "data transformation" function that determines 
   #   how to modify predictions X*b. This can actually be 
   #   implemented as an internal method, like compute_XtXb.
+  # - For this, think more carefully about what a generic
+  #   transformation method would look like: derive results
+  #   for situation in which we have, say, m covariates Z,
+  #   and we "remove" the effects of Z on X, y.
+  #   Idea: verify results using glmnet.
   # - Implement a faster alternative to scale().
   #
 

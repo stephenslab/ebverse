@@ -431,11 +431,10 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   L <- length(fit$ser)
   if (L == 1)
     message("Note: when L = 1, SuSiE is essentially just a single effect ",
-            "regression (SER), and the SuSiE posterior does not depend on ",
-            "the sample correlations between variables, that is, the SuSiE ",
-            "posterior does not depend on off-diagonal elements of cor(X). ",
-            "These correlations will therefore have no impact on the ",
-            "results.")
+            "regression (SER), and the compute_XtXb method is not used. ",
+            "In practice, this usually means that the off-diagonal ",
+            "elements of cor(X) have no impact on the results.",
+            domain = NA)
     
   # Fit the SuSiE model and compute the posterior statistics.
   fit <- fit_susie_model_core(dat,fit,fit$control)
