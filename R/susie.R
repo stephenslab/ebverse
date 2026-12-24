@@ -363,7 +363,8 @@ fit_susie_model <- function (fit, dat, return_data = missing(dat)) {
   #   MLM data sets, both individual-level and summary.
   #   Implement "complications", such as: missing values,
   #   perfectly correlated variables, variables with no variance 
-  #   (which will be "excluded").
+  #   (which will be "excluded"). 
+  # - Don't attempt to provide estimates of intercept, etc.
   # - (Re)derive the "centering" results, as well as the "plug-in"
   #   intercept estimates.
   # - Write down what the target prepare_mlm_full_data() and 

@@ -109,6 +109,9 @@ prepare_mlm_full_data <- function (X, y, standardize = FALSE,
   #   variable, and give warning if one or more variables
   #   are excluded.
   # - Add intercept estimate to data object.
+  # - Add a "data transformation" function that determines 
+  #   how to modify predictions X*b. This can actually be 
+  #   implemented as an internal method, like compute_XtXb.
   # - Implement a faster alternative to scale().
   #
 
