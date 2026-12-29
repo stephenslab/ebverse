@@ -84,5 +84,5 @@ TO DO: Add description here. (Wait until the
 
 }
 \seealso{
-\link{mlm_data}
+\link{mlm_data}, \link{generate_mlm_data}
 }

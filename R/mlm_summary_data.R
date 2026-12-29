@@ -38,7 +38,7 @@
 #'   \sQuote{mlm_summary_data} object, inheriting from the
 #'   \sQuote{mlm_data} class. See \link{mlm_data} for details.
 #' 
-#' @seealso \link{mlm_data}
+#' @seealso \link{mlm_data}, \link{generate_mlm_data}
 #'
 #' @examples
 #' # TO DO: Add one or several examples.

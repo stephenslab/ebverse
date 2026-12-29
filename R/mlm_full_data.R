@@ -66,7 +66,8 @@
 #'   Other representations of MLM data are defined as MLM data
 #'   classes.
 #' 
-#'   An \dQuote{MLM data} class has at a minimum the following elements:
+#'   An \dQuote{MLM data} class has at a minimum the following
+#'   elements:
 #'   \enumerate{
 #'
 #'   \item A function that creates the MLM data object (e.g.,
@@ -88,7 +89,7 @@
 #' 
 #'   }
 #'
-#' @seealso \link{mlm_summary_data}
+#' @seealso \link{mlm_summary_data}, \link{generate_mlm_data}
 #'
 #' @examples
 #' # TO DO: Add one or several examples.
@@ -99,6 +100,7 @@ prepare_mlm_full_data <- function (X, y, standardize = FALSE,
                                    intercept = TRUE) {
   #
   # NOTES ON NEW INTERFACE:
+  # 
   # - Add "intercept" output.    
   # - How to deal with missing values?
   #   Do something similar to "na.omit" in lm(), but post message,

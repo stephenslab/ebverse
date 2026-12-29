@@ -97,7 +97,8 @@ Methods for preparing and working with data sets for
   Other representations of MLM data are defined as MLM data
   classes.
 
-  An \dQuote{MLM data} class has at a minimum the following elements:
+  An \dQuote{MLM data} class has at a minimum the following
+  elements:
   \enumerate{
 
   \item A function that creates the MLM data object (e.g.,
@@ -125,5 +126,5 @@ Methods for preparing and working with data sets for
 
 }
 \seealso{
-\link{mlm_summary_data}
+\link{mlm_summary_data}, \link{generate_mlm_data}
 }
