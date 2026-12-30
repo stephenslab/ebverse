@@ -69,6 +69,13 @@ generate_mlm_full_data <-
             num_useless = 0,
             num_missing = 0,
             n_test = 0) {
+  #
+  # TO DO:
+  # 
+  # - Add option to specify an existing X matrix.
+  #   (In this case the matrix has to have named rows and 
+  #   columns.)
+  #
 
   # Check and process the inputs.
   if (n < 2)
@@ -97,7 +104,11 @@ generate_mlm_full_data <-
     X <- simulate_variables_grouped(n_total,nvar)
   else 
     stop("Invalid choice for variables_simulator",domain = NA)
-  
+  #
+  # TO DO: Check that X is a matrix and that the rows and columns 
+  # are named.
+  #
+
   #  
   # TO DO: Add names to outputs.
   #
