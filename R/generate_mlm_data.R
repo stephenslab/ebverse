@@ -76,6 +76,9 @@ generate_mlm_full_data <-
   #   (In this case the matrix has to have named rows and 
   #   columns.)
   #
+  # - Create a couple of genotype matrices from 1kg data in
+  #   ebverse-workflowr; see the SuSiEx paper for guidance.
+  # 
 
   # Check and process the inputs.
   if (n < 2)
