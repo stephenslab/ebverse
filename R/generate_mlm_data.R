@@ -16,7 +16,12 @@
 #'   name or by function. If it is a function, the function must
 #'   take two input arguments, the number of samples (n) and the
 #'   number of variables (nvar), and return an n x nvar matrix
-#'   containing the simulated variables.
+#'   containing the simulated variables. \code{variables_simulator =
+#'   "correlated"} calls \code{simulate_correlated_variables} with
+#'   default settings; \code{variables_simulator = "decaying_cor"}
+#'   calls \code{simulate_variables_decaying_cor} with default
+#'   settings; and \code{variables_simulator = "grouped"} calls
+#'   \code{simulate_correlated_variables} with default settings.
 #' 
 #' @return TO DO: Describe the return value here.
 #'
@@ -163,7 +168,8 @@ simulate_variables_decaying_cor <- function (n, nvar, s = 0.5) {
 #' 
 #' @export
 #' 
-simulate_variables_grouped <- function (n, nvar, num_groups = 4, sx = 0.1) {
+simulate_variables_grouped <- function (n, nvar, num_groups = 4, 
+                                        sx = 0.1) {
   if (nvar < 2)
     stop("nvar should be 2 or greater",domain = NA)
   if (num_groups < 2 | num_groups > nvar)
