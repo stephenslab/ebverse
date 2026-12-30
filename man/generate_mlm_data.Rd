@@ -4,13 +4,16 @@
 \alias{generate_mlm_data}
 \alias{generate_mlm_full_data}
 \alias{generate_mlm_summary_data}
+\alias{simulate_correlated_variables}
+\alias{simulate_variables_decaying_cor}
+\alias{simulate_variables_grouped}
 \title{Simulate Data for Multivariate Linear Regression Models}
 \usage{
 generate_mlm_full_data(
   n,
   nvar,
   num_nonzero,
-  variables_simulator = "decaying",
+  variables_simulator = c("correlated", "decaying_cor", "grouped"),
   coef_simulator = "+/-1",
   noise_simulator = "normal",
   intercept = 0,
@@ -22,9 +25,68 @@ generate_mlm_full_data(
 )
 
 generate_mlm_summary_data(X, y)
+
+simulate_correlated_variables(n, nvar, s = 0.5)
+
+simulate_variables_decaying_cor(n, nvar, s = 0.5)
+
+simulate_variables_grouped(n, nvar, num_groups = 4, sx = 0.1)
+}
+\arguments{
+\item{n}{The number of data points to simulate.}
+
+\item{nvar}{The number of variables to simulate.}
+
+\item{variables_simulator}{Specifies the variables simulator by
+name or by function. If it is a function, the function must
+take two input arguments, the number of samples (n) and the
+number of variables (nvar), and return an n x nvar matrix
+containing the simulated variables.}
+
+\item{s}{A number between 0 and 1 specifying the correlation
+structure of the variables. See \sQuote{Value} for details.}
+
+\item{sx}{The standard deviation of the Gaussian \dQuote{noise}
+added to the grouped variables. See \sQuote{Value} for details.}
+
+\item{num_numzero}{The number of variables that have nonzero
+coefficients. Setting this to zero will generate a data set
+in which none of the variables affect the regression outcome.}
+}
+\value{
+TO DO: Describe the return value here.
+
+  \code{simulate_correlated_variables} returns a matrix of samples
+  drawn from the multivariate normal distribution with zero mean
+  and covariance matrix S. S is a matrix with 1 along the diagonal,
+  and the off-diagonal entries are s, where s is a number between 0
+  and 1. Setting \code{s = 0.5} reproduces the simulation of the
+  predictors in Example 3 of Zou & Hastie (2005).
+
+  \code{simulate_variables_decaying_cor} returns a matrix of
+  samples drawn from the multivariate normal distribution with zero
+  mean and covariance S. S is a matrix with entries \code{S[i,j] =
+  s^abs(i - j)} for all \code{i, j}, where s is a number between 0
+  and 1. Setting \code{s = 0.5} reproduces the simulation of the
+  predictors in Examples 1 and 2 of Zou & Hastie (2005).
+
+  \code{simulate_variables_grouped} returns a matrix of samples
+  drawn following a procedure similar to Example 4 of Zou & Hastie
+  (2005): each variable \code{X[,j]} is simulated as \code{X[,j] =
+  Z[,k] + e}, where k is the group for variable j, and
+  e is zero-mean Gaussian noise, \code{e = rnorm(n,sd = sx)}.
 }
 \description{
 Add description here.
+}
+\examples{
+TO DO: Add examples here.
+
+}
+\references{
+Zou H, Hastie T (2005). \dQuote{Regularization and variable
+selection via the Elastic Net.} \emph{Journal of the Royal
+Statistical Society, Series B}, \bold{67}(2), 301-320.
 }
 \seealso{
 \link{mlm_full_data}, \link{mlm_summary_data}
