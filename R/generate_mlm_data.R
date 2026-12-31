@@ -18,10 +18,12 @@
 #'   number of variables (nvar), and return an n x nvar matrix
 #'   containing the simulated variables. \code{variables_simulator =
 #'   "correlated"} calls \code{simulate_correlated_variables} with
-#'   default settings; \code{variables_simulator = "decaying_cor"}
+#'   default settings; \code{variables_simulator = "decaying"}
 #'   calls \code{simulate_variables_decaying_cor} with default
 #'   settings; and \code{variables_simulator = "grouped"} calls
 #'   \code{simulate_correlated_variables} with default settings.
+#'
+#' @param coef_simulator TO DO.
 #' 
 #' @return TO DO: Describe the return value here.
 #'
@@ -60,22 +62,12 @@
 #' 
 generate_mlm_full_data <- 
   function (n, nvar, num_nonzero,
-            variables_simulator = c("correlated","decaying_cor","grouped"),
-            coef_simulator = "+/-1",
-            noise_simulator = "normal",
-            intercept = 0, 
-            Z = NULL,
-            num_duplicated = 0,
-            num_useless = 0,
-            num_missing = 0,
-            n_test = 0) {
+            variables_simulator = c("correlated","decaying","grouped"),
+            coef_simulator = "+/-1", noise_simulator = "normal",
+            intercept = 0, Z = NULL, num_duplicated = 0,
+            num_useless = 0, num_missing = 0, n_test = 0) {
   #
   # TO DO:
-  # 
-  # - Add option to specify an existing X matrix.
-  #   (In this case the matrix has to have named rows and 
-  #   columns.)
-  #
   # - Create a couple of genotype matrices from 1kg data in
   #   ebverse-workflowr; see the SuSiEx paper for guidance.
   # 
@@ -101,16 +93,16 @@ generate_mlm_full_data <-
     X <- variables_simulator(n_total,nvar)
   else if (variables_simulator == "correlated")
     X <- simulate_correlated_variables(n_total,nvar)
-  else if (variables_simulator == "decaying_cor")
+  else if (variables_simulator == "decaying")
     X <- simulate_variables_decaying_cor(n_total,nvar)
   else if (variables_simulator == "grouped")
     X <- simulate_variables_grouped(n_total,nvar)
   else 
     stop("Invalid choice for variables_simulator",domain = NA)
-  #
-  # TO DO: Check that X is a matrix and that the rows and columns 
-  # are named.
-  #
+  if (is.null(rownames(X)) | 
+      is.null(colnames(X)))
+    stop("variables_simulator should supply both row and column names ",
+         "to the output",domain = NA)
 
   #  
   # TO DO: Add names to outputs.
@@ -121,7 +113,7 @@ generate_mlm_full_data <-
 
   # Outputs:
   # train, test.
-  # X, y, b, e, pve
+  # X, y, b, pve
   return(list(X = X))
 }
 
@@ -149,10 +141,10 @@ simulate_correlated_variables <- function (n, nvar, s = 0.5) {
     stop("s should be a number between 0 and 1",domain = NA)
   S <- matrix(s,nvar,nvar)
   diag(S) <- 1
-  #
-  # TO DO: Add row and column names to X.
-  # 
-  return(mvrnorm(n,rep(0,nvar),S))
+  X <- mvrnorm(n,rep(0,nvar),S)
+  rownames(X) <- paste0("s",1:n)
+  colnames(X) <- paste0("v",1:nvar)
+  return(X)
 }
 
 #' @rdname generate_mlm_data
@@ -167,10 +159,10 @@ simulate_variables_decaying_cor <- function (n, nvar, s = 0.5) {
   if (s < 0 | s > 1)
     stop("s should be a number between 0 and 1",domain = NA)
   S <- s^abs(outer(1:nvar,1:nvar,"-"))
-  #
-  # TO DO: Add row and column names to X.
-  # 
-  return(mvrnorm(n,rep(0,nvar),S))
+  X <- mvrnorm(n,rep(0,nvar),S)
+  rownames(X) <- paste0("s",1:n)
+  colnames(X) <- paste0("v",1:nvar)
+  return(X)
 }
 
 #' @rdname generate_mlm_data
@@ -191,12 +183,11 @@ simulate_variables_grouped <- function (n, nvar, num_groups = 4,
          domain = NA)
   Z <- matrix(rnorm(n*num_groups),n,num_groups)
   X <- matrix(rnorm(n*nvar,sd = sx),n,nvar)
-  i <- rep(1:num_groups,
+  g <- rep(1:num_groups,
            each = ceiling(nvar/num_groups),
            length.out = nvar)
-  X <- X + Z[,i]
-  #
-  # TO DO: Add row and column names to X.
-  # 
+  X <- X + Z[,g]
+  rownames(X) <- paste0("s",1:n)
+  colnames(X) <- paste0("g",g,"_v",1:nvar)
   return(X)
 }

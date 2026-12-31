@@ -13,7 +13,7 @@ generate_mlm_full_data(
   n,
   nvar,
   num_nonzero,
-  variables_simulator = c("correlated", "decaying_cor", "grouped"),
+  variables_simulator = c("correlated", "decaying", "grouped"),
   coef_simulator = "+/-1",
   noise_simulator = "normal",
   intercept = 0,
@@ -43,10 +43,12 @@ take two input arguments, the number of samples (n) and the
 number of variables (nvar), and return an n x nvar matrix
 containing the simulated variables. \code{variables_simulator =
 "correlated"} calls \code{simulate_correlated_variables} with
-default settings; \code{variables_simulator = "decaying_cor"}
+default settings; \code{variables_simulator = "decaying"}
 calls \code{simulate_variables_decaying_cor} with default
 settings; and \code{variables_simulator = "grouped"} calls
 \code{simulate_correlated_variables} with default settings.}
+
+\item{coef_simulator}{TO DO.}
 
 \item{s}{A number between 0 and 1 specifying the correlation
 structure of the variables. See \sQuote{Value} for details.}
