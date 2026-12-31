@@ -103,6 +103,14 @@ generate_mlm_full_data <-
       is.null(colnames(X)))
     stop("variables_simulator should supply both row and column names ",
          "to the output",domain = NA)
+  varnames <- colnames(X)
+      
+  # Simulate the coefficients.
+  b <- rep(0,nvar)
+  if (num_nonzero > 0) {
+    # TO DO.
+  }
+  names(b) <- varnames
 
   #  
   # TO DO: Add names to outputs.
@@ -114,7 +122,7 @@ generate_mlm_full_data <-
   # Outputs:
   # train, test.
   # X, y, b, pve
-  return(list(X = X))
+  return(list(b = b,X = X))
 }
 
 #' @rdname generate_mlm_data
@@ -174,8 +182,7 @@ simulate_variables_decaying_cor <- function (n, nvar, s = 0.5) {
 #' 
 #' @export
 #' 
-simulate_variables_grouped <- function (n, nvar, num_groups = 4, 
-                                        sx = 0.1) {
+simulate_variables_grouped <- function (n, nvar, num_groups = 4, sx = 0.1) {
   if (nvar < 2)
     stop("nvar should be 2 or greater",domain = NA)
   if (num_groups < 2 | num_groups > nvar)
