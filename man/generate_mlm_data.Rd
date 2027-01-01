@@ -3,34 +3,32 @@
 \name{generate_mlm_data}
 \alias{generate_mlm_data}
 \alias{generate_mlm_full_data}
+\alias{generate_mlm_full_data_extras_default}
 \alias{generate_mlm_summary_data}
-\alias{simulate_correlated_variables}
-\alias{simulate_variables_decaying_cor}
-\alias{simulate_variables_grouped}
+\alias{correlated_variables_simulator}
+\alias{decaying_cor_variables_simulator}
+\alias{grouped_variables_simulator}
 \title{Simulate Data for Multivariate Linear Regression Models}
 \usage{
 generate_mlm_full_data(
   n,
   nvar,
   num_nonzero,
-  variables_simulator = c("correlated", "decaying", "grouped"),
+  variables_simulator = correlated_variables_simulator(),
   coef_simulator = "+/-1",
   noise_simulator = "normal",
-  intercept = 0,
-  Z = NULL,
-  num_duplicated = 0,
-  num_useless = 0,
-  num_missing = 0,
-  n_test = 0
+  extras = generate_mlm_full_data_extras_default()
 )
+
+generate_mlm_full_data_extras_default()
 
 generate_mlm_summary_data(X, y)
 
-simulate_correlated_variables(n, nvar, s = 0.5)
+correlated_variables_simulator(s = 0.5)
 
-simulate_variables_decaying_cor(n, nvar, s = 0.5)
+decaying_cor_variables_simulator(s = 0.5)
 
-simulate_variables_grouped(n, nvar, num_groups = 4, sx = 0.1)
+grouped_variables_simulator(num_groups = 4, sx = 0.1)
 }
 \arguments{
 \item{n}{The number of data points to simulate.}
@@ -52,6 +50,10 @@ settings; and \code{variables_simulator = "grouped"} calls
 
 \item{s}{A number between 0 and 1 specifying the correlation
 structure of the variables. See \sQuote{Value} for details.}
+
+\item{num_groups}{In the \dQuote{grouped variables} simulator, the
+variables are split into this many groups. See \sQuote{Value}
+for details.}
 
 \item{sx}{The standard deviation of the Gaussian \dQuote{noise}
 added to the grouped variables. See \sQuote{Value} for details.}

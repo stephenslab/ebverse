@@ -53,26 +53,33 @@
 #' selection via the Elastic Net.} \emph{Journal of the Royal
 #' Statistical Society, Series B}, \bold{67}(2), 301-320.
 #' 
-#' @export
-#'
 #' @seealso \link{mlm_full_data}, \link{mlm_summary_data}
 #'
 #' @examples
 #' TO DO: Add examples here.
+#'
+#' @importFrom utils modifyList
 #' 
+#' @export
+#'
 generate_mlm_full_data <- 
   function (n, nvar, num_nonzero,
-            variables_simulator = c("correlated","decaying","grouped"),
-            coef_simulator = "+/-1", noise_simulator = "normal",
-            intercept = 0, Z = NULL, num_duplicated = 0,
-            num_useless = 0, num_missing = 0, n_test = 0) {
+            variables_simulator = correlated_variables_simulator(),
+            coef_simulator = "+/-1", 
+            noise_simulator = "normal",
+            extras = generate_mlm_full_data_extras_default()) {
   #
   # TO DO:
   # - Create a couple of genotype matrices from 1kg data in
   #   ebverse-workflowr; see the SuSiEx paper for guidance.
+  # - Turn the "simulate" functions into functions that 
+  #   return functions.
   # 
 
   # Check and process the inputs.
+  extras <- modifyList(generate_mlm_full_data_extras_default(),
+                       extras,keep.null = TRUE)
+  n_test <- extras$n_test
   if (n < 2)
     stop("n should be 2 or greater",domain = NA)
   if (n_test == 1)
@@ -89,16 +96,14 @@ generate_mlm_full_data <-
 
   # Simulate the variables.
   n_total <- n + n_test
-  if (is.function(variables_simulator))
-    X <- variables_simulator(n_total,nvar)
-  else if (variables_simulator == "correlated")
-    X <- simulate_correlated_variables(n_total,nvar)
-  else if (variables_simulator == "decaying")
-    X <- simulate_variables_decaying_cor(n_total,nvar)
-  else if (variables_simulator == "grouped")
-    X <- simulate_variables_grouped(n_total,nvar)
-  else 
-    stop("Invalid choice for variables_simulator",domain = NA)
+  if (!is.function(variables_simulator))
+    stop("variables_simulator should be a function",domain = NA)
+  X <- variables_simulator(n_total,nvar)
+  if (!(is.matrix(X) & 
+    nrow(X) == n & 
+    ncol(X) == nvar))
+     stop("the variables_simulator failed to produce an n x nvar matrix",
+          domain = NA)
   if (is.null(rownames(X)) | 
       is.null(colnames(X)))
     stop("variables_simulator should supply both row and column names ",
@@ -129,6 +134,18 @@ generate_mlm_full_data <-
 #'
 #' @export
 #' 
+generate_mlm_full_data_extras_default <- function()
+  list(intercept      = 0, 
+       covariates     = as.numeric(NA), 
+       num_duplicated = 0,
+       num_useless    = 0, 
+       num_missing    = 0, 
+       n_test         = 0)
+
+#' @rdname generate_mlm_data
+#'
+#' @export
+#' 
 generate_mlm_summary_data <- function (X, y) {
 
 }
@@ -142,17 +159,20 @@ generate_mlm_summary_data <- function (X, y) {
 #' 
 #' @export
 #' 
-simulate_correlated_variables <- function (n, nvar, s = 0.5) {
-  if (nvar < 2)
-    stop("nvar should be 2 or greater",domain = NA)
+correlated_variables_simulator <- function (s = 0.5) {
   if (s < 0 | s > 1)
     stop("s should be a number between 0 and 1",domain = NA)
-  S <- matrix(s,nvar,nvar)
-  diag(S) <- 1
-  X <- mvrnorm(n,rep(0,nvar),S)
-  rownames(X) <- paste0("s",1:n)
-  colnames(X) <- paste0("v",1:nvar)
-  return(X)
+  simulate_correlated_variables <- function (n, nvar) {
+    if (nvar < 2)
+      stop("nvar should be 2 or greater",domain = NA)
+    S <- matrix(s,nvar,nvar)
+    diag(S) <- 1
+    X <- mvrnorm(n,rep(0,nvar),S)
+    rownames(X) <- paste0("s",1:n)
+    colnames(X) <- paste0("v",1:nvar)
+    return(X)
+  }
+  return(simulate_correlated_variables)
 }
 
 #' @rdname generate_mlm_data
@@ -161,20 +181,27 @@ simulate_correlated_variables <- function (n, nvar, s = 0.5) {
 #' 
 #' @export
 #' 
-simulate_variables_decaying_cor <- function (n, nvar, s = 0.5) {
-  if (nvar < 2)
-    stop("nvar should be 2 or greater",domain = NA)
+decaying_cor_variables_simulator <- function (s = 0.5) {
   if (s < 0 | s > 1)
     stop("s should be a number between 0 and 1",domain = NA)
-  S <- s^abs(outer(1:nvar,1:nvar,"-"))
-  X <- mvrnorm(n,rep(0,nvar),S)
-  rownames(X) <- paste0("s",1:n)
-  colnames(X) <- paste0("v",1:nvar)
-  return(X)
+  simulate_decaying_cor_variables <- function (n, nvar) {
+    if (nvar < 2)
+      stop("nvar should be 2 or greater",domain = NA)
+    S <- s^abs(outer(1:nvar,1:nvar,"-"))
+    X <- mvrnorm(n,rep(0,nvar),S)
+    rownames(X) <- paste0("s",1:n)
+    colnames(X) <- paste0("v",1:nvar)
+    return(X)
+  }
+  return(simulate_decaying_cor_variables)
 }
 
 #' @rdname generate_mlm_data
 #'
+#' @param num_groups In the \dQuote{grouped variables} simulator, the
+#'   variables are split into this many groups. See \sQuote{Value}
+#'   for details.
+#' 
 #' @param sx The standard deviation of the Gaussian \dQuote{noise}
 #'   added to the grouped variables. See \sQuote{Value} for details.
 #'
@@ -182,19 +209,22 @@ simulate_variables_decaying_cor <- function (n, nvar, s = 0.5) {
 #' 
 #' @export
 #' 
-simulate_variables_grouped <- function (n, nvar, num_groups = 4, sx = 0.1) {
-  if (nvar < 2)
-    stop("nvar should be 2 or greater",domain = NA)
-  if (num_groups < 2 | num_groups > nvar)
-    stop("num_groups should be greater than 1 and no more than nvar",
-         domain = NA)
-  Z <- matrix(rnorm(n*num_groups),n,num_groups)
-  X <- matrix(rnorm(n*nvar,sd = sx),n,nvar)
-  g <- rep(1:num_groups,
-           each = ceiling(nvar/num_groups),
-           length.out = nvar)
-  X <- X + Z[,g]
-  rownames(X) <- paste0("s",1:n)
-  colnames(X) <- paste0("g",g,"_v",1:nvar)
-  return(X)
+grouped_variables_simulator <- function (num_groups = 4, sx = 0.1) {
+  simulate_grouped_variables <- function (n, nvar) {
+    if (nvar < 2)
+      stop("nvar should be 2 or greater",domain = NA)
+    if (num_groups < 2 | num_groups > nvar)
+      stop("num_groups should be greater than 1 and no more than nvar",
+           domain = NA)
+    Z <- matrix(rnorm(n*num_groups),n,num_groups)
+    X <- matrix(rnorm(n*nvar,sd = sx),n,nvar)
+    g <- rep(1:num_groups,
+             each = ceiling(nvar/num_groups),
+             length.out = nvar)
+    X <- X + Z[,g]
+    rownames(X) <- paste0("s",1:n)
+    colnames(X) <- paste0("g",g,"_v",1:nvar)
+    return(X)
+  } 
+  return(simulate_grouped_variables)
 }
