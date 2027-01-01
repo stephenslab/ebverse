@@ -8,6 +8,8 @@
 \alias{correlated_variables_simulator}
 \alias{decaying_cor_variables_simulator}
 \alias{grouped_variables_simulator}
+\alias{uniform_coefficients_simulator}
+\alias{normal_coefficients_simulator}
 \title{Simulate Data for Multivariate Linear Regression Models}
 \usage{
 generate_mlm_full_data(
@@ -15,7 +17,7 @@ generate_mlm_full_data(
   nvar,
   num_nonzero,
   variables_simulator = correlated_variables_simulator(),
-  coef_simulator = "+/-1",
+  coef_simulator = uniform_coefficients_simulator(),
   noise_simulator = "normal",
   extras = generate_mlm_full_data_extras_default()
 )
@@ -29,19 +31,26 @@ correlated_variables_simulator(s = 0.5)
 decaying_cor_variables_simulator(s = 0.5)
 
 grouped_variables_simulator(num_groups = 4, sx = 0.1)
+
+uniform_coefficients_simulator(scale = 1)
+
+normal_coefficients_simulator(scale = 1)
 }
 \arguments{
 \item{n}{The number of data points to simulate.}
 
 \item{nvar}{The number of variables to simulate.}
 
-\item{variables_simulator}{Specifies the variables simulator.  It
+\item{variables_simulator}{Specifies the variables simulator. It
 must be a function that accepts two input arguments: n, the
-number of samples; and nvar, the number of variables. The
-function must return an n x nvar matrix containing the
-simulated variables.}
+number of samples to simulate; and nvar, the number of
+variables to simulate. The function must return an n x nvar
+matrix containing the simulated variables.}
 
-\item{coef_simulator}{TO DO.}
+\item{coef_simulator}{Specifies the coefficients simulator.  It
+must be a function that accepts a single input argument, the
+number of coefficients to simulate, and returns a vector
+containing the simulated coefficients.}
 
 \item{s}{A number between 0 and 1 specifying the correlation
 structure of the variables. See \sQuote{Value} for details.}
@@ -52,6 +61,9 @@ for details.}
 
 \item{sx}{The standard deviation of the Gaussian \dQuote{noise}
 added to the grouped variables. See \sQuote{Value} for details.}
+
+\item{scale}{A number greater than zero specifying the scale of the
+coefficients to simulate.}
 
 \item{num_numzero}{The number of variables that have nonzero
 coefficients. Setting this to zero will generate a data set

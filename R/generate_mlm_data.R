@@ -14,11 +14,14 @@
 #'
 #' @param variables_simulator Specifies the variables simulator. It
 #'   must be a function that accepts two input arguments: n, the
-#'   number of samples; and nvar, the number of variables. The
-#'   function must return an n x nvar matrix containing the
-#'   simulated variables.
+#'   number of samples to simulate; and nvar, the number of
+#'   variables to simulate. The function must return an n x nvar
+#'   matrix containing the simulated variables.
 #'
-#' @param coef_simulator TO DO.
+#' @param coef_simulator Specifies the coefficients simulator.  It
+#'   must be a function that accepts a single input argument, the
+#'   number of coefficients to simulate, and returns a vector
+#'   containing the simulated coefficients.
 #' 
 #' @return TO DO: Describe the return value here.
 #'
@@ -60,15 +63,13 @@
 generate_mlm_full_data <- 
   function (n, nvar, num_nonzero,
             variables_simulator = correlated_variables_simulator(),
-            coef_simulator = "+/-1", 
+            coef_simulator = uniform_coefficients_simulator(),
             noise_simulator = "normal",
             extras = generate_mlm_full_data_extras_default()) {
   #
   # TO DO:
   # - Create a couple of genotype matrices from 1kg data in
   #   ebverse-workflowr; see the SuSiEx paper for guidance.
-  # - Turn the "simulate" functions into functions that 
-  #   return functions.
   # 
 
   # Check and process the inputs.
@@ -108,7 +109,8 @@ generate_mlm_full_data <-
   # Simulate the coefficients.
   b <- rep(0,nvar)
   if (num_nonzero > 0) {
-    # TO DO.
+    j    <- sort(sample(nvar,num_nonzero))
+    b[j] <- coef_simulator(num_nonzero)
   }
   names(b) <- varnames
 
@@ -122,7 +124,7 @@ generate_mlm_full_data <-
   # Outputs:
   # train, test.
   # X, y, b, pve
-  return(list(b = b,X = X))
+  return(list(X = X,b = b))
 }
 
 #' @rdname generate_mlm_data
@@ -222,4 +224,33 @@ grouped_variables_simulator <- function (num_groups = 4, sx = 0.1) {
     return(X)
   } 
   return(simulate_grouped_variables)
+}
+
+#' @rdname generate_mlm_data
+#'
+#' @param scale A number greater than zero specifying the scale of the
+#'   coefficients to simulate.
+#' 
+#' @export
+#' 
+uniform_coefficients_simulator <- function (scale = 1) {
+  if (scale <= 0)
+    stop("scale should be greater than zero",domain = NA)
+  simulate_uniform_coefficients <- function (n)
+    sample(c(+scale,-scale),n,replace = TRUE)
+  return(simulate_uniform_coefficients)
+}
+
+#' @rdname generate_mlm_data
+#'
+#' @importFrom stats rnorm
+#' 
+#' @export
+#' 
+normal_coefficients_simulator <- function (scale = 1) {
+  if (scale <= 0)
+    stop("scale should be greater than zero",domain = NA)
+  simulate_normal_coefficients <- function (n)
+    rnorm(n,mean = 0,sd = scale)
+  return(simulate_normal_coefficients)
 }
