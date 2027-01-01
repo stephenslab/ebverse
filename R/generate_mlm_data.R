@@ -12,16 +12,11 @@
 #'    coefficients. Setting this to zero will generate a data set
 #'    in which none of the variables affect the regression outcome.
 #'
-#' @param variables_simulator Specifies the variables simulator by
-#'   name or by function. If it is a function, the function must
-#'   take two input arguments, the number of samples (n) and the
-#'   number of variables (nvar), and return an n x nvar matrix
-#'   containing the simulated variables. \code{variables_simulator =
-#'   "correlated"} calls \code{simulate_correlated_variables} with
-#'   default settings; \code{variables_simulator = "decaying"}
-#'   calls \code{simulate_variables_decaying_cor} with default
-#'   settings; and \code{variables_simulator = "grouped"} calls
-#'   \code{simulate_correlated_variables} with default settings.
+#' @param variables_simulator Specifies the variables simulator. It
+#'   must be a function that accepts two input arguments: n, the
+#'   number of samples; and nvar, the number of variables. The
+#'   function must return an n x nvar matrix containing the
+#'   simulated variables.
 #'
 #' @param coef_simulator TO DO.
 #' 

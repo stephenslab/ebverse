@@ -35,16 +35,11 @@ grouped_variables_simulator(num_groups = 4, sx = 0.1)
 
 \item{nvar}{The number of variables to simulate.}
 
-\item{variables_simulator}{Specifies the variables simulator by
-name or by function. If it is a function, the function must
-take two input arguments, the number of samples (n) and the
-number of variables (nvar), and return an n x nvar matrix
-containing the simulated variables. \code{variables_simulator =
-"correlated"} calls \code{simulate_correlated_variables} with
-default settings; \code{variables_simulator = "decaying"}
-calls \code{simulate_variables_decaying_cor} with default
-settings; and \code{variables_simulator = "grouped"} calls
-\code{simulate_correlated_variables} with default settings.}
+\item{variables_simulator}{Specifies the variables simulator.  It
+must be a function that accepts two input arguments: n, the
+number of samples; and nvar, the number of variables. The
+function must return an n x nvar matrix containing the
+simulated variables.}
 
 \item{coef_simulator}{TO DO.}
 
