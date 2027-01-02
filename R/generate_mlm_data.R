@@ -27,9 +27,13 @@
 #'   (\dQuote{noise}) are simulated. It must be a function that
 #'   accepts a single input argument, the number of samples, and
 #'   returns a vector containing the simulated residuals.
+#'
+#' @param extras Describe the "extras" input argument here.
 #' 
 #' @return TO DO: Describe the return value here.
 #'
+#' @details TO DO: Explain what the "extras" do.
+#' 
 #' @section Variable Simulators:
 #' 
 #' A \code{correlated_variables_simulator} produces a matrix of
@@ -63,7 +67,14 @@
 #'
 #' @section Noise Simulators:
 #'
-#' TO DO
+#' A \code{normal_noise_simulator} simulates residuals from a normal
+#' distribution with zero mean and standard deviation given by
+#' \code{scale}.
+#'
+#' A \code{t_noise_simulator} simulates residuals from a t
+#' distribution with zero mean, scale parameter given by \code{scale}
+#' and degrees of freedom \code{df}, such that the variance of the
+#' residuals is \code{scale^2*df/(df-2)}
 #' 
 #' @references
 #'
@@ -147,9 +158,13 @@ generate_mlm_full_data <-
          "residuals",domain = NA)
 
   # Compute y.
-  y <- drop(X %*% b + e)
-
-  # TO DO.
+  intercept <- extras$intercept
+  covariates <- extras$covariates
+  if (all(is.na(covariates)))
+    covariates <- rep(0,n)
+  y <- drop(intercept + covariates + X %*% b + e)
+  names(y) <- rownames(X)
+  names(covariates) <- rownames(X)
 
   #  
   # TO DO: Add names to outputs.
@@ -161,7 +176,11 @@ generate_mlm_full_data <-
   # Outputs:
   # train, test.
   # X, y, b, pve
-  return(list(X = X,y = y,b = b))
+  return(list(X = X,
+              y = y,
+              intercept = intercept,
+              covariates = covariates,
+              b = b))
 }
 
 #' @rdname generate_mlm_data
@@ -299,7 +318,11 @@ normal_coefficients_simulator <- function (scale = 1) {
 #' @export
 #' 
 normal_noise_simulator <- function (scale = 1) {
-  # TO DO.  
+  if (scale <= 0)
+    stop("scale should be greater than zero",domain = NA)
+  simulate_normal_noise <- function (n)
+    rnorm(n,mean = 0,sd = scale)
+  return(simulate_normal_noise)
 }
 
 #' @rdname generate_mlm_data
@@ -311,10 +334,12 @@ normal_noise_simulator <- function (scale = 1) {
 #' @export
 #'
 t_noise_simulator <- function (df = 4, scale = 1) {
-  #
-  # TO DO.
-  #
-  # See: https://en.wikipedia.org/wiki/Student%27s_t-distribution#Location-scale_transformation
-  #
+  if (scale <= 0)
+    stop("scale should be greater than zero",domain = NA)
+  if (df <= 0)
+    stop("df should be greater than zero",domain = NA)
+  simulate_t_noise <- function (n)
+    scale*rt(n,df)
+  return(simulate_t_noise)
 }
   

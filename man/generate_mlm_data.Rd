@@ -63,6 +63,8 @@ vector containing the simulated coefficients.}
 accepts a single input argument, the number of samples, and
 returns a vector containing the simulated residuals.}
 
+\item{extras}{Describe the "extras" input argument here.}
+
 \item{s}{A number between 0 and 1 specifying the correlation
 structure of the variables. See \sQuote{Value} for details.}
 
@@ -87,6 +89,9 @@ TO DO: Describe the return value here.
 }
 \description{
 Add description here.
+}
+\details{
+TO DO: Explain what the "extras" do.
 }
 \section{Variable Simulators}{
 
@@ -126,7 +131,14 @@ standard deviation given by \code{scale}.
 \section{Noise Simulators}{
 
 
-TO DO
+A \code{normal_noise_simulator} simulates residuals from a normal
+distribution with zero mean and standard deviation given by
+\code{scale}.
+
+A \code{t_noise_simulator} simulates residuals from a t
+distribution with zero mean, scale parameter given by \code{scale}
+and degrees of freedom \code{df}, such that the variance of the
+residuals is \code{scale^2*df/(df-2)}
 }
 
 \examples{
