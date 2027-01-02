@@ -12,39 +12,59 @@
 #'    coefficients. Setting this to zero will generate a data set
 #'    in which none of the variables affect the regression outcome.
 #'
-#' @param variables_simulator Specifies the variables simulator. It
-#'   must be a function that accepts two input arguments: n, the
-#'   number of samples to simulate; and nvar, the number of
-#'   variables to simulate. The function must return an n x nvar
-#'   matrix containing the simulated variables.
+#' @param variables_simulator Specifies how the variables are
+#'   simulated. It must be a function that accepts two input
+#'   arguments: n, the number of samples to simulate; and nvar, the
+#'   number of variables to simulate. The function must return an n
+#'   x nvar matrix containing the simulated variables.
 #'
-#' @param coef_simulator Specifies the coefficients simulator.  It
-#'   must be a function that accepts a single input argument, the
-#'   number of coefficients to simulate, and returns a vector
-#'   containing the simulated coefficients.
+#' @param coef_simulator Specifies how the coefficients are
+#'   generated. It must be a function that accepts a single input
+#'   argument, the number of coefficients to simulate, and returns a
+#'   vector containing the simulated coefficients.
+#'
+#' @param noise_simulator Specifies how to the residuals
+#'   (\dQuote{noise}) are simulated. It must be a function that
+#'   accepts a single input argument, the number of samples, and
+#'   returns a vector containing the simulated residuals.
 #' 
 #' @return TO DO: Describe the return value here.
 #'
-#'   \code{simulate_correlated_variables} returns a matrix of samples
-#'   drawn from the multivariate normal distribution with zero mean
-#'   and covariance matrix S. S is a matrix with 1 along the diagonal,
-#'   and the off-diagonal entries are s, where s is a number between 0
-#'   and 1. Setting \code{s = 0.5} reproduces the simulation of the
-#'   predictors in Example 3 of Zou & Hastie (2005).
+#' @section Variable Simulators:
+#' 
+#' A \code{correlated_variables_simulator} produces a matrix of
+#' samples drawn from the multivariate normal distribution with zero
+#' mean and covariance matrix S. S is a matrix with 1 along the
+#' diagonal, and the off-diagonal entries are s, where s is a number
+#' between 0 and 1. Setting \code{s = 0.5} reproduces the simulation
+#' of the predictors in Example 3 of Zou & Hastie (2005).
 #'
-#'   \code{simulate_variables_decaying_cor} returns a matrix of
-#'   samples drawn from the multivariate normal distribution with zero
-#'   mean and covariance S. S is a matrix with entries \code{S[i,j] =
-#'   s^abs(i - j)} for all \code{i, j}, where s is a number between 0
-#'   and 1. Setting \code{s = 0.5} reproduces the simulation of the
-#'   predictors in Examples 1 and 2 of Zou & Hastie (2005).
+#' A \code{decaying_cor_variables_simulator} produces a matrix of
+#' samples drawn from the multivariate normal distribution with zero
+#' mean and covariance S. S is a matrix with entries \code{S[i,j] =
+#' s^abs(i - j)} for all \code{i, j}, where s is a number between 0
+#' and 1. Setting \code{s = 0.5} reproduces the simulation of the
+#' predictors in Examples 1 and 2 of Zou & Hastie (2005).
 #'
-#'   \code{simulate_variables_grouped} returns a matrix of samples
-#'   drawn following a procedure similar to Example 4 of Zou & Hastie
-#'   (2005): each variable \code{X[,j]} is simulated as \code{X[,j] =
-#'   Z[,k] + e}, where k is the group for variable j, and
-#'   e is zero-mean Gaussian noise, \code{e = rnorm(n,sd = sx)}.
-# 
+#' A \code{grouped_variables_simulator} produces a matrix of samples
+#' drawn following a procedure similar to Example 4 of Zou & Hastie
+#' (2005): each variable \code{X[,j]} is simulated as \code{X[,j] =
+#' Z[,k] + e}, where k is the group for variable j, and e is zero-mean
+#' Gaussian noise, \code{e = rnorm(n,sd = sx)}.
+#'
+#' @section Coefficient Simulators:
+#'
+#' A \code{uniform_coefficients_simulator} generates all nonzero
+#' coefficients as +1 or -1, times \code{scale}.
+#'
+#' A \code{normal_coefficients_simulator} simulates nonzero
+#' coefficients from the normal distribution with zero mean and
+#' standard deviation given by \code{scale}.
+#'
+#' @section Noise Simulators:
+#'
+#' TO DO
+#' 
 #' @references
 #'
 #' Zou H, Hastie T (2005). \dQuote{Regularization and variable
@@ -61,10 +81,12 @@
 #' @export
 #'
 generate_mlm_full_data <- 
-  function (n, nvar, num_nonzero,
+  function (n, 
+            nvar, 
+            num_nonzero,
             variables_simulator = correlated_variables_simulator(),
             coef_simulator = uniform_coefficients_simulator(),
-            noise_simulator = "normal",
+            noise_simulator = normal_noise_simulator(),
             extras = generate_mlm_full_data_extras_default()) {
   #
   # TO DO:
@@ -196,8 +218,8 @@ decaying_cor_variables_simulator <- function (s = 0.5) {
 #' @rdname generate_mlm_data
 #'
 #' @param num_groups In the \dQuote{grouped variables} simulator, the
-#'   variables are split into this many groups. See \sQuote{Value}
-#'   for details.
+#'   variables are split into this many groups. See \sQuote{Variable
+#'   Simulators} for details.
 #' 
 #' @param sx The standard deviation of the Gaussian \dQuote{noise}
 #'   added to the grouped variables. See \sQuote{Value} for details.
@@ -229,7 +251,7 @@ grouped_variables_simulator <- function (num_groups = 4, sx = 0.1) {
 #' @rdname generate_mlm_data
 #'
 #' @param scale A number greater than zero specifying the scale of the
-#'   coefficients to simulate.
+#'   coefficients or noise to simulate.
 #' 
 #' @export
 #' 
@@ -253,4 +275,14 @@ normal_coefficients_simulator <- function (scale = 1) {
   simulate_normal_coefficients <- function (n)
     rnorm(n,mean = 0,sd = scale)
   return(simulate_normal_coefficients)
+}
+
+#' @rdname generate_mlm_data
+#'
+#' @importFrom stats rnorm
+#'
+#' @export
+#' 
+normal_noise_simulator <- function (scale = 1) {
+  
 }
