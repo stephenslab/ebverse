@@ -118,10 +118,10 @@ generate_mlm_full_data <-
     stop("variables_simulator should be a function",domain = NA)
   X <- variables_simulator(n_total,nvar)
   if (!(is.matrix(X) & 
-    nrow(X) == n & 
-    ncol(X) == nvar))
-     stop("the variables_simulator failed to produce an n x nvar matrix",
-          domain = NA)
+        nrow(X) == n_total & 
+        ncol(X) == nvar))
+     stop("the variables_simulator failed to produce a matrix of the ",
+          "requested dimension",domain = NA)
   if (is.null(rownames(X)) | 
       is.null(colnames(X)))
     stop("variables_simulator should supply both row and column names ",
@@ -131,10 +131,25 @@ generate_mlm_full_data <-
   # Simulate the coefficients.
   b <- rep(0,nvar)
   if (num_nonzero > 0) {
-    j    <- sort(sample(nvar,num_nonzero))
-    b[j] <- coef_simulator(num_nonzero)
+    j <- sort(sample(nvar,num_nonzero))
+    bj <- coef_simulator(num_nonzero)
+    if (length(bj) != num_nonzero)
+      stop("coef_simulator failed to produce the requested number of ",
+           "coefficients",domain = NA)
+    b[j] <- bj
   }
   names(b) <- varnames
+
+  # Simulate the residuals ("noise").
+  e <- noise_simulator(n_total)
+  if (length(e) != n_total)
+    stop("noise_simulator failed to produce the requested number of ",
+         "residuals",domain = NA)
+
+  # Compute y.
+  y <- drop(X %*% b + e)
+
+  # TO DO.
 
   #  
   # TO DO: Add names to outputs.
@@ -146,7 +161,7 @@ generate_mlm_full_data <-
   # Outputs:
   # train, test.
   # X, y, b, pve
-  return(list(X = X,b = b))
+  return(list(X = X,y = y,b = b))
 }
 
 #' @rdname generate_mlm_data
@@ -284,5 +299,22 @@ normal_coefficients_simulator <- function (scale = 1) {
 #' @export
 #' 
 normal_noise_simulator <- function (scale = 1) {
-  
+  # TO DO.  
 }
+
+#' @rdname generate_mlm_data
+#'
+#' @param df Degrees of freedom for the t distribution.
+#' 
+#' @importFrom stats rt
+#'
+#' @export
+#'
+t_noise_simulator <- function (df = 4, scale = 1) {
+  #
+  # TO DO.
+  #
+  # See: https://en.wikipedia.org/wiki/Student%27s_t-distribution#Location-scale_transformation
+  #
+}
+  

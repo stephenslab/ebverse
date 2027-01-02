@@ -11,6 +11,7 @@
 \alias{uniform_coefficients_simulator}
 \alias{normal_coefficients_simulator}
 \alias{normal_noise_simulator}
+\alias{t_noise_simulator}
 \title{Simulate Data for Multivariate Linear Regression Models}
 \usage{
 generate_mlm_full_data(
@@ -38,6 +39,8 @@ uniform_coefficients_simulator(scale = 1)
 normal_coefficients_simulator(scale = 1)
 
 normal_noise_simulator(scale = 1)
+
+t_noise_simulator(df = 4, scale = 1)
 }
 \arguments{
 \item{n}{The number of data points to simulate.}
@@ -72,6 +75,8 @@ added to the grouped variables. See \sQuote{Value} for details.}
 
 \item{scale}{A number greater than zero specifying the scale of the
 coefficients or noise to simulate.}
+
+\item{df}{Degrees of freedom for the t distribution.}
 
 \item{num_numzero}{The number of variables that have nonzero
 coefficients. Setting this to zero will generate a data set
@@ -110,13 +115,18 @@ Gaussian noise, \code{e = rnorm(n,sd = sx)}.
 \section{Coefficient Simulators}{
 
 
-TO DO.
+A \code{uniform_coefficients_simulator} generates all nonzero
+coefficients as +1 or -1, times \code{scale}.
+
+A \code{normal_coefficients_simulator} simulates nonzero
+coefficients from the normal distribution with zero mean and
+standard deviation given by \code{scale}.
 }
 
 \section{Noise Simulators}{
 
 
-TO DO.
+TO DO
 }
 
 \examples{
